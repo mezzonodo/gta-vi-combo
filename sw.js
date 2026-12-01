@@ -1,6 +1,6 @@
 /* Funziona anche senza rete dopo la prima apertura. Cambia VERSIONE a ogni pubblicazione. */
-var VERSIONE='gvc-1.0.4';
-var FILE=['./','index.html','css/stile.css?v=1.0.4','js/config.js?v=1.0.4','js/memoria.js?v=1.0.4','js/app.js?v=1.0.4','dati/dati.json','manifest.webmanifest','icone/icona-192.png','icone/icona-512.png'];
+var VERSIONE='gvc-1.1.0';
+var FILE=['./','index.html','css/stile.css?v=1.1.0','js/config.js?v=1.1.0','js/memoria.js?v=1.1.0','js/app.js?v=1.1.0','js/guida.js?v=1.1.0','dati/dati.json','manifest.webmanifest','icone/icona-192.png','icone/icona-512.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(VERSIONE).then(function(c){return c.addAll(FILE);}));self.skipWaiting();});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==VERSIONE;}).map(function(x){return caches.delete(x);}));}));self.clients.claim();});
 self.addEventListener('fetch',function(e){

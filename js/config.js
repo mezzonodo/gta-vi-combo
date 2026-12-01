@@ -2,7 +2,7 @@
 window.APP = {
   nome1: 'GTA VI',          // prima parte del nome (in alto)
   nome2: 'COMBO',           // seconda parte del nome
-  versione: '1.0.4',
-  novita: 'Attivo il modulo Consigli per l\'app.',
+  versione: '1.1.0',
+  novita: 'Guida per chi inizia e pulsante Assistenza in alto.',
   moduloConsigli: 'https://docs.google.com/forms/d/e/1FAIpQLSe2ybbs5kWXqU_qsRFRAnHCarOAoKt2se3oPGLZY6NCkUpg2w/viewform'        // link al modulo Google: vuoto = "in arrivo"
 };

@@ -1,5 +1,8 @@
 # Novità
 
+## 1.1.0 — 2026-12-01
+Guida breve alla prima apertura (spiega anche il timer di gioco) e pulsante Assistenza in alto per segnalare problemi o idee.
+
 ## 1.0.4 — 2026-12-01
 Il pulsante "Consigli per l'app" apre il modulo per mandare idee, senza account.
 
