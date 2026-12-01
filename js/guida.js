@@ -6,7 +6,7 @@ function visto(){try{return localStorage.getItem(K)==='1';}catch(e){return false
 function segna(){try{localStorage.setItem(K,'1');}catch(e){}}
 var PASSI=[
  {t:'Benvenuto',x:'App compagna per giocare su PS5: tienila sul telefono accanto allo schermo. Qui trovi combinazioni di tasti e consigli di gioco.'},
- {t:'Consigli',x:'Scorri le schede dei consigli. Tocca <b>Lo so</b> per toglierle di mezzo (finiscono in "Già conosciuti") e la <b>stella</b> per salvarle nei Preferiti.',el:'tabs'},
+ {t:'Consigli',x:'Scorri le schede dei consigli. Tocca <b>Lo so</b> per toglierle di mezzo (finiscono in "Già conosciuti") e la <b>stella</b> per salvarle nei Preferiti. <b>Scorri col dito a destra o a sinistra</b> per cambiare categoria.',el:'tabs'},
  {t:'Comandi',x:'Le combinazioni con i tasti disegnati come sul controller. <b>Da verificare</b> vuol dire che non sono ancora sicure. Con <b>+ Nuovo</b> aggiungi le tue.',el:'tabs'},
  {t:'Timer di gioco',x:'L\'<b>orologio</b> in alto è il timer della partita. Toccalo, scegli ogni quanto vuoi un <b>avviso di pausa</b> e premi <b>Inizia partita</b>. Lo schermo resta acceso e il tempo continua anche se blocchi il telefono.',el:'playBtn'},
  {t:'Assistenza',x:'Qualcosa non va o hai un\'idea? Tocca il <b>triangolo</b> in alto. I tuoi preferiti e i tuoi comandi restano solo sul tuo telefono.',el:'aiutoBtn'}

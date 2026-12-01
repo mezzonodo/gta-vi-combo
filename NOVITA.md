@@ -1,5 +1,8 @@
 # Novità
 
+## 1.2.0 — 2026-12-01
+Scorri col dito a destra o a sinistra per cambiare categoria. Su iPhone i pannelli (Assistenza, timer, guida) non finiscono più sotto ora e batteria.
+
 ## 1.1.0 — 2026-12-01
 Guida breve alla prima apertura (spiega anche il timer di gioco) e pulsante Assistenza in alto per segnalare problemi o idee.
 

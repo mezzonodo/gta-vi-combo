@@ -439,3 +439,11 @@ header.run .hver{display:none}
 @keyframes gpulse{50%{box-shadow:0 0 0 8px rgba(255,198,77,.12),0 0 30px rgba(255,198,77,.8)}}
 @media (prefers-reduced-motion:reduce){.gring{animation:none}}
 @media (max-width:389px){.hver{display:none}}
+/* 1.2: pannelli dentro la zona sicura dell'iPhone, animazione cambio categoria */
+.modal{padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));padding-left:calc(12px + env(safe-area-inset-left,0px));padding-right:calc(12px + env(safe-area-inset-right,0px))}
+.alarm{padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.guida{padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.aiutoSheet{margin-top:8px}
+#list.swL{animation:swL .22s ease-out}#list.swR{animation:swR .22s ease-out}
+@keyframes swL{from{opacity:.3;transform:translateX(28px)}}@keyframes swR{from{opacity:.3;transform:translateX(-28px)}}
+@media (prefers-reduced-motion:reduce){#list.swL,#list.swR{animation:none}}
