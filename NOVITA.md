@@ -1,5 +1,8 @@
 # Novità
 
+## 1.0.3 — 2026-12-01
+Numero di versione in piccolo in alto, accanto al nome.
+
 ## 1.0.2 — 2026-12-01
 L'app installata scarica subito la versione nuova (prima poteva restare quella vecchia).
 
