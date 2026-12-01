@@ -13,10 +13,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone/icona-192.png">
 <link rel="apple-touch-icon" href="icone/icona-180.png">
-<link rel="stylesheet" href="css/font.css?v=1.2.1">
-<link rel="stylesheet" href="css/stile.css?v=1.2.1">
-<script src="js/config.js?v=1.2.1"></script>
-<script src="js/memoria.js?v=1.2.1"></script>
+<link rel="stylesheet" href="css/font.css?v=1.3.0">
+<link rel="stylesheet" href="css/stile.css?v=1.3.0">
+<script src="js/config.js?v=1.3.0"></script>
+<script src="js/memoria.js?v=1.3.0"></script>
 </head>
 <body>
 <div id="bg"></div><div class="shade"></div>
@@ -26,9 +26,10 @@
    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".6" stop-color="#ff9a3c"/><stop offset="1" stop-color="#ff3d8b"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="12" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/><circle cx="24" cy="25" r="13" fill="url(#lg)"/><rect x="8" y="27" width="32" height="2.4" fill="#1a0a2e"/><rect x="8" y="31.5" width="32" height="3" fill="#1a0a2e"/><rect x="6" y="36" width="36" height="9" fill="#1a0a2e"/></svg>
    <h1><span class="t1" id="nome1">GTA VI</span><span class="t2" id="nome2">COMBO</span></h1><span class="hver" id="hVer"></span>
   </div>
+  <div class="sq" id="sq"><input id="q" type="search" placeholder="Cerca comandi e consigli..." autocomplete="off" enterkeyhint="search"><button class="iconbtn" id="qx" aria-label="Chiudi ricerca">✕</button></div>
   <div class="search">
    <button id="aiutoBtn" class="iconbtn aiutoBtn" aria-label="Assistenza e segnalazioni" title="Assistenza e segnalazioni"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 2.6 19.5a1 1 0 0 0 .9 1.5h17a1 1 0 0 0 .9-1.5L12 3.2z"/><path d="M12 9.5v5"/><circle cx="12" cy="17.6" r=".4" fill="currentColor"/></svg></button>
-   <button id="playBtn" class="iconbtn pbtn" aria-label="Timer di gioco" title="Timer di gioco"></button>
+   <button id="cercaBtn" class="iconbtn cercaBtn" aria-label="Cerca comandi e consigli" title="Cerca"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button>
   </div>
  </div>
 </div></header>
@@ -44,7 +45,7 @@
  </main>
 </div>
 <button class="fab" id="addBtn">+ Nuovo</button>
-<nav id="dock"><div class="dwrap"><div class="sub"><div class="sq" id="sq"><input id="q" type="search" placeholder="Cerca comandi e consigli..." autocomplete="off"><button class="iconbtn" id="qx" aria-label="Cancella ricerca">✕</button></div><div class="subbars" id="subbars"></div></div><div class="tabs" id="tabs"></div></div></nav>
+<nav id="dock"><div class="dwrap"><div class="sub"><div class="subbars" id="subbars"></div></div><div class="tabs" id="tabs"></div></div></nav>
 
 <div class="modal" id="modal">
  <div class="sheet">
@@ -91,9 +92,9 @@
 <div class="modal" id="tmodal"><div class="sheet tsheet"><h2>Partita</h2><div class="tel" id="tEl">0:00:00</div><div class="tnow" id="tNow"></div><div class="trow"><label for="tEvery">Avvisami ogni</label><select id="tEvery"><option value="0">Mai</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 ora</option><option value="90">1 ora e 30</option><option value="120">2 ore</option></select></div><div class="twake" id="tWake"></div><div class="actions tact"><button class="btn" id="tClose">Chiudi</button><button class="btn primary" id="tGo">▶ Inizia partita</button></div></div></div>
 <div class="alarm" id="alarm"><div class="abox"><div class="aic">⏸</div><h2>Pausa</h2><p class="atxt" id="aTxt"></p><p class="asub">Alzati, bevi un po’ d’acqua e fai riposare gli occhi per qualche minuto.</p><div class="actions tact"><button class="btn stop" id="aStop">Termina partita</button><button class="btn primary" id="aOk">Ok, continuo</button></div></div></div>
 
-<script src="js/app.js?v=1.2.1"></script>
-<script src="js/guida.js?v=1.2.1"></script>
-<script src="js/gesti.js?v=1.2.1"></script>
+<script src="js/app.js?v=1.3.0"></script>
+<script src="js/guida.js?v=1.3.0"></script>
+<script src="js/gesti.js?v=1.3.0"></script>
 <script>
 (function(){var A=window.APP;
 document.getElementById('nome1').textContent=A.nome1;document.getElementById('nome2').textContent=A.nome2;

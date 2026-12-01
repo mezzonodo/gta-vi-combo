@@ -1,5 +1,8 @@
 # Novità
 
+## 1.3.0 — 2026-12-01
+La ricerca passa in alto, accanto al triangolo dell'assistenza: con la tastiera aperta lo schermo non salta più. Il timer passa nel menu in basso e mostra ore e minuti. Barra in alto un po' più bassa e pulsanti più pieni, più facili da toccare. La versione si vede anche sui telefoni piccoli.
+
 ## 1.2.1 — 2026-12-01
 I caratteri (Barlow Condensed e Inter, licenza SIL OFL 1.1) sono inclusi nell'app: niente più collegamenti a Google Fonts.
 

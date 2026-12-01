@@ -438,7 +438,7 @@ header.run .hver{display:none}
 .gring{position:fixed;z-index:31;display:none;pointer-events:none;border:3px solid var(--warn);border-radius:16px;box-shadow:0 0 0 4px rgba(255,198,77,.25),0 0 24px rgba(255,198,77,.6);animation:gpulse 1.4s ease-in-out infinite}
 @keyframes gpulse{50%{box-shadow:0 0 0 8px rgba(255,198,77,.12),0 0 30px rgba(255,198,77,.8)}}
 @media (prefers-reduced-motion:reduce){.gring{animation:none}}
-@media (max-width:389px){.hver{display:none}}
+
 /* 1.2: pannelli dentro la zona sicura dell'iPhone, animazione cambio categoria */
 .modal{padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));padding-left:calc(12px + env(safe-area-inset-left,0px));padding-right:calc(12px + env(safe-area-inset-right,0px))}
 .alarm{padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
@@ -447,3 +447,21 @@ header.run .hver{display:none}
 #list.swL{animation:swL .22s ease-out}#list.swR{animation:swR .22s ease-out}
 @keyframes swL{from{opacity:.3;transform:translateX(28px)}}@keyframes swR{from{opacity:.3;transform:translateX(-28px)}}
 @media (prefers-reduced-motion:reduce){#list.swL,#list.swR{animation:none}}
+/* 1.3: barra in alto più bassa e piena, ricerca in alto, timer nel menu in basso */
+header{background:rgba(20,8,36,.94);padding-top:16px;padding-bottom:10px}
+header .iconbtn{background:rgba(40,22,66,.96);border-color:rgba(255,255,255,.42);color:var(--text)}
+header .aiutoBtn{color:var(--warn);border-color:rgba(255,198,77,.75);background:rgba(70,50,20,.96)}
+.hver{display:inline}
+header.run .hver,header.run .t2{display:inline}
+header .sq{display:none;padding:0;flex:1;min-width:0}
+header.srch .brand,header.srch .search{display:none}
+header.srch .sq{display:flex}
+header #q{display:block;flex:1;height:44px;font-size:16px;background:rgba(255,255,255,.12)}
+header.srch .hrow{justify-content:flex-start}
+.tab[data-view=timer]{--tc:#3fe0d0}
+.tabTimer.run{color:#fff}
+.tabTimer.run svg{color:#3fe0d0;filter:drop-shadow(0 0 6px #3fe0d0)}
+.tabTimer.run .tt{display:block!important;font-size:15px;letter-spacing:.5px;line-height:1;margin-top:-1px}
+.tabTimer.run{padding-top:7px;padding-bottom:6px}
+.tabTimer.run svg{width:22px;height:22px}
+@media (orientation:landscape) and (max-height:520px){header{padding-top:6px;padding-bottom:6px}header #q{height:38px}.tabTimer.run{flex-direction:row;gap:6px}}

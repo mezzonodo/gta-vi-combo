@@ -1,4 +1,4 @@
-var TIPS=[],TOPEN=true,COPEN=false,KOPEN=false,VIEW='tips';
+var PREV='tips',TIPS=[],TOPEN=true,COPEN=false,KOPEN=false,VIEW='tips';
 try{var _vw=localStorage.getItem('gta6c_view');if(_vw==='cmds'||_vw==='tips'||_vw==='fav')VIEW=_vw;}catch(e){}
 try{var _co=localStorage.getItem('gta6c_copen');if(_co!==null)COPEN=_co==='1';}catch(e){}
 try{var _to=localStorage.getItem('gta6c_topen');if(_to!==null)TOPEN=_to==='1';}catch(e){}
@@ -133,10 +133,11 @@ function renderFilters(){
  if(sb.getAttribute('data-was')===keep.split('|')[0]){var sl=keep.split('|')[1].split(',');Array.prototype.forEach.call(sb.querySelectorAll('.bar'),function(b,i){b.scrollLeft=+sl[i]||0;});}
  sb.setAttribute('data-was',VIEW);
  var onb=sb.querySelectorAll('.bar .tb.on');Array.prototype.forEach.call(onb,function(t){var b=t.parentNode,l=t.offsetLeft-b.offsetLeft,r=l+t.offsetWidth;if(l<b.scrollLeft||r>b.scrollLeft+b.clientWidth)b.scrollTo({left:Math.max(0,l-16),behavior:'smooth'});});
- $('sq').style.display=VIEW==='srch'?'':'none';
- document.querySelector('.sub').style.display=(h||VIEW==='srch')?'':'none';
+ var hd0=document.querySelector('header');if(hd0)hd0.classList.toggle('srch',VIEW==='srch');
+ document.querySelector('.sub').style.display=h?'':'none';
  var nf=DATA.filter(function(d){return d.preferito;}).length+TIPS.filter(function(t){return t.preferito;}).length;
- $('tabs').innerHTML=[['tips',IC2.bulb,'Consigli'],['cmds',IC2.pad,'Comandi'],['fav',IC2.star,'Preferiti'],['srch',IC2.srch,'Cerca']].map(function(x){
+ $('tabs').innerHTML=[['tips',IC2.bulb,'Consigli'],['cmds',IC2.pad,'Comandi'],['fav',IC2.star,'Preferiti'],['timer',CLK_IC,'Timer']].map(function(x){
+  if(x[0]==='timer')return '<button class="tab tabTimer'+(TM.start?' run':'')+'" id="tabTimer" data-view="timer" aria-label="Timer di gioco" title="Timer di gioco">'+x[1]+'<span class="tt">'+(TM.start?fmt(elapsed()):'Timer')+'</span></button>';
   return '<button class="tab'+(VIEW===x[0]?' on':'')+'" data-view="'+x[0]+'" aria-label="'+x[2]+'" title="'+x[2]+'">'+x[1]+'<span>'+x[2]+'</span>'+(x[0]==='fav'&&nf?'<span class="bd">'+nf+'</span>':'')+'</button>';}).join('');
 }
 function cmdList(mode){
@@ -161,7 +162,7 @@ function render(){
  else if(VIEW==='cmds'){var r=cmdList('cmds');h=r.length?r.map(cardHtml).join(''):'<div class="empty">Nessun comando trovato.</div>';}
  else{
   var tl=tipsList(VIEW),cl=cmdList(VIEW);
-  if(VIEW==='srch'&&!S.q.trim())h='<div class="empty">Scrivi qui sotto cosa cerchi:<br>comandi e consigli insieme.</div>';
+  if(VIEW==='srch'&&!S.q.trim())h='<div class="empty">Scrivi qui sopra cosa cerchi:<br>comandi e consigli insieme.</div>';
   else if(!tl.length&&!cl.length)h='<div class="empty">'+(VIEW==='fav'?'Nessun preferito ancora.<br>Tocca ☆ su un consiglio o su un comando.':'Nessun risultato.')+'</div>';
   else h=(tl.length?'<div class="sec y">Consigli · '+tl.length+'</div>'+tl.map(tipCard).join(''):'')+(cl.length?'<div class="sec t">Comandi · '+cl.length+'</div>'+cl.map(cardHtml).join(''):'');
  }
@@ -234,7 +235,8 @@ document.addEventListener('click',function(e){
  var tkn=e.target.closest('[data-tknow]');
  if(tkn){var tk=TIPS.filter(function(x){return String(x.id)===tkn.getAttribute('data-tknow');})[0];if(!tk)return;tk.conosciuto=!tk.conosciuto;render();toast(tk.conosciuto?'Spostato in Già conosciuti':'Riportato tra i consigli');google.script.run.withFailureHandler(function(){tk.conosciuto=!tk.conosciuto;render();toast('Modifica non salvata');}).setTipKnown(tk.id,tk.conosciuto);return;}
  var vw=e.target.closest('[data-view]');
- if(vw){VIEW=vw.getAttribute('data-view');if(VIEW!=='srch'){try{localStorage.setItem('gta6c_view',VIEW);}catch(e4){}}window.scrollTo(0,0);render();if(VIEW==='srch')$('q').focus();return;}
+ if(vw&&vw.getAttribute('data-view')==='timer'){e.stopPropagation();updPanel();$('tmodal').classList.add('open');return;}
+ if(vw){if(VIEW!=='srch')PREV=VIEW;VIEW=vw.getAttribute('data-view');if(VIEW!=='srch'){try{localStorage.setItem('gta6c_view',VIEW);}catch(e4){}}window.scrollTo(0,0);render();if(VIEW==='srch')$('q').focus();return;}
  var ko=e.target.closest('[data-kopen]');
  if(ko){KOPEN=!KOPEN;render();return;}
  var cm=e.target.closest('[data-cmds]');
@@ -268,7 +270,10 @@ document.addEventListener('click',function(e){
 });
 $('q').addEventListener('input',function(){S.q=this.value;render();});
 var SRCH_IC='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>';
-$('qx').addEventListener('click',function(e){e.stopPropagation();$('q').value='';S.q='';render();$('q').focus();});
+$('qx').addEventListener('click',function(e){e.stopPropagation();if($('q').value){$('q').value='';S.q='';render();$('q').focus();}else{chiudiRicerca();}});
+function chiudiRicerca(){$('q').blur();VIEW=PREV||'tips';window.scrollTo(0,0);render();}
+$('cercaBtn').addEventListener('click',function(e){e.stopPropagation();if(VIEW==='srch'){chiudiRicerca();return;}PREV=VIEW;VIEW='srch';window.scrollTo(0,0);render();$('q').focus();});
+$('q').addEventListener('keydown',function(e){if(e.key==='Enter')this.blur();});
 
 /* ---------- Controller virtuale ---------- */
 var PARTS=[],MOD='';
@@ -379,12 +384,12 @@ var NOWAKE='Qui non riesco a tenere acceso lo schermo. Su iPhone: Impostazioni >
 try{var _s=JSON.parse(localStorage.getItem('gta6c_tm')||'null');if(_s&&typeof _s==='object')TM=_s;}catch(e){}
 function lsSet(){try{localStorage.setItem('gta6c_tm',JSON.stringify(TM));}catch(e){}}
 function pad(n){return n<10?'0'+n:''+n;}
-function fmt(ms,long){var s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return long?(h+':'+pad(m)+':'+pad(x)):(h>0?h+':'+pad(m)+':'+pad(x):m+':'+pad(x));}
+function fmt(ms){var s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h+':'+pad(m);}
 function fmtH(ms){var m=Math.round(ms/60000),hh=Math.floor(m/60),r=m%60;return (hh?hh+(hh===1?' ora':' ore'):'')+(hh&&r?' e ':'')+(r||!hh?r+' min':'');}
 function elapsed(){return TM.start?Date.now()-TM.start:0;}
 var CLK_IC='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>';
 function updPanel(){$('tEl').textContent=fmt(elapsed(),true);var d=new Date();$('tNow').textContent='Ora attuale '+d.getHours()+':'+pad(d.getMinutes());var go=$('tGo');go.textContent=TM.start?'■ Termina partita':'▶ Inizia partita';go.className='btn '+(TM.start?'stop':'primary');$('tEvery').value=String(TM.every||0);$('tWake').textContent=TM.start?(wakeMsg||'Sto provando a tenere acceso lo schermo…'):'Avviando la partita provo anche a tenere acceso lo schermo.';}
-function updBtn(){var b=$('playBtn');var hd=document.querySelector('header');if(hd)hd.classList.toggle('run',!!TM.start);if(TM.start){b.classList.add('run');b.innerHTML='<span class="pdot"></span>'+fmt(elapsed());}else{b.classList.remove('run');b.innerHTML=CLK_IC;}if($('tmodal').classList.contains('open'))updPanel();}
+function updBtn(){var b=$('tabTimer');if(b){b.classList.toggle('run',!!TM.start);var t=b.querySelector('.tt');if(t)t.textContent=TM.start?fmt(elapsed()):'Timer';}if($('tmodal').classList.contains('open'))updPanel();}
 async function wake(on){
  if(on){
   if(!('wakeLock' in navigator)){wakeMsg=NOWAKE;updBtn();return;}
@@ -399,7 +404,6 @@ function stopT(){TM.start=null;TM.next=null;lsSet();wake(false);updBtn();}
 function tick(){if(!TM.start)return;if(TM.next&&Date.now()>=TM.next){while(TM.next<=Date.now())TM.next+=TM.every*60000;lsSet();alarm();}updBtn();}
 setInterval(tick,1000);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){tick();if(TM.start&&!WL)wake(true);}});
-$('playBtn').addEventListener('click',function(e){e.stopPropagation();updPanel();$('tmodal').classList.add('open');});
 $('tGo').addEventListener('click',function(){if(TM.start)stopT();else startT();updPanel();});
 $('tEvery').addEventListener('change',function(){TM.every=+this.value;TM.next=(TM.start&&TM.every>0)?Date.now()+TM.every*60000:null;lsSet();});
 $('tClose').addEventListener('click',function(){$('tmodal').classList.remove('open');});
