@@ -8,4 +8,6 @@ App compagna per giocare su PS5 (schema comandi Default): combinazioni di tasti 
 - Preferiti, "Lo so" e comandi aggiunti restano solo sul tuo telefono.
 - Comandi e consigli di base sono in `dati/dati.json`.
 
+Caratteri Barlow Condensed e Inter inclusi nella cartella `font/`, con licenza SIL Open Font License 1.1 (file OFL-*.txt).
+
 Novità di ogni versione: [NOVITA.md](NOVITA.md).

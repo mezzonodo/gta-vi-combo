@@ -1,5 +1,8 @@
 # Novità
 
+## 1.2.1 — 2026-12-01
+I caratteri (Barlow Condensed e Inter, licenza SIL OFL 1.1) sono inclusi nell'app: niente più collegamenti a Google Fonts.
+
 ## 1.2.0 — 2026-12-01
 Scorri col dito a destra o a sinistra per cambiare categoria. Su iPhone i pannelli (Assistenza, timer, guida) non finiscono più sotto ora e batteria.
 
