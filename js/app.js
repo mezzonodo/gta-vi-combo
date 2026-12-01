@@ -13,10 +13,10 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 
 /* ---------- Icone tasti ---------- */
 var IC={
- tri:'<svg viewBox="0 0 24 24" fill="none" stroke-linejoin="round"><polygon points="12,4.4 20,18.4 4,18.4" stroke="#4be3a1" stroke-width="2.4"/></svg>',
- cir:'<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7.4" stroke="#ff6478" stroke-width="2.4"/></svg>',
- crs:'<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><path d="M6.4 6.4L17.6 17.6M17.6 6.4L6.4 17.6" stroke="#86b0ff" stroke-width="2.6"/></svg>',
- sqr:'<svg viewBox="0 0 24 24" fill="none"><rect x="5.8" y="5.8" width="12.4" height="12.4" rx="1.2" stroke="#ff86dd" stroke-width="2.4"/></svg>'
+ tri:'<svg viewBox="0 0 24 24" fill="none" stroke-linejoin="miter"><polygon points="12,4.6 19.8,18.2 4.2,18.2" stroke="#4be3a1" stroke-width="1.9"/></svg>',
+ cir:'<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7.4" stroke="#ff6478" stroke-width="1.9"/></svg>',
+ crs:'<svg viewBox="0 0 24 24" fill="none" stroke-linecap="butt"><path d="M6.4 6.4L17.6 17.6M17.6 6.4L6.4 17.6" stroke="#86b0ff" stroke-width="2"/></svg>',
+ sqr:'<svg viewBox="0 0 24 24" fill="none"><rect x="5.8" y="5.8" width="12.4" height="12.4" rx=".6" stroke="#ff86dd" stroke-width="1.9"/></svg>'
 };
 function dpad(d){
  var A={su:[9,2.5,6,7.5],giu:[9,14,6,7.5],sinistra:[2.5,9,7.5,6],destra:[14,9,7.5,6]};

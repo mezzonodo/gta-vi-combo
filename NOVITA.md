@@ -1,5 +1,8 @@
 # Novità
 
+## 1.4.1 — 2026-12-01
+Modalità gioco in stile vetro con lo sfondo dell'app, icone nuove (impronte, pistola, yacht, soldi). Si apre subito sui tastoni; Guida comprende anche i veicoli; in "Da provare" il tasto ✓ toglie la stella. Simboli dei tasti PlayStation più sottili e precisi.
+
 ## 1.4.0 — 2026-12-01
 Modalità gioco: il pulsante GIOCA avvia il timer e apre una schermata a tastoni grandi (Guida, A piedi, Combatti, Veicoli, Barche, Aerei). Prima compaiono a tutto schermo i consigli con la stella, da provare in partita. In orizzontale e su tablet si può scegliere la vista metà comandi e metà consigli. "+ Aggiungi comando" ora è in cima alla scheda Comandi. Nei consigli la parte chiave è in grassetto.
 

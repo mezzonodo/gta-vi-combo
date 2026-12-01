@@ -534,3 +534,34 @@ body.inGioco{overflow:hidden}
 .gRow.gTip .gAz{font-weight:400}
 .gAz{font-weight:700}
 .pieNo{font-weight:400}.pieVer{font-weight:300}
+/* 1.4.1: modalità gioco in stile vetro, con lo sfondo dell'app */
+body.inGioco header,body.inGioco .layout,body.inGioco #dock{visibility:hidden}
+.gioco{background:rgba(14,6,34,.38);gap:12px;padding-top:calc(8px + env(safe-area-inset-top,0px))}
+.gIc{width:48px;height:48px;padding:12px;background:rgba(26,11,46,.66);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:rgba(255,255,255,.3)}
+.gT{font-size:26px}
+.gTasto{color:#fff;border:1.5px solid rgba(255,198,77,.6);background:linear-gradient(160deg,rgba(255,226,122,.26) 0%,rgba(255,154,60,.16) 55%,rgba(255,61,139,.16) 100%),rgba(22,9,44,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 28px rgba(0,0,0,.35);transition:transform .1s,background .1s}
+.gTasto:active{transform:scale(.97);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 12px rgba(0,0,0,.35)}
+.gTasto .gTi{color:#ffd66b;filter:drop-shadow(0 0 10px rgba(255,198,77,.45))}
+.gTasto svg{stroke-width:1.8}
+.gTl{text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.gTasto.stella{border-color:rgba(255,106,168,.75);background:linear-gradient(160deg,rgba(255,154,196,.3) 0%,rgba(255,61,139,.22) 60%,rgba(255,154,60,.14) 100%),rgba(22,9,44,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 28px rgba(0,0,0,.35)}
+.gTasto.stella .gTi{color:#ff8cbd;filter:drop-shadow(0 0 10px rgba(255,61,139,.55))}
+.gN{background:#ff3d8b;color:#fff}
+.gRow,.gCard{background:rgba(26,11,46,.66);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:rgba(255,255,255,.2)}
+.gRow.gStar{border:1.5px solid rgba(255,198,77,.7)}
+.gSeq{zoom:1.15}
+.gOk{flex:none;order:-1;width:44px;height:44px;border-radius:12px;border:1.5px solid rgba(63,224,208,.7);background:rgba(20,70,70,.6);color:var(--teal);font-size:22px;font-weight:800;cursor:pointer}
+.gRow.gTip .gOk+.gAz{flex-basis:calc(100% - 60px)}
+.gTit{color:#ffd66b}
+.gTit svg{stroke-width:1.8}
+@media (orientation:landscape) and (max-height:600px){
+ .gioco{padding-top:calc(6px + env(safe-area-inset-top,0px));gap:8px}
+ .gIc{width:42px;height:42px;padding:10px}
+ .gT{font-size:22px}
+ .gTit{font-size:28px}.gTit .gTi{width:28px;height:28px}
+ .gTi{width:36px;height:36px}.gTl{font-size:24px}
+ .gTasto{gap:6px}
+}
+.gTasto .gTi{width:clamp(46px,14vw,68px);height:clamp(46px,14vw,68px)}
+.gTit{font-size:28px;text-overflow:ellipsis;flex:1 1 auto}
+@media (orientation:landscape) and (max-height:600px){.gTasto .gTi{width:44px;height:44px}}

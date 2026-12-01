@@ -3,7 +3,16 @@
 var KON='gvc_gioco_on',KSPLIT='gvc_gioco_meta';
 var G={vista:'prov',cat:null,i:0,split:false};
 try{G.split=localStorage.getItem(KSPLIT)==='1';}catch(e){}
-var CAT_G=[['Guida','Guida'],['A piedi','A piedi'],['Combattimento','Combatti'],['Veicoli','Veicoli'],['Barche','Barche'],['Aerei','Aerei']];
+var CAT_G=[['Guida','Guida',['Guida','Veicoli']],['A piedi','A piedi',['A piedi']],['Combattimento','Combatti',['Combattimento']],['Barche','Barche',['Barche']],['Aerei','Aerei',['Aerei']],['Soldi','Soldi',['Soldi']]];
+function sv(p,f){return '<svg viewBox="0 0 24 24" aria-hidden="true" '+(f?'fill="currentColor" stroke="none"':'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"')+'>'+p+'</svg>';}
+var ICG={
+ 'Guida':sv('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.3"/><path d="M3.2 11.2c2.6-.8 5.6-1.2 8.8-1.2s6.2.4 8.8 1.2M9.9 13.1 7.3 20.4M14.1 13.1l2.6 7.3"/>'),
+ 'A piedi':sv('<g transform="rotate(-12 8 15)"><ellipse cx="8" cy="13.2" rx="2.4" ry="3.6"/><ellipse cx="8" cy="19.4" rx="1.8" ry="1.7"/></g><g transform="rotate(10 16 8)"><ellipse cx="16" cy="5.6" rx="2.4" ry="3.6"/><ellipse cx="16" cy="11.8" rx="1.8" ry="1.7"/></g>',1),
+ 'Combattimento':sv('<path d="M2.5 7.5h17.2l1.3 1.2v3H14.6l-.9 1.8h-3.1l-1.7 6.5H4.6l1.8-6.9-3.9-.1z"/><path d="M10.8 13.4c.3 1 1 1.6 2 1.6M18.2 7.5V5.8"/>'),
+ 'Barche':sv('<path d="M2 15.2h20l-2.7 4.1H5.2z"/><path d="M4.6 15.2 7.3 12h10.1l2.8 3.2"/><path d="M8.9 12l1.7-2.4h4.7l1.5 2.4M13 9.6V6.4l3.2 1.1"/><path d="M7.5 13.7h1M10.6 13.7h1M13.7 13.7h1"/>'),
+ 'Aerei':sv('<path d="M12 2.8c.9 0 1.5.8 1.5 1.8v5.2l7.3 4.2v2.1l-7.3-2.3v4.3l2.2 1.6v1.6L12 20.4l-3.7.9v-1.6l2.2-1.6V13.8L3.2 16.1V14l7.3-4.2V4.6c0-1 .6-1.8 1.5-1.8z"/>'),
+ 'Soldi':sv('<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/>')
+};
 var I={
  star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>',
  x:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -27,8 +36,9 @@ function barra(sx,titolo){
   (G.vista==='cat'&&largo()?'<button class="gIc" data-g="split" aria-label="'+(G.split?'Tutto intero':'Metà comandi, metà consigli')+'">'+(G.split?I.one:I.split)+'</button>':'')+
   '<button class="gIc" data-g="esci" aria-label="Esci e ferma il timer">'+I.x+'</button></div>';
 }
-function rigaCmd(d){return '<div class="gRow'+(d.preferito?' gStar':'')+'"><div class="gAz">'+(d.preferito?'<span class="gSi">'+I.star+'</span>':'')+esc(d.azione)+'</div><div class="seq gSeq">'+renderSeq(d.sequenza||'')+'</div></div>';}
-function rigaTip(t){return '<div class="gRow gTip'+(t.preferito?' gStar':'')+'"><div class="gAz">'+(t.preferito?'<span class="gSi">'+I.star+'</span>':'')+tipTxt(t.testo)+'</div>'+(t.tasti?'<div class="seq gSeq">'+renderSeq(t.tasti)+'</div>':'')+'</div>';}
+function okBtn(k,id){return G.cat==='*'&&G.vista==='cat'?'<button class="gOk" data-g="provato" data-k="'+k+'" data-id="'+esc(id)+'" aria-label="Provato, togli la stella">✓</button>':'';}
+function rigaCmd(d){return '<div class="gRow'+(d.preferito?' gStar':'')+'">'+okBtn('c',d.id)+'<div class="gAz">'+(d.preferito?'<span class="gSi">'+I.star+'</span>':'')+esc(d.azione)+'</div><div class="seq gSeq">'+renderSeq(d.sequenza||'')+'</div></div>';}
+function rigaTip(t){return '<div class="gRow gTip'+(t.preferito?' gStar':'')+'">'+okBtn('t',t.id)+'<div class="gAz">'+(t.preferito?'<span class="gSi">'+I.star+'</span>':'')+tipTxt(t.testo)+'</div>'+(t.tasti?'<div class="seq gSeq">'+renderSeq(t.tasti)+'</div>':'')+'</div>';}
 function ordina(a){return a.filter(function(x){return x.preferito;}).concat(a.filter(function(x){return !x.preferito;}));}
 
 function disegna(){
@@ -46,13 +56,14 @@ function disegna(){
   var n=daProvare().length+cmdStella().length;
   h=barra()+'<div class="gGrid">'+
    '<button class="gTasto stella" data-g="cat" data-c="*"><span class="gTi">'+I.star+'</span><span class="gTl">Da provare</span>'+(n?'<span class="gN">'+n+'</span>':'')+'</button>'+
-   CAT_G.map(function(c){return '<button class="gTasto" data-g="cat" data-c="'+esc(c[0])+'"><span class="gTi">'+catIcon(c[0])+'</span><span class="gTl">'+c[1]+'</span></button>';}).join('')+'</div>';
+   CAT_G.map(function(c){return '<button class="gTasto" data-g="cat" data-c="'+esc(c[0])+'"><span class="gTi">'+ICG[c[0]]+'</span><span class="gTl">'+c[1]+'</span></button>';}).join('')+'</div>';
  }else{
   var stella=G.cat==='*';
-  var cm=stella?cmdStella():ordina(DATA.filter(function(d){return d.categoria===G.cat;}));
-  var tp=stella?daProvare():ordina(TIPS.filter(function(t){return t.categoria===G.cat&&!t.conosciuto;}));
-  var nome=stella?'Da provare':(CAT_G.filter(function(c){return c[0]===G.cat;})[0]||[0,G.cat])[1];
-  var ic=stella?I.star:catIcon(G.cat);
+  var cg=CAT_G.filter(function(c){return c[0]===G.cat;})[0]||[G.cat,G.cat,[G.cat]];
+  var cm=stella?cmdStella():ordina(DATA.filter(function(d){return cg[2].indexOf(d.categoria)>=0;}));
+  var tp=stella?daProvare():ordina(TIPS.filter(function(t){return cg[2].indexOf(t.categoria)>=0&&!t.conosciuto;}));
+  var nome=stella?'Da provare':cg[1];
+  var ic=stella?I.star:ICG[G.cat];
   var colC='<div class="gCol">'+(cm.length?'<div class="gSec">'+I.pad+'</div>'+cm.map(rigaCmd).join(''):'')+'</div>';
   var colT='<div class="gCol">'+(tp.length?'<div class="gSec y">'+IC2.bulb+'</div>'+tp.map(rigaTip).join(''):'')+'</div>';
   var vuoto=!cm.length&&!tp.length?'<div class="gVuoto">'+I.star+'<p>Tocca la stella su un comando o un consiglio per vederlo qui.</p></div>':'';
@@ -63,7 +74,7 @@ function disegna(){
  var ls=box.querySelector('.gLista');if(ls)ls.scrollTop=0;
 }
 function apri(){
- G.vista=daProvare().length?'prov':'tasti';G.i=0;
+ G.vista='tasti';G.i=0;
  box.classList.add('open');document.body.classList.add('inGioco');
  try{localStorage.setItem(KON,'1');}catch(e){}
  var tm=$g('tmodal');if(tm)tm.classList.remove('open');
@@ -85,9 +96,9 @@ box.addEventListener('click',function(e){
  if(a==='esci'){stopT();return;}
  if(a==='dopo'){G.i++;disegna();return;}
  if(a==='salta'){G.vista='tasti';disegna();return;}
- if(a==='provato'){var id=b.getAttribute('data-id');var t=TIPS.filter(function(x){return String(x.id)===id;})[0];
-  if(t){t.preferito=false;google.script.run.withFailureHandler(function(){t.preferito=true;toast('Modifica non salvata');}).setTipFavorite(t.id,false);}
-  if(!daProvare().length)G.vista='tasti';disegna();return;}
+ if(a==='provato'){var id=b.getAttribute('data-id'),isC=b.getAttribute('data-k')==='c';var t=(isC?DATA:TIPS).filter(function(x){return String(x.id)===id;})[0];
+  if(t){t.preferito=false;var gs=google.script.run.withFailureHandler(function(){t.preferito=true;toast('Modifica non salvata');disegna();});if(isC)gs.setFavorite(t.id,false);else gs.setTipFavorite(t.id,false);toast('Provato: tolto da Da provare');}
+  disegna();return;}
  if(a==='cat'){G.cat=b.getAttribute('data-c');G.vista='cat';disegna();return;}
  if(a==='indietro'){G.vista='tasti';disegna();return;}
  if(a==='split'){G.split=!G.split;try{localStorage.setItem(KSPLIT,G.split?'1':'0');}catch(e2){}disegna();return;}
