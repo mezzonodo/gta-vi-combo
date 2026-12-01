@@ -1,0 +1,846 @@
+{
+ "versione": "0.1",
+ "comandi": [
+  {
+   "id": 1.0,
+   "categoria": "Guida",
+   "azione": "Lascia motore acceso",
+   "sequenza": "Doppio tocco Triangolo",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": "Scendere lasciando motore acceso. Restano accesi fari e radio; tocco singolo spegne; barca continua a muoversi; rischio furto"
+  },
+  {
+   "id": 2.0,
+   "categoria": "Guida",
+   "azione": "Portiera in faccia",
+   "sequenza": "Quadrato",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": "Spalancare la portiera guidando. Colpisce pedoni o ciclisti; in moto da un calcio"
+  },
+  {
+   "id": 3.0,
+   "categoria": "Guida",
+   "azione": "Fari",
+   "sequenza": "Cerchio",
+   "personaggio": "Entrambi",
+   "affidabilita": "Da verificare",
+   "note": "Fari e cambio abbaglianti. Tenere Cerchio per abbassarsi in auto"
+  },
+  {
+   "id": 4.0,
+   "categoria": "Guida",
+   "azione": "Frecce",
+   "sequenza": "Croce sinistra o destra",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": ""
+  },
+  {
+   "id": 5.0,
+   "categoria": "Guida",
+   "azione": "Radio",
+   "sequenza": "Tieni croce sinistra",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": "Radio on/off"
+  },
+  {
+   "id": 6.0,
+   "categoria": "Guida",
+   "azione": "Insulta guidatore",
+   "sequenza": "R3",
+   "personaggio": "Entrambi",
+   "affidabilita": "Da verificare",
+   "note": "Insultare un altro guidatore. Fonti in contrasto: click singolo o doppio"
+  },
+  {
+   "id": 7.0,
+   "categoria": "Guida",
+   "azione": "Dito medio",
+   "sequenza": "R1 guidando; a piedi L2 + R1",
+   "personaggio": "Entrambi",
+   "affidabilita": "Da verificare",
+   "note": "Gesto del dito"
+  },
+  {
+   "id": 8.0,
+   "categoria": "Guida",
+   "azione": "Guida automatica",
+   "sequenza": "Punto sulla mappa; tieni croce giu; poi tieni Cerchio",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": "Una fonte aggiunge Options prima di Cerchio"
+  },
+  {
+   "id": 9.0,
+   "categoria": "Guida",
+   "azione": "Menu auto",
+   "sequenza": "Tieni croce sinistra",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": ""
+  },
+  {
+   "id": 10.0,
+   "categoria": "Veicoli",
+   "azione": "Spingi auto",
+   "sequenza": "Avvicinarsi davanti o dietro e spingere",
+   "personaggio": "Entrambi",
+   "affidabilita": "Da verificare",
+   "note": "Spingere auto bloccata. Sabbia o fango"
+  },
+  {
+   "id": 11.0,
+   "categoria": "Veicoli",
+   "azione": "Raddrizza veicolo",
+   "sequenza": "L3 + tieni Quadrato",
+   "personaggio": "Entrambi",
+   "affidabilita": "Da verificare",
+   "note": "Raddrizzare veicolo ribaltato. Anche barche e moto d acqua"
+  },
+  {
+   "id": 12.0,
+   "categoria": "Veicoli",
+   "azione": "Convoglio",
+   "sequenza": "Tieni croce destra; partner guida; dalla seconda auto chiedi di seguirti",
+   "personaggio": "Entrambi",
+   "affidabilita": "Da verificare",
+   "note": "Convoglio a due auto. Jason e Lucia insieme"
+  },
+  {
+   "id": 13.0,
+   "categoria": "A piedi",
+   "azione": "Correre",
+   "sequenza": "L3",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": ""
+  },
+  {
+   "id": 14.0,
+   "categoria": "A piedi",
+   "azione": "Salta / arrampica",
+   "sequenza": "Croce",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": "Saltare o arrampicarsi"
+  },
+  {
+   "id": 15.0,
+   "categoria": "A piedi",
+   "azione": "Accovacciati",
+   "sequenza": "Cerchio",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": "Accovacciarsi"
+  },
+  {
+   "id": 16.0,
+   "categoria": "A piedi",
+   "azione": "Copertura",
+   "sequenza": "R1",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": ""
+  },
+  {
+   "id": 17.0,
+   "categoria": "A piedi",
+   "azione": "Focus",
+   "sequenza": "L3 + R3",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": "Focus (rallenta il tempo). Si allunga con poligono golf biliardo pesca"
+  },
+  {
+   "id": 18.0,
+   "categoria": "A piedi",
+   "azione": "Appoggiati",
+   "sequenza": "Tieni Cerchio vicino",
+   "personaggio": "Entrambi",
+   "affidabilita": "Da verificare",
+   "note": "Appoggiarsi a muro o auto"
+  },
+  {
+   "id": 19.0,
+   "categoria": "A piedi",
+   "azione": "Ringhiera",
+   "sequenza": "L3 vicino",
+   "personaggio": "Entrambi",
+   "affidabilita": "Da verificare",
+   "note": "Appoggiarsi a ringhiera"
+  },
+  {
+   "id": 20.0,
+   "categoria": "A piedi",
+   "azione": "Siediti sul bordo",
+   "sequenza": "Tieni Cerchio sul bordo",
+   "personaggio": "Entrambi",
+   "affidabilita": "Da verificare",
+   "note": "Sedersi su molo o piscina"
+  },
+  {
+   "id": 21.0,
+   "categoria": "A piedi",
+   "azione": "Visiera cappello",
+   "sequenza": "Tieni L1 + croce",
+   "personaggio": "Entrambi",
+   "affidabilita": "Da verificare",
+   "note": "Girare visiera cappello"
+  },
+  {
+   "id": 22.0,
+   "categoria": "A piedi",
+   "azione": "Cambia mano",
+   "sequenza": "Croce sinistra con oggetto",
+   "personaggio": "Entrambi",
+   "affidabilita": "Da verificare",
+   "note": "Cambiare mano all oggetto"
+  },
+  {
+   "id": 23.0,
+   "categoria": "A piedi",
+   "azione": "Prima persona",
+   "sequenza": "Tieni L2 + R3",
+   "personaggio": "Entrambi",
+   "affidabilita": "Da verificare",
+   "note": "Guardarsi intorno in prima persona"
+  },
+  {
+   "id": 24.0,
+   "categoria": "A piedi",
+   "azione": "Dai cibo al partner",
+   "sequenza": "R2 sul partner con oggetto in mano",
+   "personaggio": "Entrambi",
+   "affidabilita": "Da verificare",
+   "note": "Dare cibo o bevanda al partner"
+  },
+  {
+   "id": 25.0,
+   "categoria": "A piedi",
+   "azione": "Bacio lungo",
+   "sequenza": "Tieni premuto tasto bacio",
+   "personaggio": "Entrambi",
+   "affidabilita": "Da verificare",
+   "note": "Bacio piu lungo"
+  },
+  {
+   "id": 26.0,
+   "categoria": "Combattimento",
+   "azione": "Aggancia nemico",
+   "sequenza": "Tieni L2",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": "Agganciare il nemico. Rilasciare contro piu avversari"
+  },
+  {
+   "id": 27.0,
+   "categoria": "Combattimento",
+   "azione": "Pugno / calcio",
+   "sequenza": "Quadrato",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": "Pugno o calcio. Dipende dalla distanza"
+  },
+  {
+   "id": 28.0,
+   "categoria": "Combattimento",
+   "azione": "Parata",
+   "sequenza": "Tieni Croce",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": ""
+  },
+  {
+   "id": 29.0,
+   "categoria": "Combattimento",
+   "azione": "Schiva e contrattacca",
+   "sequenza": "Croce prima del colpo; poi Quadrato",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": "Schivata e contrattacco"
+  },
+  {
+   "id": 30.0,
+   "categoria": "Combattimento",
+   "azione": "Presa",
+   "sequenza": "Tieni R2",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": "Poi stick sinistro + tasto decidono la mossa"
+  },
+  {
+   "id": 31.0,
+   "categoria": "Combattimento",
+   "azione": "Proiezione",
+   "sequenza": "R2; stick giu + tieni Quadrato; giu + tocca Quadrato per finire",
+   "personaggio": "Entrambi",
+   "affidabilita": "Da verificare",
+   "note": ""
+  },
+  {
+   "id": 32.0,
+   "categoria": "Combattimento",
+   "azione": "Suplex da dietro",
+   "sequenza": "Tieni R2 + stick giu-sinistra + premi ripetutamente Quadrato",
+   "personaggio": "Jason",
+   "affidabilita": "Da verificare",
+   "note": ""
+  },
+  {
+   "id": 33.0,
+   "categoria": "Combattimento",
+   "azione": "Suplex frontale",
+   "sequenza": "R2; tieni Quadrato per girare dietro; stick giu + premi ripetutamente Quadrato",
+   "personaggio": "Jason",
+   "affidabilita": "Da verificare",
+   "note": ""
+  },
+  {
+   "id": 34.0,
+   "categoria": "Aerei",
+   "azione": "Accelera / sali",
+   "sequenza": "Tieni R2",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": "Gas al massimo per decollare, anche in acqua con l idrovolante."
+  },
+  {
+   "id": 35.0,
+   "categoria": "Aerei",
+   "azione": "Rallenta / scendi",
+   "sequenza": "Tieni L2",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": "Usalo in avvicinamento per atterrare."
+  },
+  {
+   "id": 36.0,
+   "categoria": "Aerei",
+   "azione": "Cabra / picchia",
+   "sequenza": "stick giu o stick su",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": "Stick indietro alza il muso. Se ti sembra invertito: Impostazioni > Controller > Comandi invertiti > Movimento aereo."
+  },
+  {
+   "id": 37.0,
+   "categoria": "Aerei",
+   "azione": "Inclina le ali",
+   "sequenza": "stick sinistra o stick destra",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": "Rollio a sinistra o a destra."
+  },
+  {
+   "id": 38.0,
+   "categoria": "Aerei",
+   "azione": "Carrello",
+   "sequenza": "L3",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": "Ritrailo dopo il decollo, riabbassalo prima di atterrare."
+  },
+  {
+   "id": 39.0,
+   "categoria": "Aerei",
+   "azione": "Timone",
+   "sequenza": "Tieni Quadrato o tieni Cerchio",
+   "personaggio": "Entrambi",
+   "affidabilita": "Da verificare",
+   "note": "Due fonti dicono Quadrato/Cerchio, una dice L1/R1. Funziona anche in acqua."
+  },
+  {
+   "id": 40.0,
+   "categoria": "Aerei",
+   "azione": "Spara",
+   "sequenza": "R1",
+   "personaggio": "Entrambi",
+   "affidabilita": "Da verificare",
+   "note": "Una fonte indica R1, un altra Croce."
+  },
+  {
+   "id": 41.0,
+   "categoria": "Aerei",
+   "azione": "Hover automatico",
+   "sequenza": "croce su",
+   "personaggio": "Entrambi",
+   "affidabilita": "Da verificare",
+   "note": "Solo elicottero, fonte singola. Un altra fonte indica la croce su per il telefono."
+  },
+  {
+   "id": 42.0,
+   "categoria": "Aerei",
+   "azione": "Guarda dietro",
+   "sequenza": "R3",
+   "personaggio": "Entrambi",
+   "affidabilita": "Da verificare",
+   "note": "Fonte singola."
+  },
+  {
+   "id": 43.0,
+   "categoria": "Barche",
+   "azione": "Accelera",
+   "sequenza": "R2",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": "Come in auto."
+  },
+  {
+   "id": 44.0,
+   "categoria": "Barche",
+   "azione": "Rallenta / retromarcia",
+   "sequenza": "Tieni L2",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": "Fermati così sopra i punti di immersione o di pesca."
+  },
+  {
+   "id": 45.0,
+   "categoria": "Barche",
+   "azione": "Virata stretta",
+   "sequenza": "Tieni Croce mentre sterzi",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": "Effetto freno a mano."
+  },
+  {
+   "id": 46.0,
+   "categoria": "Barche",
+   "azione": "Cammina sul ponte",
+   "sequenza": "Doppio tocco Triangolo",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": "La barca tiene la rotta mentre ti muovi."
+  },
+  {
+   "id": 47.0,
+   "categoria": "Barche",
+   "azione": "Scendi",
+   "sequenza": "Triangolo",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": ""
+  },
+  {
+   "id": 48.0,
+   "categoria": "Barche",
+   "azione": "Guida automatica",
+   "sequenza": "croce giu; Options; tieni Cerchio",
+   "personaggio": "Entrambi",
+   "affidabilita": "Confermato",
+   "note": "Punto sulla mappa in acqua. L2 e R2 cambiano velocità."
+  },
+  {
+   "id": 49.0,
+   "categoria": "Barche",
+   "azione": "Rimetti in acqua",
+   "sequenza": "Tieni L1 vicino allo scafo",
+   "personaggio": "Entrambi",
+   "affidabilita": "Da verificare",
+   "note": "Funziona anche spingendo lo scafo a piedi."
+  },
+  {
+   "id": 50.0,
+   "categoria": "Barche",
+   "azione": "Clacson / nitro",
+   "sequenza": "L3",
+   "personaggio": "Entrambi",
+   "affidabilita": "Da verificare",
+   "note": "Fonte singola."
+  },
+  {
+   "id": 51.0,
+   "categoria": "Barche",
+   "azione": "Sgancia dal rimorchio",
+   "sequenza": "Cerchio",
+   "personaggio": "Entrambi",
+   "affidabilita": "Da verificare",
+   "note": "In retromarcia sullo scivolo, rimorchio in acqua. Fonte singola."
+  },
+  {
+   "id": 52.0,
+   "categoria": "Barche",
+   "azione": "Info veicolo e carburante",
+   "sequenza": "croce giu",
+   "personaggio": "Entrambi",
+   "affidabilita": "Da verificare",
+   "note": "Fonte singola."
+  }
+ ],
+ "consigli": [
+  {
+   "id": 1.0,
+   "categoria": "Guida",
+   "testo": "Curva più stretta: tieni il freno a mano mentre sterzi.",
+   "tasti": "Tieni Croce",
+   "affidabilita": ""
+  },
+  {
+   "id": 2.0,
+   "categoria": "Guida",
+   "testo": "Sgommata da fermo: tieni accelera e freno insieme, poi molla il freno per partire forte (come in GTA V).",
+   "tasti": "Tieni R2 + tieni L2",
+   "affidabilita": "Da verificare"
+  },
+  {
+   "id": 3.0,
+   "categoria": "Guida",
+   "testo": "Drift: entra in curva, dai un tocco di freno a mano e controsterza dosando il gas. Se lo tieni troppo l’auto si ferma.",
+   "tasti": "Croce",
+   "affidabilita": "Da verificare"
+  },
+  {
+   "id": 4.0,
+   "categoria": "Guida",
+   "testo": "Con le muscle car a trazione posteriore dosa il gas da fermo, altrimenti il retro scappa.",
+   "tasti": "R2",
+   "affidabilita": ""
+  },
+  {
+   "id": 5.0,
+   "categoria": "Guida",
+   "testo": "Su PS5 il limitatore di velocità adattivo tiene una velocità costante se tieni R2 al punto di resistenza del grilletto.",
+   "tasti": "R2",
+   "affidabilita": ""
+  },
+  {
+   "id": 6.0,
+   "categoria": "Guida",
+   "testo": "Abbassati alla guida per passare vicino alla polizia senza farti riconoscere.",
+   "tasti": "Tieni Cerchio",
+   "affidabilita": ""
+  },
+  {
+   "id": 7.0,
+   "categoria": "Guida",
+   "testo": "Ripara l’auto gratis: fai un salvataggio manuale e ricaricalo.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 8.0,
+   "categoria": "Guida",
+   "testo": "Dopo una fuga ridipingi l’auto al Pay ’n’ Spray per far calare l’attenzione della polizia.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 9.0,
+   "categoria": "Guida",
+   "testo": "Per seminare la polizia usa una moto sportiva nel traffico; con gli elicotteri (4 stelle o più) segui i binari fuori città.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 10.0,
+   "categoria": "Veicoli",
+   "testo": "Tutti i veicoli consumano carburante, anche aerei ed elicotteri: tieni d’occhio il serbatoio.",
+   "tasti": "croce giu",
+   "affidabilita": ""
+  },
+  {
+   "id": 11.0,
+   "categoria": "Veicoli",
+   "testo": "Dal Capitolo 2 puoi registrare un’auto rubata come veicolo personale e richiamarla con l’app Scooter Bros.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 12.0,
+   "categoria": "Veicoli",
+   "testo": "Ogni Mod Shop è specializzato in un tipo di veicolo: scegli quello giusto per le modifiche.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 13.0,
+   "categoria": "Veicoli",
+   "testo": "Scansiona le auto con l’app Waink: la scorciatoia è tenere la croce su.",
+   "tasti": "Tieni croce su",
+   "affidabilita": ""
+  },
+  {
+   "id": 14.0,
+   "categoria": "Veicoli",
+   "testo": "Viaggio rapido: chiama un taxi, guarda l’autista e tieni Triangolo per pagare (da 100 $ in su).",
+   "tasti": "L2 + tieni Triangolo",
+   "affidabilita": ""
+  },
+  {
+   "id": 15.0,
+   "categoria": "Aerei",
+   "testo": "Per scoprire tutta la mappa in fretta vola in aereo: servono circa 2-3 ore.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 16.0,
+   "categoria": "Aerei",
+   "testo": "Se finisci il carburante in volo ruba un altro aereo: ricompaiono sempre negli stessi punti.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 17.0,
+   "categoria": "Aerei",
+   "testo": "Idrovolante: per ammarare scendi basso sull’acqua e rilascia il gas.",
+   "tasti": "R2",
+   "affidabilita": ""
+  },
+  {
+   "id": 18.0,
+   "categoria": "Aerei",
+   "testo": "Comandi che sembrano invertiti? Impostazioni > Controller > Comandi invertiti > Movimento aereo.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 19.0,
+   "categoria": "Barche",
+   "testo": "Al timone fai doppio tocco: cammini sul ponte e la barca continua ad andare.",
+   "tasti": "Doppio tocco Triangolo",
+   "affidabilita": ""
+  },
+  {
+   "id": 20.0,
+   "categoria": "Barche",
+   "testo": "La guida automatica funziona anche in barca, se il punto sulla mappa è in acqua.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 21.0,
+   "categoria": "Barche",
+   "testo": "Se la barca di Jason affonda lasciala: torna riparata al molo da sola.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 22.0,
+   "categoria": "Barche",
+   "testo": "Non sono state trovate pompe di benzina per barche: non attraversare il mare aperto con poco carburante.",
+   "tasti": "croce giu",
+   "affidabilita": ""
+  },
+  {
+   "id": 23.0,
+   "categoria": "Barche",
+   "testo": "Vicino al bordo della mappa il motore può spegnersi e la barca ribaltarsi.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 24.0,
+   "categoria": "A piedi",
+   "testo": "Allenati ogni giorno con gli attrezzi e prendi proteine dopo: salgono salute e resistenza.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 25.0,
+   "categoria": "A piedi",
+   "testo": "Mangia e bevi a inizio giornata per un bonus alle statistiche.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 26.0,
+   "categoria": "A piedi",
+   "testo": "Non dormire più volte di fila senza mangiare o allenarti: le statistiche calano in fretta.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 27.0,
+   "categoria": "A piedi",
+   "testo": "Studia gli animali col binocolo tenendo R1: finiscono nel database.",
+   "tasti": "Tieni R1",
+   "affidabilita": ""
+  },
+  {
+   "id": 28.0,
+   "categoria": "A piedi",
+   "testo": "Di notte il gioco è molto buio: dormi fino al mattino o regola la luminosità.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 29.0,
+   "categoria": "Combattimento",
+   "testo": "Ricarica il giubbotto antiproiettile da Ammu-Nation: aumenta molto la sopravvivenza.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 30.0,
+   "categoria": "Combattimento",
+   "testo": "Cura rapida: lo Zombix ridà metà vita, l’adrenalina di più.",
+   "tasti": "L1 + Quadrato o L1 + Triangolo",
+   "affidabilita": ""
+  },
+  {
+   "id": 31.0,
+   "categoria": "Combattimento",
+   "testo": "Potenzia il Focus al poligono (Market Range a Rodgers Ranch): si ripete all’infinito.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 32.0,
+   "categoria": "Combattimento",
+   "testo": "Bandana, occhiali e cappello dalla ruota oggetti rendono più difficile farti riconoscere.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 33.0,
+   "categoria": "Soldi",
+   "testo": "Con BuckMe paghi dal conto anche con 0 $ in tasca; sopra i 1000 $ si paga solo dall’app.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 34.0,
+   "categoria": "Soldi",
+   "testo": "I soldi messi nei risparmi di famiglia sono persi per sempre: servono solo ad alzare il limite del conto.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 35.0,
+   "categoria": "Altro",
+   "testo": "Missioni principali: bolle rosa con lettere nere. Secondarie: bolle nere con lettere rosa.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 36.0,
+   "categoria": "Soldi",
+   "testo": "Soldi all’inizio: Gang Operations. Da metà Capitolo 3 le rapine ai negozi rendono molto.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 37.0,
+   "categoria": "Soldi",
+   "testo": "Il conto BuckMe ha un tetto che sale con la storia: 15.000 $ (Cap. 1), 100.000 $ (Cap. 2), 500.000 $ (Cap. 3), 2 milioni (Cap. 4). Oltre il tetto i pagamenti restano in sospeso.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 38.0,
+   "categoria": "Soldi",
+   "testo": "Deposita spesso: i contanti in tasca si perdono se muori o vieni arrestato. Nell’app BuckMe, ATM Finder segna il bancomat più vicino.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 39.0,
+   "categoria": "Soldi",
+   "testo": "Rapina i criminali durante i loro colpi (portavalori, gioiellerie, auto in fuga): 1.000–15.000 $. Nei Capitoli 2 e 3 rende più dei negozi.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 40.0,
+   "categoria": "Soldi",
+   "testo": "Dal Capitolo 2 vendi le auto rubate a Moses (circa 1.000–5.000 $). Dopo una vendita, dormire nel rifugio fa ripartire la sua attesa.",
+   "tasti": "",
+   "affidabilita": "Da verificare"
+  },
+  {
+   "id": 41.0,
+   "categoria": "Soldi",
+   "testo": "Demolition Derby all’Ambrosia Raceway: si ripete e paga 3.800–6.300 $ a vittoria. L’ovale rende circa il doppio del percorso a otto.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 42.0,
+   "categoria": "Soldi",
+   "testo": "Caccia (solo Jason, dal Capitolo 2): Bret compra gli animali. Se parcheggi davanti a lui prende da solo i trofei piccoli dal bagagliaio.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 43.0,
+   "categoria": "Soldi",
+   "testo": "Dal Capitolo 3, nei negozi entra dal retro e distruggi i filmati delle telecamere: la polizia arriva più tardi.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 44.0,
+   "categoria": "Veicoli",
+   "testo": "Evita le auto con l’icona rossa del localizzatore vicino al carburante: se resti fermo qualche secondo arriva la polizia.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 45.0,
+   "categoria": "Veicoli",
+   "testo": "Ripara auto e moto alle pompe di benzina pagando poco.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 46.0,
+   "categoria": "Veicoli",
+   "testo": "Nel bagagliaio dell’auto personale puoi tenere vestiti e armi di ricambio.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 47.0,
+   "categoria": "Veicoli",
+   "testo": "Funzioni dell’auto (bagagliaio, fari, finestrini): tieni la croce a sinistra.",
+   "tasti": "Tieni croce sinistra",
+   "affidabilita": ""
+  },
+  {
+   "id": 48.0,
+   "categoria": "A piedi",
+   "testo": "Puoi mangiare e bere mentre guidi o spari, senza fermarti.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 49.0,
+   "categoria": "A piedi",
+   "testo": "Accarezzare cani e gatti ricarica un po’ di Focus.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 50.0,
+   "categoria": "A piedi",
+   "testo": "Missione nascosta (spoiler): dal Capitolo 2, dopo mezzanotte e da solo, cerca un’auto abbandonata con le luci lampeggianti a ovest dello Starlet Motel. Aumenta per sempre Salute, Resistenza e Focus.",
+   "tasti": "",
+   "affidabilita": "Da verificare"
+  },
+  {
+   "id": 51.0,
+   "categoria": "Altro",
+   "testo": "Per far passare il tempo dormi nel rifugio: con la croce su o giù scegli le 7, le 12:30, le 18 o le 24.",
+   "tasti": "croce su o giu",
+   "affidabilita": ""
+  },
+  {
+   "id": 52.0,
+   "categoria": "Altro",
+   "testo": "Se il controller vibra forte mentre cammini, fermati e scansiona la zona con l’app Waink.",
+   "tasti": "",
+   "affidabilita": ""
+  },
+  {
+   "id": 53.0,
+   "categoria": "Altro",
+   "testo": "Impostazioni > Gameplay: Accessible Combat (subisci meno danni) e Reduced Vehicle Damage (meno danni all’auto).",
+   "tasti": "",
+   "affidabilita": ""
+  }
+ ]
+}

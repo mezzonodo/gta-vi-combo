@@ -1,0 +1,14 @@
+/* Funziona anche senza rete dopo la prima apertura. Cambia VERSIONE a ogni pubblicazione. */
+var VERSIONE='gvc-1.0';
+var FILE=['./','index.html','css/stile.css','js/config.js','js/memoria.js','js/app.js','dati/dati.json','manifest.webmanifest','icone/icona-192.png','icone/icona-512.png'];
+self.addEventListener('install',function(e){e.waitUntil(caches.open(VERSIONE).then(function(c){return c.addAll(FILE);}));self.skipWaiting();});
+self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==VERSIONE;}).map(function(x){return caches.delete(x);}));}));self.clients.claim();});
+self.addEventListener('fetch',function(e){
+  var u=new URL(e.request.url);
+  if(e.request.method!=='GET')return;
+  /* dati e pagina: prima la rete (cosi gli aggiornamenti arrivano), se manca la rete usa la copia */
+  if(u.origin===location.origin&&(u.pathname.endsWith('dati.json')||e.request.mode==='navigate')){
+    e.respondWith(fetch(e.request).then(function(r){var c=r.clone();caches.open(VERSIONE).then(function(x){x.put(e.request,c);});return r;}).catch(function(){return caches.match(e.request,{ignoreSearch:true});}));return;}
+  /* resto (anche i font): prima la copia */
+  e.respondWith(caches.match(e.request).then(function(m){return m||fetch(e.request).then(function(r){if(r.ok||r.type==='opaque'){var c=r.clone();caches.open(VERSIONE).then(function(x){x.put(e.request,c);});}return r;});}));
+});

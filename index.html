@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GTA VI Combo</title>
+<meta name="description" content="App compagna non ufficiale: combinazioni di tasti e consigli di gioco.">
+<meta name="theme-color" content="#14082e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VI Combo">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone/icona-192.png">
+<link rel="apple-touch-icon" href="icone/icona-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/stile.css">
+<script src="js/config.js"></script>
+<script src="js/memoria.js"></script>
+</head>
+<body>
+<div id="bg"></div><div class="shade"></div>
+<header><div class="wrap">
+ <div class="hrow">
+  <div class="brand">
+   <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".6" stop-color="#ff9a3c"/><stop offset="1" stop-color="#ff3d8b"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="12" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/><circle cx="24" cy="25" r="13" fill="url(#lg)"/><rect x="8" y="27" width="32" height="2.4" fill="#1a0a2e"/><rect x="8" y="31.5" width="32" height="3" fill="#1a0a2e"/><rect x="6" y="36" width="36" height="9" fill="#1a0a2e"/></svg>
+   <h1><span class="t1" id="nome1">GTA VI</span><span class="t2" id="nome2">COMBO</span></h1>
+  </div>
+  <div class="search">
+   <button id="playBtn" class="iconbtn pbtn" aria-label="Timer di gioco" title="Timer di gioco"></button>
+  </div>
+ </div>
+</div></header>
+<div class="wrap layout">
+ <main>
+  
+  <div id="list"><div class="empty">Caricamento...</div></div>
+  <footer class="pie">
+   <a class="btn pieBtn" id="consigliApp" href="#" target="_blank" rel="noopener">💡 Consigli per l'app</a>
+   <p class="pieNo">Progetto di fan non ufficiale, non collegato a Rockstar Games.</p>
+   <p class="pieVer" id="pieVer"></p>
+  </footer>
+ </main>
+</div>
+<button class="fab" id="addBtn">+ Nuovo</button>
+<nav id="dock"><div class="dwrap"><div class="sub"><div class="sq" id="sq"><input id="q" type="search" placeholder="Cerca comandi e consigli..." autocomplete="off"><button class="iconbtn" id="qx" aria-label="Cancella ricerca">✕</button></div><div class="subbars" id="subbars"></div></div><div class="tabs" id="tabs"></div></div></nav>
+
+<div class="modal" id="modal">
+ <div class="sheet">
+  <h2 id="mTitle">Nuovo comando</h2>
+  <div class="grid2">
+   <div class="fields">
+    <div><label for="fAzione">Azione</label><input id="fAzione" placeholder="Es. Scivolata in moto" autocomplete="off"></div>
+    <div class="two">
+     <div><label for="fCat">Categoria</label><select id="fCat"></select></div>
+     <div><label for="fChar">Personaggio</label><select id="fChar"><option>Entrambi</option><option>Jason</option><option>Lucia</option></select></div>
+    </div>
+    <div class="two">
+     <div><label for="fRel">Affidabilità</label><select id="fRel"><option>Da verificare</option><option>Confermato</option></select></div>
+     <div><label for="fNote">Note</label><input id="fNote" placeholder="Facoltative" autocomplete="off"></div>
+    </div>
+    <div><label>Sequenza</label><div class="preview" id="preview"></div></div>
+   </div>
+   <div>
+    <div class="seg" id="mods"></div>
+    <div class="ctrl">
+     <div class="srow"><div class="grp" id="shL"></div><div class="grp" id="shR"></div></div>
+     <div class="mainrow">
+      <div class="cl" id="dpad"></div>
+      <div class="midc" id="mid"></div>
+      <div class="cl" id="face"></div>
+     </div>
+     <div class="sticks" id="sticks"></div>
+    </div>
+    <div class="join">
+     <button class="btn" data-join=" + ">+ insieme</button>
+     <button class="btn" data-join="; ">→ poi</button>
+     <button class="btn" id="undo">⌫ Indietro</button>
+     <button class="btn" id="clear">Svuota</button>
+    </div>
+   </div>
+  </div>
+  <div class="actions">
+   <button class="btn" id="cancel">Chiudi</button>
+   <button class="btn primary" id="save">Salva comando</button>
+  </div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="tmodal"><div class="sheet tsheet"><h2>Partita</h2><div class="tel" id="tEl">0:00:00</div><div class="tnow" id="tNow"></div><div class="trow"><label for="tEvery">Avvisami ogni</label><select id="tEvery"><option value="0">Mai</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 ora</option><option value="90">1 ora e 30</option><option value="120">2 ore</option></select></div><div class="twake" id="tWake"></div><div class="actions tact"><button class="btn" id="tClose">Chiudi</button><button class="btn primary" id="tGo">▶ Inizia partita</button></div></div></div>
+<div class="alarm" id="alarm"><div class="abox"><div class="aic">⏸</div><h2>Pausa</h2><p class="atxt" id="aTxt"></p><p class="asub">Alzati, bevi un po’ d’acqua e fai riposare gli occhi per qualche minuto.</p><div class="actions tact"><button class="btn stop" id="aStop">Termina partita</button><button class="btn primary" id="aOk">Ok, continuo</button></div></div></div>
+
+<script src="js/app.js"></script>
+<script>
+(function(){var A=window.APP;
+document.getElementById('nome1').textContent=A.nome1;document.getElementById('nome2').textContent=A.nome2;
+document.getElementById('pieVer').textContent='Versione '+A.versione+' · '+A.novita;
+var c=document.getElementById('consigliApp');
+if(A.moduloConsigli){c.href=A.moduloConsigli;}else{c.removeAttribute('target');c.addEventListener('click',function(e){e.preventDefault();toast('Il modulo per i consigli è in arrivo');});}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
+</body>
+</html>

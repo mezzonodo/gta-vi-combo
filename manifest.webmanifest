@@ -1,0 +1,17 @@
+{
+  "name": "GTA VI Combo",
+  "short_name": "VI Combo",
+  "description": "App compagna non ufficiale: combinazioni di tasti e consigli di gioco.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#120a1f",
+  "theme_color": "#14082e",
+  "icons": [
+    {"src": "icone/icona-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icone/icona-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icone/icona-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
