@@ -1,5 +1,8 @@
 # Novità
 
+## 1.0.4 — 2026-12-01
+Il pulsante "Consigli per l'app" apre il modulo per mandare idee, senza account.
+
 ## 1.0.3 — 2026-12-01
 Numero di versione in piccolo in alto, accanto al nome.
 
