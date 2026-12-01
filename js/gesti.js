@@ -6,7 +6,7 @@ function cats(){
  if(VIEW==='cmds')return {k:'cat',l:CATS};
  return null;
 }
-function bloccato(el){return document.querySelector('.modal.open,.alarm.open,.guida.open')||(el.closest&&el.closest('.bar,.sub,#tabs,input,textarea,select,.modal'));}
+function bloccato(el){return document.querySelector('.modal.open,.alarm.open,.guida.open,.gioco.open')||(el.closest&&el.closest('.bar,.sub,#tabs,input,textarea,select,.modal'));}
 document.addEventListener('touchstart',function(e){if(e.touches.length!==1||bloccato(e.target)){x0=null;return;}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();},{passive:true});
 document.addEventListener('touchend',function(e){
  if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;

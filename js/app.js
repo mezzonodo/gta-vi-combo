@@ -8,6 +8,7 @@ var CHARS=['Tutti','Jason','Lucia'];
 var TCATS=['Tutti','Soldi','Guida','Veicoli','Aerei','Barche','A piedi','Combattimento','Altro'];
 var ANG={'su':0,'destra':90,'giu':180,'sinistra':270,'su-destra':45,'giu-destra':135,'giu-sinistra':225,'su-sinistra':315};
 function $(id){return document.getElementById(id);}
+function tipTxt(x){var s=String(x==null?'':x),i=s.indexOf(':');if(i>1&&i<46)return '<b class="kw">'+esc(s.slice(0,i+1))+'</b>'+esc(s.slice(i+1));return esc(s);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 
 /* ---------- Icone tasti ---------- */
@@ -159,7 +160,7 @@ function render(){
  renderFilters();
  var h;
  if(VIEW==='tips'){h=tipsHtml(tipsList('tips'));}
- else if(VIEW==='cmds'){var r=cmdList('cmds');h=r.length?r.map(cardHtml).join(''):'<div class="empty">Nessun comando trovato.</div>';}
+ else if(VIEW==='cmds'){var r=cmdList('cmds');h='<button class="addRow" data-add="1">+ Aggiungi comando</button>'+(r.length?r.map(cardHtml).join(''):'<div class="empty">Nessun comando trovato.</div>');}
  else{
   var tl=tipsList(VIEW),cl=cmdList(VIEW);
   if(VIEW==='srch'&&!S.q.trim())h='<div class="empty">Scrivi qui sopra cosa cerchi:<br>comandi e consigli insieme.</div>';
@@ -167,7 +168,7 @@ function render(){
   else h=(tl.length?'<div class="sec y">Consigli · '+tl.length+'</div>'+tl.map(tipCard).join(''):'')+(cl.length?'<div class="sec t">Comandi · '+cl.length+'</div>'+cl.map(cardHtml).join(''):'');
  }
  $('list').innerHTML=h;
- $('addBtn').style.display=VIEW==='cmds'?'':'none';
+ $('addBtn').style.display='none';
  $('dock').classList.remove('hide');
  dockH();
 }
@@ -224,6 +225,7 @@ function load(){
   .withFailureHandler(function(e){$('list').innerHTML='<div class="empty">Errore di caricamento: '+esc(e.message)+'</div>';}).getCommands();
 }
 document.addEventListener('click',function(e){
+ if(e.target.closest('[data-add]')){openModal(null);return;}
  if($('modal').classList.contains('open'))return;
  var c=e.target.closest('[data-k]');
  if(c){var k=c.getAttribute('data-k');var cv=c.getAttribute('data-v');if(k==='fav'||k==='ver')S[k]=!S[k];else if(k==='ch'&&S.ch===cv&&cv!=='Tutti')S.ch='Tutti';else S[k]=cv;OPEN=null;render();return;}
@@ -358,7 +360,7 @@ function tipsList(mode){
 function tipCard(t){
  var id=esc(t.id);
  return '<div class="tcard'+(t.preferito?' fav':'')+'">'+
-  '<div class="tt">'+esc(t.testo)+(t.affidabilita==='Da verificare'?' <span class="tq">da verificare</span>':'')+'</div>'+
+  '<div class="tt">'+tipTxt(t.testo)+(t.affidabilita==='Da verificare'?' <span class="tq">da verificare</span>':'')+'</div>'+
   '<div class="tc-bot"><span class="ib sm" title="'+esc(t.categoria)+'">'+catIcon(t.categoria)+'</span><div class="seq tk2">'+(t.tasti?renderSeq(t.tasti):'')+'</div><div class="tc-act">'+
   '<button class="tknow" data-tknow="'+id+'">'+(t.conosciuto?'↺ Riporta':'✓ Lo so')+'</button>'+
   '<button class="tstar'+(t.preferito?' on':'')+'" data-tfav="'+id+'" aria-label="Consiglio preferito">'+(t.preferito?'★':'☆')+'</button></div></div></div>';

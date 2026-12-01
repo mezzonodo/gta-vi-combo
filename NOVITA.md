@@ -1,5 +1,8 @@
 # Novità
 
+## 1.4.0 — 2026-12-01
+Modalità gioco: il pulsante GIOCA avvia il timer e apre una schermata a tastoni grandi (Guida, A piedi, Combatti, Veicoli, Barche, Aerei). Prima compaiono a tutto schermo i consigli con la stella, da provare in partita. In orizzontale e su tablet si può scegliere la vista metà comandi e metà consigli. "+ Aggiungi comando" ora è in cima alla scheda Comandi. Nei consigli la parte chiave è in grassetto.
+
 ## 1.3.0 — 2026-12-01
 La ricerca passa in alto, accanto al triangolo dell'assistenza: con la tastiera aperta lo schermo non salta più. Il timer passa nel menu in basso e mostra ore e minuti. Barra in alto un po' più bassa e pulsanti più pieni, più facili da toccare. La versione si vede anche sui telefoni piccoli.
 
