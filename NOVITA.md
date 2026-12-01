@@ -1,5 +1,8 @@
 # Novità
 
+## 1.4.2 — 2026-12-01
+Modalità gioco con le stesse schede e lo stesso stile dell'app. In ogni situazione Comandi e Consigli sono due schede separate (niente più scorrere fino in fondo); i tastoni mostrano quanti comandi e consigli contengono. Timer con i secondi, centrato in basso insieme alla ✕.
+
 ## 1.4.1 — 2026-12-01
 Modalità gioco in stile vetro con lo sfondo dell'app, icone nuove (impronte, pistola, yacht, soldi). Si apre subito sui tastoni; Guida comprende anche i veicoli; in "Da provare" il tasto ✓ toglie la stella. Simboli dei tasti PlayStation più sottili e precisi.
 
