@@ -868,3 +868,32 @@ body.sitPol .shade::after{right:-20%;background:#2a6aff;animation-delay:.8s}
 .hM.on .hMn b{text-decoration:line-through;text-decoration-color:rgba(255,198,77,.6);color:rgba(251,244,255,.6)}
 .hCapC.chiuso{display:block;padding:0}
 .hCapC.chiuso .hCapT{cursor:default}
+/* 1.8.1: coerenza tra le schermate (controllo su iPhone 13 mini) */
+.hCerca span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.home .hSk{text-align:center;font:800 18px/1 'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.home .hSk.on.y{color:var(--warn)}.home .hSk.on.t{color:var(--teal)}
+.hSchede .hSk{max-width:none}
+.hCapT{align-items:flex-start}
+.hCapT .hCk,.hCapT .hCv{margin-top:2px}
+.hCt span em{font-style:normal;font-weight:700;color:var(--warn)}
+.hChips{gap:5px}
+.hChips span{font-size:12px;padding:5px 8px}
+.hProf{position:relative;gap:10px 14px;padding-right:38px}
+.hPf{flex:1 1 40%;min-width:0}
+.hPf b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hProf .hFr{position:absolute;right:16px;top:50%;transform:translateY(-50%)}
+.hLv{padding:10px 2px;min-height:52px;justify-content:center}
+.hLv .hDv{width:32px;height:32px}
+.hPassi li{font-size:15.5px}
+.hPassi li>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.hPassi li>div>b{font-size:16.5px}
+.hPassi .hSeq{margin:4px 0 0}
+.hGuida,.hProva{border-radius:18px}
+.hStoria,.hProf,.hBox2,.hCapC{border-radius:20px}
+.hTesta{margin:2px 0 4px}
+.hTesta h2{font-size:28px;line-height:1.05}
+.hIntro{font-size:14.5px;font-weight:350}
+.hIntro b{font-weight:700}
+.hEt.t{margin:6px 2px -6px}
+.hMis .hM:first-child{border-top:none}
+.hOra{align-self:flex-start;font-style:normal;font:700 12px/1 Inter,sans-serif;color:#1a0b14;background:var(--warn);padding:5px 8px;border-radius:999px;margin-top:4px}

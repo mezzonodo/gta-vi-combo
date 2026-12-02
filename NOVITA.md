@@ -1,5 +1,8 @@
 # Novità
 
+## 1.8.1 — 2026-12-02
+Ritocchi grafici controllati sulla misura dell'iPhone 13 mini: la ricerca in Home sta su una riga, le schede Principale/Secondarie sono uguali a Consigli/Comandi, nei capitoli la casella è allineata in alto e "ci sei ora" è un'etichetta, in Il tuo stile i diavoletti sono senza scritte spezzate e Jason e Lucia stanno affiancati in Home, nelle guide il titolo di ogni passo sta su una riga e la spiegazione sotto, titoli e testi delle pagine hanno le stesse misure. Profilo criminale con i nomi italiani del gioco: Temprato e Psico.
+
 ## 1.8.0 — 2026-12-02
 La mia storia: missioni con il nome italiano, una breve descrizione e il nome inglese; nuova scheda Secondarie con le storie dei personaggi divise per capitolo; ogni capitolo mostra cosa si sblocca (anche quelli ancora nascosti, senza trama) e i personaggi che incontri. Nuova pagina Il tuo stile: segni il profilo criminale di Jason e Lucia, da Professionale a Irrecuperabile, e se serve compare la guida per tornare Professionale. Nuove guide in pochi passi: Seminare la polizia, Rapina perfetta al negozio, Tornare Professionale, Soldi a inizio partita, con i comandi veloci sotto; compaiono anche in cima alla situazione. 33 consigli hanno ora un titolo breve. Elenchi non ufficiali, con le fonti indicate. Le spunte della storia ripartono da zero una volta, perché l'elenco è cambiato.
 

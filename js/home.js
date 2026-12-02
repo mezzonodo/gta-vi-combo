@@ -52,7 +52,7 @@ function homeHtml(){
  var prova=TIPS.filter(function(t){return t.preferito&&!t.conosciuto;}).length+DATA.filter(function(d){return d.preferito;}).length;
  var gp=GUIDE.filter(function(g){return g.id==='professionale';})[0];
  return '<div class="home">'+
-  '<button class="hCerca" data-h="cerca">'+I.srch+'<span>Cosa ti serve? es. seminare la polizia</span></button>'+
+  '<button class="hCerca" data-h="cerca">'+I.srch+'<span>Cosa ti serve? es. polizia, soldi</span></button>'+
   '<button class="hStoria" data-h="storia"><span class="hRiga"><span class="hEt">La mia storia</span><span class="hAgg">tocca per aggiornare ›</span></span>'+
    '<span class="hCap"><b>'+e_(c.n)+'</b> · '+e_(c.t)+'</span>'+barra()+
    '<span class="hSub">'+nf+' di '+c.m.length+' missioni principali fatte</span>'+chips(c.sblocca)+'</button>'+
@@ -65,7 +65,7 @@ function homeHtml(){
   '<div class="hTutti"><button data-view="tips">Tutti i consigli</button><button data-view="cmds">Tutti i comandi</button></div></div>';
 }
 function passiHtml(g,corto){
- return '<ol class="hPassi">'+g.passi.map(function(p,i){return '<li><span class="hN">'+(i+1)+'</span><div><b>'+e_(p[0])+'</b>'+(corto?'':' <span>'+e_(p[1])+'</span>')+(p[2]?' <span class="seq hSeq">'+renderSeq(p[2])+'</span>':'')+'</div></li>';}).join('')+'</ol>'+
+ return '<ol class="hPassi">'+g.passi.map(function(p,i){return '<li><span class="hN">'+(i+1)+'</span><div><b>'+e_(p[0])+'</b>'+(corto?'':'<span>'+e_(p[1])+'</span>')+(p[2]?' <span class="seq hSeq">'+renderSeq(p[2])+'</span>':'')+'</div></li>';}).join('')+'</ol>'+
   (g.cmd&&g.cmd.length?'<div class="hEt t">Comandi veloci</div><div class="hCmdV">'+g.cmd.map(function(c){return '<div><b>'+e_(c[0])+'</b><span class="seq">'+renderSeq(c[1])+'</span></div>';}).join('')+'</div>':'');
 }
 function testa(col,tit,ic){return '<div class="hTesta" style="--sc:'+col+'"><button class="hInd" data-h="indietro" aria-label="Indietro">'+I.back+'</button>'+(ic?'<span class="hTi">'+ic+'</span>':'')+'<h2>'+e_(tit)+'</h2></div>';}
@@ -88,7 +88,7 @@ function sitHtml(){
   '<button class="hGioca" style="--sc:'+s.col+'" data-h="gioca" data-gc="'+e_(s.gc)+'">'+I.pad+'<span>Apri in modalità gioco</span></button>';
 }
 function profiloHtml(){
- var riga=function(k,nome){return '<div class="hBox2"><div class="hPRiga"><b>'+nome+'</b><span>'+e_(PROF[PR[k]].n)+'</span></div><div class="hLiv">'+PROF.map(function(p,i){return '<button class="hLv'+(PR[k]===i?' on':'')+'" style="--lc:'+p.col+'" data-h="liv" data-k="'+k+'" data-i="'+i+'" aria-pressed="'+(PR[k]===i)+'" aria-label="'+e_(p.n)+'">'+diavolo(i)+'<small>'+e_(p.n)+'</small></button>';}).join('')+'</div><p class="hPx">'+e_(PROF[PR[k]].x)+'</p></div>';};
+ var riga=function(k,nome){return '<div class="hBox2"><div class="hPRiga"><b>'+nome+'</b><span>'+e_(PROF[PR[k]].n)+'</span></div><div class="hLiv">'+PROF.map(function(p,i){return '<button class="hLv'+(PR[k]===i?' on':'')+'" style="--lc:'+p.col+'" data-h="liv" data-k="'+k+'" data-i="'+i+'" aria-pressed="'+(PR[k]===i)+'" aria-label="'+e_(p.n)+'">'+diavolo(i)+'</button>';}).join('')+'</div><p class="hPx">'+e_(PROF[PR[k]].x)+'</p></div>';};
  var gp=GUIDE.filter(function(g){return g.id==='professionale';})[0];
  return '<div class="home">'+testa('#ffe27a','Il tuo stile')+
   '<p class="hIntro">Nel gioco Jason e Lucia hanno un <b>profilo criminale</b> a testa: misura quanto sono puliti i tuoi crimini. Lo vedi nel menu (Touchpad). Segnalo qui e ti mostro i consigli giusti.</p>'+
@@ -116,7 +116,7 @@ function storiaHtml(){
   if(i>ST.cap){h+='<div class="hCapC chiuso"><div class="hCapT"><span class="hCk">'+I.lock+'</span><span class="hCt"><b>'+e_(c.n)+'</b><span>'+tot+' missioni · nome nascosto</span>'+chips(c.sblocca,'sm')+'</span></div></div>';return;}
   var ora=i===ST.cap,ap=ST.aperti[i]!=null?ST.aperti[i]:ora;
   h+='<div class="hCapC'+(ora?' ora':'')+(nf===tot?' fatto':'')+'"><button class="hCapT" data-h="apri" data-i="'+i+'"><span class="hCk">'+(nf===tot?I.ok:'<i style="--f:'+Math.round(nf/tot*100)+'%"></i>')+'</span>'+
-   '<span class="hCt"><b>'+e_(c.n)+(ora?' <em>ci sei ora</em>':'')+'</b><span>'+e_(c.t)+' · '+nf+' di '+tot+'</span>'+chips(c.sblocca,'sm')+chips(c.chi,'sm p')+'</span><span class="hCv'+(ap?' su':'')+'">'+I.chev+'</span></button>';
+   '<span class="hCt"><b>'+e_(c.n)+'</b><span>'+e_(c.t)+' · '+nf+' di '+tot+'</span>'+(ora?'<em class="hOra">ci sei ora</em>':'')+chips(c.sblocca,'sm')+chips(c.chi,'sm p')+'</span><span class="hCv'+(ap?' su':'')+'">'+I.chev+'</span></button>';
   if(ap){
    h+='<div class="hMis">'+c.m.map(function(x){return missione(x,km(x));}).join('')+'</div>';
    if(ora&&i<STORIA.length-1)h+='<button class="hAvanti" data-h="avanti">Sono arrivato al '+e_(STORIA[i+1].n)+' ›</button>';

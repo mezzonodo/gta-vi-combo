@@ -60,9 +60,9 @@ secondarie:[
 /* Profilo criminale: ognuno dei due ha il suo. Misura quanto "pulito" commetti i crimini, non il bene e il male. */
 profilo:[
  {n:'Professionale',col:'#ffe27a',x:'Crimini puliti, nessun morto in più del necessario. Il Focus si ricarica con azioni furtive e colpi non letali.'},
- {n:'Indurito',col:'#ffa84d',x:'Usi la forza quando serve, senza cercare il caos.'},
+ {n:'Temprato',col:'#ffa84d',x:'Usi la forza quando serve, senza cercare il caos.'},
  {n:'Violento',col:'#ff5a5a',x:'Spari spesso per uccidere, anche su poliziotti e passanti. Il Focus arriva dai colpi alla testa.'},
- {n:'Psicopatico',col:'#ff3d8b',x:'Violenza estrema e inutile. Non puoi più arrenderti alla polizia.'},
+ {n:'Psico',col:'#ff3d8b',x:'Violenza estrema e inutile. Non puoi più arrenderti alla polizia.'},
  {n:'Irrecuperabile',col:'#8a8494',x:'Definitivo: non si torna indietro e il Focus non dà più bonus. Prima di arrivarci l’icona si crepa: è l’ultimo avviso.'}
 ],
 /* Guide a passi: si aprono dalla Home e in cima alla situazione collegata */
@@ -85,7 +85,7 @@ guide:[
   ['Niente morti inutili','Non uccidere passanti, poliziotti e animali domestici: è quello che pesa di più.'],
   ['Colpi non letali','Spara per fermare, non per uccidere, e usa le minacce per chiudere gli scontri.'],
   ['Lavori puliti','Resta non visto, fai solo quello che serve e vattene appena finito.'],
-  ['Un gradino alla volta','Da Violento torni a Indurito, poi a Professionale. Se l’icona si crepa fermati subito.']]},
+  ['Un gradino alla volta','Da Violento torni a Temprato, poi a Professionale. Se l’icona si crepa fermati subito.']]},
  {id:'soldi',sit:'soldi',t:'Soldi a inizio partita',col:'#ffc64d',passi:[
   ['Rapina i rapinatori','Colpi dei criminali in giro (portavalori, gioiellerie): 1.000–15.000 $.'],
   ['Auto a Moses','Dal Capitolo II vendi le auto rubate (1.000–5.000 $).'],
