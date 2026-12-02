@@ -3,11 +3,11 @@
 /* Missioni principali. Elenco NON ufficiale (technerdiness.com, confrontato con redbull.com): nomi e ordine possono cambiare.
    J = solo Jason, L = solo Lucia. */
 var STORIA=[
- {n:'Prologo e Capitolo 1',t:'Just Like Paradise',m:['Prologue','Gone Fishing','Gear Up','Lab Fees','Just a Scratch','Unwanted Attention','Pipework','Hey Arnold!','Island Dreams','Feng Shui','Coming Home','Clean Up After Donnie','Buck Me','Down to Earth','Day Release','Clear Skies','Swamped','Don Gone','Recalibration','Tourist Trap','Home Sweet Home','Discharge Time']},
- {n:'Capitolo 2',t:'Paradise Lost',m:["What's in the Bag?",'Just Moved In',"Girls' Trip",'Moses','Ambulance Chaser','Slam Dunk','Daily Driver','Breakfast Run','Coffee Break','Afternoon Delight','Checking Out']},
- {n:'Capitolo 3',t:'Tits Ass Drug Money',m:['Welcome to Vice City',"Dealer's Choice|J",'Dubious Provenance','Mami Knows Best|L','Here, Kitty Kitty|J','Encrypted Hard Drive','Boobie Time|J','Meet the Heders',"Yasmani's Jewelry Jobs",'Car Service|L','Top Billing','First Impressions','Crosstown Traffic|L','Meet Karim|J','Credit Check',"Clonin' Keys, Makin' Gs",'Ride or Die|J','Sinfrontera National Bank','Security Expert','Caught Slipping','Company Property','Safe Word','The Missing Link|L','Cooties','Hidden Charges','Bricked Up','South Leonida Real Estate|L','The Cartel Heist']},
- {n:'Capitolo 4',t:'Vice City, Baby',m:['Ocean Beach','Another Life','Pool Day','Company Cars','Lawyer Up',"It's a Date!",'Party Hard','Photo/Shoot','Making Gainz|L','Blood Sweat and Gear|L','Too Much Baggage|J','Watch It|J','Amateur Hour|L','Cash Injections|L','Dirty Work','Adventures in Babysitting|J','Fresh Evidence|J',"Child's Play",'Power Play|L','Close Surveillance|J','Delivery Method|J','Team Building|L','Fully Catered','Headliners','VCIA Takedown','Tie Up Loose Ends','Sunset','Starting From Zero']},
- {n:'Capitolo 5',t:'Top of the World, Ma',m:['Bird in the Hand','Taking Liberties','Doggie Bag','VC Baby','Operation Savage Glory','Honest Abe','Unfinished Business','Protective Custody','The End of the Road']}
+ {n:'Prologo e Capitolo I',t:'Just Like Paradise',m:['Prologue','Gone Fishing','Gear Up','Lab Fees','Just a Scratch','Unwanted Attention','Pipework','Hey Arnold!','Island Dreams','Feng Shui','Coming Home','Clean Up After Donnie','Buck Me','Down to Earth','Day Release','Clear Skies','Swamped','Don Gone','Recalibration','Tourist Trap','Home Sweet Home','Discharge Time']},
+ {n:'Capitolo II',t:'Paradise Lost',m:["What's in the Bag?",'Just Moved In',"Girls' Trip",'Moses','Ambulance Chaser','Slam Dunk','Daily Driver','Breakfast Run','Coffee Break','Afternoon Delight','Checking Out']},
+ {n:'Capitolo III',t:'Tits Ass Drug Money',m:['Welcome to Vice City',"Dealer's Choice|J",'Dubious Provenance','Mami Knows Best|L','Here, Kitty Kitty|J','Encrypted Hard Drive','Boobie Time|J','Meet the Heders',"Yasmani's Jewelry Jobs",'Car Service|L','Top Billing','First Impressions','Crosstown Traffic|L','Meet Karim|J','Credit Check',"Clonin' Keys, Makin' Gs",'Ride or Die|J','Sinfrontera National Bank','Security Expert','Caught Slipping','Company Property','Safe Word','The Missing Link|L','Cooties','Hidden Charges','Bricked Up','South Leonida Real Estate|L','The Cartel Heist']},
+ {n:'Capitolo IV',t:'Vice City, Baby',m:['Ocean Beach','Another Life','Pool Day','Company Cars','Lawyer Up',"It's a Date!",'Party Hard','Photo/Shoot','Making Gainz|L','Blood Sweat and Gear|L','Too Much Baggage|J','Watch It|J','Amateur Hour|L','Cash Injections|L','Dirty Work','Adventures in Babysitting|J','Fresh Evidence|J',"Child's Play",'Power Play|L','Close Surveillance|J','Delivery Method|J','Team Building|L','Fully Catered','Headliners','VCIA Takedown','Tie Up Loose Ends','Sunset','Starting From Zero']},
+ {n:'Capitolo V',t:'Top of the World, Ma',m:['Bird in the Hand','Taking Liberties','Doggie Bag','VC Baby','Operation Savage Glory','Honest Abe','Unfinished Business','Protective Custody','The End of the Road']}
 ];
 /* Situazioni: le ricerche più comuni. hue = come cambia il tramonto dietro */
 var SIT=[
@@ -56,7 +56,7 @@ function homeHtml(){
   '<div class="hEt t">Situazioni</div><div class="hPills">'+SIT.map(function(s){var d=sitDati(s);if(!d.tp.length&&!d.cm.length)return '';
    return '<button class="hPill" style="--sc:'+s.col+'" data-h="sit" data-s="'+s.id+'"><span class="hPi">'+catIcon(s.cats[0])+'</span>'+e_(s.nome)+'</button>';}).join('')+'</div>'+
   (prova?'<button class="hProva" data-view="fav">'+I.star+'<span><b>'+prova+(prova===1?' cosa':' cose')+'</b> da provare nella prossima partita</span><span class="hFr">›</span></button>':'')+
-  '</div>';
+  '<div class="hTutti"><button data-view="tips">Tutti i consigli</button><button data-view="cmds">Tutti i comandi</button></div></div>';
  return h;
 }
 function sitHtml(){
@@ -108,7 +108,7 @@ document.addEventListener('click',function(ev){
  if(a==='storia'){vai('storia');return;}
  if(a==='sit'){SITCUR=b.getAttribute('data-s');TAB='tip';vai('sit');return;}
  if(a==='tab'){TAB=b.getAttribute('data-t');render();return;}
- if(a==='gioca'){var gc=b.getAttribute('data-gc');if(window.apriGioco){if(!TM.start)startT();window.apriGioco(gc);}return;}
+ if(a==='gioca'){var gc=b.getAttribute('data-gc');if(window.apriGioco)window.apriGioco(gc);return;}
  if(a==='m'){var k=b.getAttribute('data-mk');if(ST.ok[k])delete ST.ok[k];else ST.ok[k]=1;salva();render();if(navigator.vibrate)navigator.vibrate(8);return;}
  if(a==='apri'){var i=+b.getAttribute('data-i'),ora=i===ST.cap,cur=ST.aperti[i]!=null?ST.aperti[i]:ora;ST.aperti[i]=!cur;render();return;}
  if(a==='avanti'){ST.aperti={};ST.cap=Math.min(STORIA.length-1,ST.cap+1);salva();window.scrollTo(0,0);render();toast('Benvenuto nel '+STORIA[ST.cap].n);return;}

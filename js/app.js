@@ -138,9 +138,10 @@ function renderFilters(){
  var hd0=document.querySelector('header');if(hd0)hd0.classList.toggle('srch',VIEW==='srch');
  document.querySelector('.sub').style.display=h?'':'none';
  var nf=DATA.filter(function(d){return d.preferito;}).length+TIPS.filter(function(t){return t.preferito;}).length;
- $('tabs').innerHTML=[['home',IC2.home,'Home'],['tips',IC2.bulb,'Consigli'],['cmds',IC2.pad,'Comandi'],['fav',IC2.star,'Preferiti'],['timer',CLK_IC,'Timer']].map(function(x){
-  if(x[0]==='timer')return '<button class="tab tabTimer'+(TM.start?' run':'')+'" id="tabTimer" data-view="timer" aria-label="Timer di gioco" title="Timer di gioco">'+x[1]+'<span class="tt">'+(TM.start?fmt(elapsed()):'Timer')+'</span></button>';
-  return '<button class="tab'+(VIEW===x[0]||(x[0]==='home'&&window.HOME&&HOME.is(VIEW))?' on':'')+'" data-view="'+x[0]+'" aria-label="'+x[2]+'" title="'+x[2]+'">'+x[1]+'<span>'+x[2]+'</span>'+(x[0]==='fav'&&nf?'<span class="bd">'+nf+'</span>':'')+'</button>';}).join('');
+ var tOn=function(v){return VIEW===v||(v==='home'&&window.HOME&&HOME.is(VIEW))||(v==='home'&&(VIEW==='tips'||VIEW==='cmds'));};
+ $('tabs').innerHTML='<button class="tab'+(tOn('home')?' on':'')+'" data-view="home" aria-label="Home" title="Home">'+IC2.home+'<span>Home</span></button>'+
+  '<button class="tabGioca" data-view="gioca" aria-label="Modalità gioco"><span class="tgL">Gioca</span><span class="tgT" id="tgT">'+(TM.start?fmt(elapsed()):'')+'</span></button>'+
+  '<button class="tab'+(tOn('fav')?' on':'')+'" data-view="fav" aria-label="Preferiti" title="Preferiti">'+IC2.star+'<span>Preferiti</span>'+(nf?'<span class="bd">'+nf+'</span>':'')+'</button>';
 }
 function cmdList(mode){
  var q=S.q.toLowerCase().trim();
@@ -244,6 +245,7 @@ document.addEventListener('click',function(e){
  var tkn=e.target.closest('[data-tknow]');
  if(tkn){var tk=TIPS.filter(function(x){return String(x.id)===tkn.getAttribute('data-tknow');})[0];if(!tk)return;tk.conosciuto=!tk.conosciuto;render();toast(tk.conosciuto?'Spostato in Già conosciuti':'Riportato tra i consigli');google.script.run.withFailureHandler(function(){tk.conosciuto=!tk.conosciuto;render();toast('Modifica non salvata');}).setTipKnown(tk.id,tk.conosciuto);return;}
  var vw=e.target.closest('[data-view]');
+ if(vw&&vw.getAttribute('data-view')==='gioca'){e.stopPropagation();if(window.apriGioco)window.apriGioco();return;}
  if(vw&&vw.getAttribute('data-view')==='timer'){e.stopPropagation();updPanel();$('tmodal').classList.add('open');return;}
  if(vw){if(VIEW!=='srch')PREV=VIEW;VIEW=vw.getAttribute('data-view');if(VIEW!=='srch'){try{localStorage.setItem('gta6c_view',VIEW);}catch(e4){}}window.scrollTo(0,0);render();if(VIEW==='srch')$('q').focus();return;}
  var ko=e.target.closest('[data-kopen]');
@@ -400,7 +402,7 @@ function fmtH(ms){var m=Math.round(ms/60000),hh=Math.floor(m/60),r=m%60;return (
 function elapsed(){return TM.start?Date.now()-TM.start:0;}
 var CLK_IC='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>';
 function updPanel(){$('tEl').textContent=fmt(elapsed(),true);var d=new Date();$('tNow').textContent='Ora attuale '+d.getHours()+':'+pad(d.getMinutes());var go=$('tGo');go.textContent=TM.start?'■ Termina partita':'▶ Inizia partita';go.className='btn '+(TM.start?'stop':'primary');$('tEvery').value=String(TM.every||0);$('tWake').textContent=TM.start?(wakeMsg||'Sto provando a tenere acceso lo schermo…'):'Avviando la partita provo anche a tenere acceso lo schermo.';}
-function updBtn(){var b=$('tabTimer');if(b){b.classList.toggle('run',!!TM.start);var t=b.querySelector('.tt');if(t)t.textContent=TM.start?fmt(elapsed()):'Timer';}if($('tmodal').classList.contains('open'))updPanel();}
+function updBtn(){var g=$('tgT');if(g)g.textContent=TM.start?fmt(elapsed()):'';var b=$('tabTimer');if(b){b.classList.toggle('run',!!TM.start);var t=b.querySelector('.tt');if(t)t.textContent=TM.start?fmt(elapsed()):'Timer';}if($('tmodal').classList.contains('open'))updPanel();}
 async function wake(on){
  if(on){
   if(!('wakeLock' in navigator)){wakeMsg=NOWAKE;updBtn();return;}

@@ -122,7 +122,7 @@ startT=function(){_start();aggT();};
 stopT=function(){_stop();aggT();};
 /* stelle, "Lo so", dettagli: usano gli stessi pulsanti dell'app; dopo ogni modifica ridisegno */
 render=function(){_render();if(aperto())disegna(true);};
-btn.addEventListener('click',function(e){e.stopPropagation();if(!TM.start)_start();apri();});
+btn.addEventListener('click',function(e){e.stopPropagation();apri();});
 box.addEventListener('click',function(e){
  var b=e.target.closest('[data-g]');if(!b)return;e.stopPropagation();var a=b.getAttribute('data-g');
  if(a==='esci'){chiudi();return;}
@@ -137,7 +137,7 @@ setInterval(function(){if(aperto())aggT();},1000);
 window.addEventListener('resize',function(){if(aperto()&&G.vista==='cat')disegna(true);});
 var prova=0;(function riapri(){
  var on=false;try{on=localStorage.getItem(KON)==='1';}catch(e){}
- if(!on||!TM.start)return;
+ if(!on)return;
  if(!DATA.length&&prova++<40){setTimeout(riapri,250);return;}
  apri();
 })();

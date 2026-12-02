@@ -1,5 +1,8 @@
 # Novità
 
+## 1.7.1 — 2026-12-02
+Nuova barra in basso: Home, il grande GIOCA al centro e Preferiti. Consigli e comandi completi si aprono dai due pulsanti in fondo alla Home e dentro la modalità gioco. Entrando in modalità gioco il timer non parte più da solo: lo avvii tu toccandolo. Nella modalità gioco i consigli hanno il titolo su una riga a parte e il testo più leggero. I capitoli della storia usano i numeri romani.
+
 ## 1.7.0 — 2026-12-02
 Nuova Home: una ricerca grande in alto, la scheda La mia storia e le Situazioni (Seminare la polizia, Fare soldi, Più resistenza e altre). La mia storia elenca le missioni principali di ogni capitolo da spuntare una per una, in qualsiasi ordine, con quelle solo di Jason o solo di Lucia segnate; i capitoli dopo restano nascosti finché non ci arrivi. Elenco non ufficiale, confrontato tra due fonti. Ogni situazione apre i suoi consigli e comandi su un tramonto del suo colore (per la polizia con le luci delle sirene) e si apre anche in modalità gioco. Corretto: nella modalità gioco i tastoni delle pagine dopo la prima hanno la stessa altezza degli altri. Nella barra in basso c'è la nuova casetta Home. Tutto resta salvato solo sul telefono.
 

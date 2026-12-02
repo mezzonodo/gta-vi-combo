@@ -806,3 +806,17 @@ body.sitPol .shade::after{right:-20%;background:#2a6aff;animation-delay:.8s}
 /* 1.7: le pagine dopo la prima non ereditano la riga bassa di Da provare: stesse altezze dei tastoni della prima pagina */
 .gPagine .gGrid.dopo{grid-template-rows:repeat(3,minmax(0,1fr)) minmax(0,.62fr)}
 @media (orientation:landscape) and (max-height:600px){.gPagine .gGrid.dopo{grid-template-rows:repeat(2,minmax(0,1fr))}}
+/* 1.7.1: barra Home | GIOCA | Preferiti */
+.tabs{grid-template-columns:1fr auto 1fr;align-items:end}
+.giocaBtn{display:none!important}
+.tabGioca{justify-self:center;align-self:center;margin:-24px 0 6px;height:62px;min-width:150px;padding:0 26px;border:none;border-radius:31px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#1a0b14;background:linear-gradient(90deg,#ff9a3c,#ff3d8b);box-shadow:0 8px 24px rgba(255,61,139,.45),0 0 0 4px rgba(16,7,34,.98);cursor:pointer}
+.tgL{font:800 25px/1 'Barlow Condensed',sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+.tgT{font:700 12px/1 Inter,sans-serif;letter-spacing:.3px}
+.tgT:empty{display:none}
+.tab.on{color:var(--warn)}
+@media (orientation:landscape) and (max-height:520px){.tabGioca{margin:0;height:46px;min-width:120px;box-shadow:0 4px 14px rgba(255,61,139,.4)}.tgL{font-size:21px}}
+.hTutti{display:flex;gap:10px;justify-content:center}
+.hTutti button{border:1px solid rgba(255,255,255,.25);background:rgba(20,8,40,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:10px 16px;font:600 14px Inter,sans-serif;color:rgba(251,244,255,.85)!important;text-align:center!important}
+/* consigli in modalità gioco: titolo su una riga a parte, testo più leggero */
+.gioco .tcard .tt{font-weight:350;color:rgba(251,244,255,.92)}
+.gioco .tcard .tt b.kw{display:block;font-weight:800;font-size:23px;line-height:1.25;color:#fff;margin-bottom:6px}
