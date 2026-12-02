@@ -119,14 +119,17 @@ function renderFilters(){
  var nv=DATA.filter(function(d){return d.affidabilita!=='Confermato';}).length;
  function tb(k,val,label,on,extra){return '<button class="tb'+(on?' on':'')+(extra?' '+extra:'')+'" data-k="'+k+'" data-v="'+esc(val)+'">'+label+'</button>';}
  function lab(c){return esc(c==='Combattimento'?'Combatti':c);}
+ function pill(k,v,l,on,w){return '<button class="gPill'+(on?' on':'')+(w?' w':'')+'" data-k="'+k+'" data-v="'+esc(v)+'">'+l+'</button>';}
  var h='';
  if(VIEW==='tips'){
   var act=TIPS.filter(function(t){return !t.conosciuto;});
-  h='<div class="bar">'+TCATS.filter(function(c){return c==='Tutti'||c===S.tcat||TIPS.some(function(t){return t.categoria===c;});}).map(function(c){
+  var nvt=TIPS.filter(function(t){return !t.conosciuto&&t.affidabilita==='Da verificare'&&(S.tcat==='Tutti'||t.categoria===S.tcat);}).length;
+  h='<div class="bar pl">'+pill('tver','1','⚠ Da verificare <span class="n">'+nvt+'</span>',S.tver,1)+'</div><div class="bar">'+TCATS.filter(function(c){return c==='Tutti'||c===S.tcat||TIPS.some(function(t){return t.categoria===c;});}).map(function(c){
    var n=c==='Tutti'?act.length:act.filter(function(t){return t.categoria===c;}).length;
    return tb('tcat',c,lab(c)+(n?' <span class="n">'+n+'</span>':''),S.tcat===c,'y');}).join('')+'</div>';
  }else if(VIEW==='cmds'){
-  h='<div class="bar">'+CATS.map(function(c){var n=count(c);return tb('cat',c,lab(c)+' <span class="n">'+n+'</span>',S.cat===c,'t');}).join('')+'</div>';
+  var nvc=DATA.filter(function(d){return d.affidabilita!=='Confermato'&&(S.cat==='Tutte'||d.categoria===S.cat);}).length;
+  h='<div class="bar pl">'+pill('ch','Jason','Jason',S.ch==='Jason')+pill('ch','Lucia','Lucia',S.ch==='Lucia')+pill('ver','1','⚠ Da verificare <span class="n">'+nvc+'</span>',S.ver,1)+'</div><div class="bar">'+CATS.map(function(c){var n=count(c);return tb('cat',c,lab(c)+' <span class="n">'+n+'</span>',S.cat===c,'t');}).join('')+'</div>';
  }
  var sb=$('subbars'),keep=VIEW+'|'+Array.prototype.map.call(sb.querySelectorAll('.bar'),function(b){return b.scrollLeft;}).join(',');
  sb.innerHTML=h;
@@ -158,14 +161,9 @@ function cmdList(mode){
 function render(){
  renderFilters();
  var h;
- function pill(k,v,l,on,w){return '<button class="gPill'+(on?' on':'')+(w?' w':'')+'" data-k="'+k+'" data-v="'+esc(v)+'">'+l+'</button>';}
- if(VIEW==='tips'){
-  var nvt=TIPS.filter(function(t){return !t.conosciuto&&t.affidabilita==='Da verificare'&&(S.tcat==='Tutti'||t.categoria===S.tcat);}).length;
-  h='<div class="gPills lista">'+pill('tver','1','⚠ Da verificare <span class="n">'+nvt+'</span>',S.tver,1)+'</div>'+tipsHtml(tipsList('tips'));}
+ if(VIEW==='tips'){h=tipsHtml(tipsList('tips'));}
  else if(VIEW==='cmds'){var r=cmdList('cmds');
-  var nvc=DATA.filter(function(d){return d.affidabilita!=='Confermato'&&(S.cat==='Tutte'||d.categoria===S.cat);}).length;
-  h='<div class="gPills lista">'+pill('ch','Jason','Jason',S.ch==='Jason')+pill('ch','Lucia','Lucia',S.ch==='Lucia')+pill('ver','1','⚠ Da verificare <span class="n">'+nvc+'</span>',S.ver,1)+'</div>'+
-   '<button class="addRow" data-add="1">+ Aggiungi comando</button>'+(r.length?r.map(cardHtml).join(''):'<div class="empty">Nessun comando con questi filtri.</div>');}
+  h='<button class="addRow" data-add="1">+ Aggiungi comando</button>'+(r.length?r.map(cardHtml).join(''):'<div class="empty">Nessun comando con questi filtri.</div>');}
  else{
   var tl=tipsList(VIEW),cl=cmdList(VIEW);
   if(VIEW==='srch'&&!S.q.trim())h='<div class="empty">Scrivi qui sopra cosa cerchi:<br>comandi e consigli insieme.</div>';

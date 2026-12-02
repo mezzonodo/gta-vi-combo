@@ -681,3 +681,37 @@ body.inGioco .modal{z-index:19}
 .gioco .tc-bot{flex-wrap:wrap;row-gap:10px}
 .gioco .tc-bot .tk2{flex:1 1 calc(100% - 44px)}
 .gioco .tc-act{margin-left:auto}
+/* 1.5.1: pillole sopra le categorie, timer in alto e schede in basso in modalità gioco, barre sui tastoni */
+#dock .bar.pl{gap:8px;padding-top:2px;padding-bottom:4px}
+#dock .bar.pl .gPill{flex:none;min-height:36px;font-size:16px;padding:0 14px}
+.gAlto{flex:none;display:flex;justify-content:center;align-items:center;min-height:48px}
+.gAlto .gT,.gTesta .gT{border:none;background:none;cursor:pointer;color:var(--tcol,#3fe0d0);display:flex;align-items:center;gap:10px;font:800 30px/1 'Barlow Condensed',sans-serif;letter-spacing:.5px;padding:4px 6px;transition:color .6s}
+.gTesta .gT{flex:none;font-size:26px;gap:8px}.gTesta .gT .gRingBox{width:32px;height:32px}
+.gAlto .gT.fermo,.gTesta .gT.fermo{color:var(--muted);font-size:22px;text-transform:uppercase;letter-spacing:1px}
+.gTesta{min-height:48px}
+.gTesta .gTit{font-size:34px}
+.gTasto.stella{min-height:0}
+.gPagine .gGrid{grid-template-rows:minmax(0,.62fr) repeat(3,minmax(0,1fr))}
+.gMezzo{flex:1;display:flex;justify-content:center;align-items:center}
+.gMezzo .gPunti{margin:0;height:auto}
+.gMezzo .gScorri{position:static;margin-left:10px}
+.gSchede{flex:1;display:flex;gap:8px;min-width:0}
+.gScheda{flex:1;min-width:0;height:56px;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:16px;border:1.5px solid var(--line2);background:rgba(255,255,255,.06);color:var(--muted);font:800 20px/1 'Barlow Condensed',sans-serif;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;padding:0 8px}
+.gScheda .gSi2{width:22px;height:22px;flex:none}
+.gScheda .n{font:700 13px/1 Inter,sans-serif;opacity:.8}
+.gScheda.t.on{color:#081a1a;border-color:transparent;background:linear-gradient(90deg,#3fe0d0,#4aa8ff);box-shadow:0 0 16px rgba(63,224,208,.45)}
+.gScheda.y.on{color:#1a0b14;border-color:transparent;background:linear-gradient(90deg,#ffe27a,var(--orange));box-shadow:0 0 16px rgba(255,198,77,.45)}
+.gScheda.dis{opacity:.35;cursor:default}
+.gGiu{gap:8px}
+/* barre che salgono: quanti comandi (azzurra) e quanti consigli (gialla) */
+.gMini{gap:5px}
+.gBar{display:inline-flex;align-items:flex-end;width:7px;height:28px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.gBar i{display:block;width:100%;border-radius:3px}
+.gBar.t i{background:linear-gradient(0deg,#3fe0d0,#4aa8ff);box-shadow:0 0 6px #3fe0d0}
+.gBar.y i{background:linear-gradient(0deg,#ff9a3c,#ffe27a);box-shadow:0 0 6px #ffc64d}
+@media (max-width:380px){.gScheda{font-size:17px;gap:5px}.gScheda .gSi2{width:18px;height:18px}.gTesta .gTit{font-size:28px}.gTesta .gT{font-size:22px}}
+@media (orientation:landscape) and (max-height:600px){
+ .gAlto{min-height:36px}.gAlto .gT{font-size:24px}.gAlto .gRingBox{width:28px;height:28px}
+ .gPagine .gGrid{grid-template-rows:repeat(2,minmax(0,1fr))}
+ .gScheda{height:44px;font-size:18px}
+}

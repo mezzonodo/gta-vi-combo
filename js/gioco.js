@@ -44,17 +44,20 @@ function elenchi(cat){
  var cg=catTutte().filter(function(c){return c[0]===cat;})[0]||[cat,cat,[cat]];
  return {cm:ordina(DATA.filter(function(d){return cg[2].indexOf(d.categoria)>=0;})),tp:ordina(TIPS.filter(function(t){return cg[2].indexOf(t.categoria)>=0&&!t.conosciuto;})),nome:cg[1],ic:ICG[cat]||ICG['Altro']};
 }
-function conta(e){return (e.cm.length?'<span class="gMini t">'+I.pad+e.cm.length+'</span>':'')+(e.tp.length?'<span class="gMini y">'+I.bulb+e.tp.length+'</span>':'');}
+var MAXC=1,MAXT=1;
+function barra(n,max,cl){return '<span class="gBar '+cl+'"><i style="height:'+(n?Math.max(14,Math.round(n/max*100)):0)+'%"></i></span>';}
+function conta(e){return (e.cm.length?'<span class="gMini t">'+barra(e.cm.length,MAXC,'t')+I.pad+e.cm.length+'</span>':'')+(e.tp.length?'<span class="gMini y">'+barra(e.tp.length,MAXT,'y')+I.bulb+e.tp.length+'</span>':'');}
 /* anello del timer: si riempie verso l'ora (o verso l'avviso di pausa) e cambia colore */
 var TAPPE=[[0,[63,224,208]],[.5,[255,198,77]],[.8,[255,154,60]],[1,[255,61,139]]];
 function mix(f){f=Math.max(0,Math.min(1,f));for(var i=1;i<TAPPE.length;i++){if(f<=TAPPE[i][0]){var a=TAPPE[i-1],b=TAPPE[i],k=(f-a[0])/(b[0]-a[0]);return 'rgb('+[0,1,2].map(function(j){return Math.round(a[1][j]+(b[1][j]-a[1][j])*k);}).join(',')+')';}}return 'rgb(255,61,139)';}
 function statoT(){var P=(TM.every>0?TM.every:60)*60000,e=elapsed(),tot=e/P;return {on:!!TM.start,fr:tot<1?tot:tot%1,col:TM.start?mix(tot):'rgba(214,198,230,.55)',oltre:tot>=1,min:Math.round(P/60000)};}
 function anello(){var s=statoT(),C=2*Math.PI*15;return '<svg class="gRing" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" class="gRb'+(s.oltre?' oltre':'')+'"/><circle cx="18" cy="18" r="15" class="gRf" style="stroke:'+s.col+';stroke-dasharray:'+(C*s.fr).toFixed(1)+' '+C.toFixed(1)+'"/></svg>';}
 function aggT(){var el=$g('gTempo');if(!el)return;var s=statoT();el.style.setProperty('--tcol',s.col);el.classList.toggle('fermo',!s.on);el.querySelector('.gRingBox').innerHTML=anello();el.querySelector('.gNum').textContent=s.on?fmtL(elapsed()):'Avvia';el.setAttribute('aria-label',s.on?'Timer: '+fmtL(elapsed())+' (anello: verso '+s.min+' minuti). Tocca per fermarlo':'Timer fermo: tocca per avviarlo');}
+function timerHtml(){var s=statoT();return '<button class="gT'+(s.on?'':' fermo')+'" id="gTempo" data-g="timer" style="--tcol:'+s.col+'"><span class="gRingBox">'+anello()+'</span><span class="gNum">'+(s.on?fmtL(elapsed()):'Avvia')+'</span></button>';}
+var SCHEDE='';
 function sotto(){
- var s=statoT();
  return '<div class="gGiu">'+(G.vista==='cat'?'<button class="gIc" data-g="indietro" aria-label="Indietro">'+I.back+'</button>':'<span class="gIc vuoto"></span>')+
-  '<button class="gT'+(s.on?'':' fermo')+'" id="gTempo" data-g="timer" style="--tcol:'+s.col+'"><span class="gRingBox">'+anello()+'</span><span class="gNum">'+(s.on?fmtL(elapsed()):'Avvia')+'</span></button>'+
+  (G.vista==='cat'?SCHEDE:'<div class="gMezzo">'+(G.punti||'')+'</div>')+
   (G.vista==='cat'&&largo()?'<button class="gIc" data-g="split" aria-label="'+(G.split?'Una colonna':'Metà comandi, metà consigli')+'">'+(G.split?I.one:I.split)+'</button>':'')+
   '<button class="gIc esci" data-g="esci" aria-label="Torna all\'app (il timer continua)">'+I.home+'</button></div>';
 }
@@ -63,10 +66,12 @@ function disegna(tieni){
  var pg=box.querySelector('.gPagine');if(pg)G.pag=Math.round(pg.scrollLeft/Math.max(1,pg.clientWidth));
  if(G.vista==='tasti'){
   var tutti=[['*','Da provare']].concat(catTutte()),per=7,pagine=[];
+  MAXC=1;MAXT=1;tutti.forEach(function(c){if(c[0]==='*')return;var e=elenchi(c[0]);MAXC=Math.max(MAXC,e.cm.length);MAXT=Math.max(MAXT,e.tp.length);});
   for(var i=0;i<tutti.length;i+=per)pagine.push(tutti.slice(i,i+per));
-  h='<div class="gPagine">'+pagine.map(function(p,pi){return '<div class="gGrid'+(pi?' dopo':'')+'">'+p.map(function(c){var e=elenchi(c[0]);
+  h='<div class="gAlto">'+timerHtml()+'</div><div class="gPagine">'+pagine.map(function(p,pi){return '<div class="gGrid'+(pi?' dopo':'')+'">'+p.map(function(c){var e=elenchi(c[0]);
    return '<button class="gTasto'+(c[0]==='*'?' stella':'')+'" style="--gc:'+colore(c[0])+'" data-g="cat" data-gc="'+esc(c[0])+'"><span class="gTi">'+(c[0]==='*'?I.star:(ICG[c[0]]||ICG['Altro']))+'</span><span class="gTl">'+esc(c[1])+'</span><span class="gConta">'+conta(e)+'</span></button>';}).join('')+'</div>';}).join('')+'</div>'+
-   (pagine.length>1?'<div class="gPunti" aria-hidden="true">'+pagine.map(function(p,pi){return '<span'+(pi===G.pag?' class="on"':'')+'></span>';}).join('')+'<span class="gScorri">scorri ›</span></div>':'');
+   '';
+  G.punti=pagine.length>1?'<div class="gPunti" aria-hidden="true">'+pagine.map(function(p,pi){return '<span'+(pi===G.pag?' class="on"':'')+'></span>';}).join('')+'<span class="gScorri">scorri ›</span></div>':'';
  }else{
   var e=elenchi(G.cat),due=e.cm.length&&e.tp.length,meta=due&&G.split&&largo();
   if(!e.cm.length)G.tab='tip';else if(!e.tp.length)G.tab='cmd';
@@ -78,9 +83,11 @@ function disegna(tieni){
   var pills='<div class="gPills">'+(vista!=='tip'?pill('ch','Jason','Jason',G.ch==='Jason')+pill('ch','Lucia','Lucia',G.ch==='Lucia'):'')+
    pill('ver','1','⚠ Da verificare <span class="n">'+(vista==='cmd'?nvC:vista==='tip'?nvT:nvC+nvT)+'</span>',G.ver)+'</div>';
   var lc=cmF.map(cardHtml).join('')||'<div class="empty">Nessun comando con questi filtri.</div>',lt=tpF.map(tipCard).join('')||'<div class="empty">Nessun consiglio con questi filtri.</div>';
+  var sk=function(t,l,n,ic){var dis=!n||meta;return '<button class="gScheda '+(t==='cmd'?'t':'y')+(G.tab===t&&!meta?' on':'')+(dis?' dis':'')+'" data-g="tab" data-t="'+t+'"'+(dis?' disabled':'')+'><span class="gSi2">'+ic+'</span><span class="gSl">'+l+'</span><span class="n">'+n+'</span></button>';};
+  SCHEDE='<div class="gSchede">'+sk('cmd','Comandi',e.cm.length,I.pad)+sk('tip','Consigli',e.tp.length,I.bulb)+'</div>';
   var vuoto=!e.cm.length&&!e.tp.length?'<div class="empty">Tocca ☆ su un comando o un consiglio:<br>lo ritrovi qui da provare in partita.</div>':'';
   h='<div class="gSu" style="--gc:'+colore(G.cat)+'"><div class="gTesta"><div class="gTit"><span class="gTi">'+e.ic+'</span><span>'+esc(e.nome)+'</span></div>'+
-   (due&&!meta?'<div class="gSw"><button class="tb t'+(G.tab==='cmd'?' on':'')+'" data-g="tab" data-t="cmd">Comandi<span class="n">'+e.cm.length+'</span></button><button class="tb y'+(G.tab==='tip'?' on':'')+'" data-g="tab" data-t="tip">Consigli<span class="n">'+e.tp.length+'</span></button></div>':'')+'</div>'+(vuoto?'':pills)+'</div>'+
+   timerHtml()+'</div>'+(vuoto?'':pills)+'</div>'+
    '<div class="gLista"><div class="gIn'+(meta?' meta':'')+'">'+vuoto+
    (meta?'<div class="gCol"><div class="sec t">Comandi · '+cmF.length+'</div>'+lc+'</div><div class="gCol"><div class="sec y">Consigli · '+tpF.length+'</div>'+lt+'</div>':(G.tab==='cmd'?lc:lt))+'</div></div>';
  }
