@@ -897,3 +897,27 @@ body.sitPol .shade::after{right:-20%;background:#2a6aff;animation-delay:.8s}
 .hEt.t{margin:6px 2px -6px}
 .hMis .hM:first-child{border-top:none}
 .hOra{align-self:flex-start;font-style:normal;font:700 12px/1 Inter,sans-serif;color:#1a0b14;background:var(--warn);padding:5px 8px;border-radius:999px;margin-top:4px}
+/* 1.9: barra in alto con Aggiornamenti e Segnala, guide compatte, stelle come nel gioco */
+header #cercaBtn{display:none}
+header .aggBtn{position:relative;color:#ff8ec0;border-color:rgba(255,106,168,.6);background:rgba(60,18,48,.96)}
+.aggBtn .pt{display:none;position:absolute;top:-4px;right:-4px;width:13px;height:13px;border-radius:50%;background:#ff3d5a;border:2px solid #14082e;box-shadow:0 0 8px rgba(255,61,90,.8)}
+.aggBtn.nuovo .pt{display:block}
+header .aiutoBtn{width:66px;gap:7px}
+header .aiutoBtn .segL{display:none;font:800 16px/1 'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase}
+@media (min-width:600px){header .aiutoBtn{width:auto;padding:0 14px 0 11px}header .aiutoBtn .segL{display:inline}}
+.hStelle{display:inline-flex;gap:2px;margin-left:8px;vertical-align:-3px}
+.hStelle svg{width:17px;height:17px;filter:drop-shadow(0 0 3px rgba(255,255,255,.35))}
+.hMosse{display:flex;align-items:center;gap:10px;width:100%;border:none;background:none;padding:0;color:var(--text);cursor:pointer}
+.hMx{margin-left:auto;font:600 13px Inter,sans-serif;color:rgba(251,244,255,.72)}
+.hMosse .hCv{margin-left:0}
+.hInSit:not(.aperto) .hPassi{gap:6px}
+.hInSit:not(.aperto) .hPassi li{padding:8px 12px;align-items:center}
+.hInSit:not(.aperto) .hPassi li>div>b{font-size:15.5px}
+.hInSit:not(.aperto) .hN{width:24px;height:24px;font-size:13px!important;line-height:24px!important}
+.hAgg{gap:6px}
+.hAggT{display:flex;align-items:center;gap:8px}
+.hAggT b{font:800 22px/1 'Barlow Condensed',sans-serif;letter-spacing:.5px;text-transform:uppercase}
+.hAgg small{font-size:13px;color:rgba(251,244,255,.68)}
+.hAgg ul{margin:4px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:5px;font-size:15px;line-height:1.45;font-weight:350}
+.hAgg .hOra{margin-top:0}
+.hLv .hDv{width:34px;height:34px}

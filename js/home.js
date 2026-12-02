@@ -14,7 +14,7 @@ var SIT=[
  {id:'piedi',nome:'Muoversi a piedi',cats:['A piedi'],gc:'A piedi',col:'#ff9a3c',hue:8}
 ];
 
-var KS='gvc_storia',KP='gvc_profilo',ST={cap:0,ok:{},aperti:{}},PR={J:0,L:0},SITCUR=null,GCUR=null,TAB='tip',STAB='main';
+var KS='gvc_storia',KP='gvc_profilo',ST={cap:0,ok:{},aperti:{}},PR={J:0,L:0},SITCUR=null,GCUR=null,GOPEN=false,TAB='tip',STAB='main';
 try{var s0=JSON.parse(localStorage.getItem(KS)||'null');if(s0&&typeof s0==='object'){ST.cap=Math.max(0,Math.min(STORIA.length-1,+s0.cap||0));ST.ok=(s0.v===2&&s0.ok)||{};}}catch(e){}
 try{var p0=JSON.parse(localStorage.getItem(KP)||'null');if(p0){PR.J=+p0.J||0;PR.L=+p0.L||0;}}catch(e){}
 function salva(){try{localStorage.setItem(KS,JSON.stringify({v:2,cap:ST.cap,ok:ST.ok}));}catch(e){}}
@@ -34,8 +34,16 @@ var I={
  passi:sv('<path d="M4 6h3M4 12h3M4 18h3M10 6h10M10 12h10M10 18h10"/>')
 };
 /* faccina col diavoletto, come l'icona del profilo nel gioco: colore per livello, crepa sull'ultimo */
-function diavolo(i,big){var c=(PROF[i]||{}).col||'#ccc';
- return '<svg class="hDv'+(big?' big':'')+'" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 2.8 6.9 8a7.7 7.7 0 0 1 10.2 0l2.7-5.2.8 7.4A8 8 0 1 1 3.4 10.2z" fill="'+c+'"/><path d="M8.2 11.6l2.2 1.1M15.8 11.6l-2.2 1.1" stroke="#1a0b14" stroke-width="1.8" stroke-linecap="round"/><path d="M8.3 15.6c1.1 1.4 2.3 2 3.7 2s2.6-.6 3.7-2" fill="none" stroke="#1a0b14" stroke-width="1.8" stroke-linecap="round"/>'+(i===4?'<path d="M13 3.5l-1.6 4 2 2-2.2 3.6" fill="none" stroke="#1a0b14" stroke-width="1.3"/>':'')+'</svg>';}
+function diavolo(i,big){var c=(PROF[i]||{}).col||'#ccc',k='#1a0b14';
+ return '<svg class="hDv'+(big?' big':'')+'" viewBox="0 0 24 24" aria-hidden="true">'+
+  '<path d="M4.6 2.6 9.3 7.4 5.9 9.6z" fill="'+c+'"/><path d="M19.4 2.6 14.7 7.4l3.4 2.2z" fill="'+c+'"/>'+
+  '<circle cx="12" cy="14" r="7.6" fill="'+c+'"/>'+
+  '<path d="M8.3 12.3l2.3 1.1M15.7 12.3l-2.3 1.1" stroke="'+k+'" stroke-width="1.7" stroke-linecap="round"/>'+
+  '<path d="M8.8 16.4c.9 1.2 1.9 1.7 3.2 1.7s2.3-.5 3.2-1.7" fill="none" stroke="'+k+'" stroke-width="1.7" stroke-linecap="round"/>'+
+  (i===4?'<path d="M12.6 6.6l-1.5 3.2 1.8 1.6-1.6 2.7" fill="none" stroke="'+k+'" stroke-width="1.2" stroke-linejoin="round"/>':'')+'</svg>';}
+/* stelle della polizia come nel gioco: vuote (sospetto) o piene (ricercato) */
+function stelle(t){var pieno=t==='piene',s='';for(var i=0;i<5;i++){var on=pieno&&i<3;s+='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="'+(on?'#fff':'none')+'" stroke="'+(on?'#fff':'rgba(255,255,255,.75)')+'" stroke-width="1.6" stroke-linejoin="round"/></svg>';}
+ return '<span class="hStelle" title="'+(pieno?'Stelle piene: ti cercano':'Stelle vuote: sospetto sconosciuto')+'">'+s+'</span>';}
 function sitDati(s){
  return {tp:TIPS.filter(function(t){return s.cats.indexOf(t.categoria)>=0&&!t.conosciuto;}).sort(function(a,b){return (b.preferito?1:0)-(a.preferito?1:0);}),
   cm:DATA.filter(function(d){return s.cats.indexOf(d.categoria)>=0;}).sort(function(a,b){return (b.preferito?1:0)-(a.preferito?1:0);})};
@@ -65,8 +73,8 @@ function homeHtml(){
   '<div class="hTutti"><button data-view="tips">Tutti i consigli</button><button data-view="cmds">Tutti i comandi</button></div></div>';
 }
 function passiHtml(g,corto){
- return '<ol class="hPassi">'+g.passi.map(function(p,i){return '<li><span class="hN">'+(i+1)+'</span><div><b>'+e_(p[0])+'</b>'+(corto?'':'<span>'+e_(p[1])+'</span>')+(p[2]?' <span class="seq hSeq">'+renderSeq(p[2])+'</span>':'')+'</div></li>';}).join('')+'</ol>'+
-  (g.cmd&&g.cmd.length?'<div class="hEt t">Comandi veloci</div><div class="hCmdV">'+g.cmd.map(function(c){return '<div><b>'+e_(c[0])+'</b><span class="seq">'+renderSeq(c[1])+'</span></div>';}).join('')+'</div>':'');
+ return '<ol class="hPassi">'+g.passi.map(function(p,i){return '<li><span class="hN">'+(i+1)+'</span><div><b>'+e_(p[0])+(p[3]?stelle(p[3]):'')+'</b>'+(corto?'':'<span>'+e_(p[1])+'</span>'+(p[2]?'<span class="seq hSeq">'+renderSeq(p[2])+'</span>':''))+'</div></li>';}).join('')+'</ol>'+
+  (!corto&&g.cmd&&g.cmd.length?'<div class="hEt t">Comandi veloci</div><div class="hCmdV">'+g.cmd.map(function(c){return '<div><b>'+e_(c[0])+'</b><span class="seq">'+renderSeq(c[1])+'</span></div>';}).join('')+'</div>':'');
 }
 function testa(col,tit,ic){return '<div class="hTesta" style="--sc:'+col+'"><button class="hInd" data-h="indietro" aria-label="Indietro">'+I.back+'</button>'+(ic?'<span class="hTi">'+ic+'</span>':'')+'<h2>'+e_(tit)+'</h2></div>';}
 function guidaHtml(){
@@ -83,7 +91,7 @@ function sitHtml(){
  var sk=function(t,l,n){return '<button class="hSk '+(t==='cmd'?'t':'y')+(TAB===t?' on':'')+'" data-h="tab" data-t="'+t+'"'+(n?'':' disabled')+'>'+l+' <span class="n">'+n+'</span></button>';};
  var lista=TAB==='tip'?(d.tp.map(tipCard).join('')||'<div class="empty">Li conosci già tutti 👍</div>'):(d.cm.map(cardHtml).join('')||'<div class="empty">Nessun comando qui.</div>');
  return testa(s.col,s.nome,catIcon(s.cats[0]))+
-  (g?'<div class="hBox2 hInSit" style="--sc:'+g.col+'"><div class="hEt" style="color:var(--sc)">In '+g.passi.length+' mosse</div>'+passiHtml(g)+'</div>':'')+
+  (g?'<div class="hBox2 hInSit'+(GOPEN?' aperto':'')+'" style="--sc:'+g.col+'"><button class="hMosse" data-h="gopen" aria-expanded="'+GOPEN+'"><span class="hEt" style="color:var(--sc)">In '+g.passi.length+' mosse</span><span class="hMx">'+(GOPEN?'Chiudi':'Apri i passi')+'</span><span class="hCv'+(GOPEN?' su':'')+'">'+I.chev+'</span></button>'+passiHtml(g,!GOPEN)+'</div>':'')+
   '<div class="hSchede">'+sk('tip','Consigli',d.tp.length)+sk('cmd','Comandi',d.cm.length)+'</div>'+lista+
   '<button class="hGioca" style="--sc:'+s.col+'" data-h="gioca" data-gc="'+e_(s.gc)+'">'+I.pad+'<span>Apri in modalità gioco</span></button>';
 }
@@ -133,7 +141,22 @@ function sfondo(v){
  b.classList.toggle('sitBg',!!s);b.classList.toggle('sitPol',!!s&&s.id==='polizia');
  if(s){b.style.setProperty('--hue',s.hue+'deg');b.style.setProperty('--sc',s.col);}else{b.style.removeProperty('--hue');}
 }
-var VISTE={home:homeHtml,storia:storiaHtml,sit:sitHtml,guida:guidaHtml,profilo:profiloHtml},STORICO=[];
+
+
+/* Aggiornamenti Rockstar: pallino nel pulsante in alto finché non li apri */
+var AGG=D.aggiornamenti||[],KA='gvc_agg_visto';
+function nuovoAgg(){try{return AGG.length&&localStorage.getItem(KA)!==AGG[0].id;}catch(e){return false;}}
+function puntino(){var b=document.getElementById('aggBtn');if(b)b.classList.toggle('nuovo',!!nuovoAgg());}
+function aggHtml(){try{if(AGG.length)localStorage.setItem(KA,AGG[0].id);}catch(e){}setTimeout(puntino,0);
+ return '<div class="home">'+testa('#ff6aa8','Aggiornamenti Rockstar')+
+  '<p class="hIntro">Gli aggiornamenti di GTA VI riassunti in pochi punti. Quando ne esce uno nuovo vedi il <b>pallino</b> in alto.</p>'+
+  AGG.map(function(a,i){return '<div class="hBox2 hAgg'+(i?'':' ultimo')+'" style="--sc:'+(i?'#9c8cff':'#ff6aa8')+'"><div class="hAggT"><b>Versione '+e_(a.id)+'</b>'+(i?'':'<span class="hOra">ultimo</span>')+'</div><small>'+e_(a.data)+' · '+e_(a.peso)+'</small><ul>'+a.p.map(function(x){return '<li>'+e_(x)+'</li>';}).join('')+'</ul></div>';}).join('')+
+  '<p class="hNota">Riassunti da beebom.com, che segue gli aggiornamenti: Rockstar non ha pubblicato note ufficiali.</p></div>';}
+(function(){var a=document.getElementById('aiutoBtn');if(!a)return;var b=document.createElement('button');b.id='aggBtn';b.className='iconbtn aggBtn';b.setAttribute('data-h','agg');b.setAttribute('aria-label','Aggiornamenti Rockstar');b.title='Aggiornamenti Rockstar';
+ b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9z"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="pt" aria-hidden="true"></span>';
+ a.parentNode.insertBefore(b,a.nextSibling);
+ a.innerHTML+='<span class="segL">Segnala</span>';puntino();})();
+var VISTE={agg:aggHtml,home:homeHtml,storia:storiaHtml,sit:sitHtml,guida:guidaHtml,profilo:profiloHtml},STORICO=[];
 window.HOME={
  is:function(v){return !!VISTE[v];},
  html:function(v){sfondo(v);return VISTE[v]();},
@@ -149,8 +172,10 @@ document.addEventListener('click',function(ev){
  if(a==='storia'){vai('storia');return;}
  if(a==='profilo'){vai('profilo');return;}
  if(a==='guida'){GCUR=b.getAttribute('data-g');vai('guida');return;}
- if(a==='sit'){SITCUR=b.getAttribute('data-s');TAB='tip';vai('sit');return;}
+ if(a==='sit'){SITCUR=b.getAttribute('data-s');TAB='tip';GOPEN=false;vai('sit');return;}
  if(a==='tab'){TAB=b.getAttribute('data-t');render();return;}
+ if(a==='gopen'){GOPEN=!GOPEN;render();return;}
+ if(a==='agg'){vai('agg');return;}
  if(a==='stab'){STAB=b.getAttribute('data-t');render();return;}
  if(a==='liv'){PR[b.getAttribute('data-k')]=+b.getAttribute('data-i');salvaP();render();return;}
  if(a==='gioca'){var gc=b.getAttribute('data-gc');if(window.apriGioco)window.apriGioco(gc);return;}

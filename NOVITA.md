@@ -1,5 +1,8 @@
 # Novità
 
+## 1.9.0 — 2026-12-02
+In alto, al posto della lentina (la ricerca grande è in Home), c'è la campanella degli Aggiornamenti Rockstar: ogni aggiornamento di GTA VI riassunto in pochi punti, con il pallino rosso quando ne esce uno nuovo. Il pulsante Segnala col triangolo è più largo. Nelle situazioni la guida in pochi passi è compatta e si apre con un tocco; le stelle della polizia sono disegnate come nel gioco, vuote o piene. I diavoletti del profilo criminale sono ridisegnati con proporzioni giuste.
+
 ## 1.8.1 — 2026-12-02
 Ritocchi grafici controllati sulla misura dell'iPhone 13 mini: la ricerca in Home sta su una riga, le schede Principale/Secondarie sono uguali a Consigli/Comandi, nei capitoli la casella è allineata in alto e "ci sei ora" è un'etichetta, in Il tuo stile i diavoletti sono senza scritte spezzate e Jason e Lucia stanno affiancati in Home, nelle guide il titolo di ogni passo sta su una riga e la spiegazione sotto, titoli e testi delle pagine hanno le stesse misure. Profilo criminale con i nomi italiani del gioco: Temprato e Psico.
 

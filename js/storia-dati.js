@@ -68,10 +68,10 @@ profilo:[
 /* Guide a passi: si aprono dalla Home e in cima alla situazione collegata */
 guide:[
  {id:'polizia',sit:'polizia',t:'Seminare la polizia',col:'#4aa8ff',passi:[
-  ['Stelle vuote?','Allontanati con calma: spesso eviti del tutto l’inseguimento.'],
+  ['Stelle vuote?','Allontanati con calma: spesso eviti del tutto l’inseguimento.','','vuote'],
   ['Nasconditi in un’auto ferma','Sali e abbassati.','Tieni Cerchio'],
   ['Cambia vestito o auto','Se compare la loro icona: tieni un cambio nel bagagliaio, o ridipingi l’auto.'],
-  ['Stai lontano dall’ultima zona','Dove ti hanno visto per ultimo le stelle tornano.']],
+  ['Stai lontano dall’ultima zona','Dove ti hanno visto per ultimo le stelle tornano piene.','','piene']],
   cmd:[['Metti via l’arma','L1'],['Scivola sul cofano','Croce'],['Spara alle gomme, non agli agenti','R1']]},
  {id:'rapina',sit:'soldi',t:'Rapina perfetta al negozio',col:'#ffc64d',passi:[
   ['Prima deposita','Versa i contanti su BuckMe: se ti arrestano o muori non perdi niente.'],
@@ -92,5 +92,11 @@ guide:[
   ['Demolition Derby','All’Ambrosia Raceway, si ripete: 3.800–6.300 $ a vittoria.'],
   ['Caccia con Bret','Solo Jason, dal Capitolo II.'],
   ['Deposita spesso','I contanti in tasca si perdono: tienili sul conto.']]}
+],
+/* Aggiornamenti del gioco (riassunti). Fonte: beebom.com/gta-6-patch-notes-updates-tracker (agg. 23/11/2026). Rockstar non ha pubblicato note ufficiali. Il primo è il più recente. */
+aggiornamenti:[
+ {id:'01.002.002',data:'23 novembre 2026',peso:'circa 600 MB su PS5',p:['Meno crash.','Il meteo torna a cambiare normalmente.','Il salvataggio automatico funziona di nuovo.','Arrivano le telefonate che sbloccano le missioni.','Si riesce di nuovo a far scendere le stelle della polizia; sistemato il bilanciere in palestra.']},
+ {id:'01.002.001',data:'16 novembre 2026',peso:'circa 600 MB su PS5',p:['Nessuna nota ufficiale di Rockstar.','Su PS5 è arrivato a ondate dal 17 novembre.']},
+ {id:'01.002.000',data:'13 novembre 2026',peso:'circa 1 GB',p:['Aggiornamento prima dell’uscita, senza note ufficiali.']}
 ]
 };
