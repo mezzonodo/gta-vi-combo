@@ -46,7 +46,9 @@ function elenchi(cat){
 }
 var MAXC=1,MAXT=1;
 function barra(n,max,cl){return '<span class="gBar '+cl+'"><i style="height:'+(n?Math.max(14,Math.round(n/max*100)):0)+'%"></i></span>';}
-function conta(e){return (e.cm.length?'<span class="gMini t">'+barra(e.cm.length,MAXC,'t')+I.pad+e.cm.length+'</span>':'')+(e.tp.length?'<span class="gMini y">'+barra(e.tp.length,MAXT,'y')+I.bulb+e.tp.length+'</span>':'');}
+function conta(e){return (e.cm.length?'<span class="gMini t">'+I.pad+e.cm.length+'</span>':'')+(e.tp.length?'<span class="gMini y">'+I.bulb+e.tp.length+'</span>':'');}
+/* colonnine ai bordi del tastone: sinistra comandi (azzurra), destra consigli (gialla); al massimo arrivano a tutta altezza */
+function bordi(e){var p=function(n,m){return n?Math.max(8,Math.round(n/m*100)):0;};return '<span class="gEdge l" aria-hidden="true"><i style="height:'+p(e.cm.length,MAXC)+'%"></i></span><span class="gEdge r" aria-hidden="true"><i style="height:'+p(e.tp.length,MAXT)+'%"></i></span>';}
 /* anello del timer: si riempie verso l'ora (o verso l'avviso di pausa) e cambia colore */
 var TAPPE=[[0,[63,224,208]],[.5,[255,198,77]],[.8,[255,154,60]],[1,[255,61,139]]];
 function mix(f){f=Math.max(0,Math.min(1,f));for(var i=1;i<TAPPE.length;i++){if(f<=TAPPE[i][0]){var a=TAPPE[i-1],b=TAPPE[i],k=(f-a[0])/(b[0]-a[0]);return 'rgb('+[0,1,2].map(function(j){return Math.round(a[1][j]+(b[1][j]-a[1][j])*k);}).join(',')+')';}}return 'rgb(255,61,139)';}
@@ -69,7 +71,7 @@ function disegna(tieni){
   MAXC=1;MAXT=1;tutti.forEach(function(c){if(c[0]==='*')return;var e=elenchi(c[0]);MAXC=Math.max(MAXC,e.cm.length);MAXT=Math.max(MAXT,e.tp.length);});
   for(var i=0;i<tutti.length;i+=per)pagine.push(tutti.slice(i,i+per));
   h='<div class="gAlto">'+timerHtml()+'</div><div class="gPagine">'+pagine.map(function(p,pi){return '<div class="gGrid'+(pi?' dopo':'')+'">'+p.map(function(c){var e=elenchi(c[0]);
-   return '<button class="gTasto'+(c[0]==='*'?' stella':'')+'" style="--gc:'+colore(c[0])+'" data-g="cat" data-gc="'+esc(c[0])+'"><span class="gTi">'+(c[0]==='*'?I.star:(ICG[c[0]]||ICG['Altro']))+'</span><span class="gTl">'+esc(c[1])+'</span><span class="gConta">'+conta(e)+'</span></button>';}).join('')+'</div>';}).join('')+'</div>'+
+   return '<button class="gTasto'+(c[0]==='*'?' stella':'')+'" style="--gc:'+colore(c[0])+'" data-g="cat" data-gc="'+esc(c[0])+'"><span class="gTi">'+(c[0]==='*'?I.star:(ICG[c[0]]||ICG['Altro']))+'</span><span class="gTl">'+esc(c[1])+'</span><span class="gConta">'+conta(e)+'</span>'+(c[0]==='*'?'':bordi(e))+'</button>';}).join('')+'</div>';}).join('')+'</div>'+
    '';
   G.punti=pagine.length>1?'<div class="gPunti" aria-hidden="true">'+pagine.map(function(p,pi){return '<span'+(pi===G.pag?' class="on"':'')+'></span>';}).join('')+'<span class="gScorri">scorri ›</span></div>':'';
  }else{

@@ -715,3 +715,13 @@ body.inGioco .modal{z-index:19}
  .gPagine .gGrid{grid-template-rows:repeat(2,minmax(0,1fr))}
  .gScheda{height:44px;font-size:18px}
 }
+.gEdge{position:absolute;top:14px;bottom:14px;width:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.gEdge.l{left:10px}.gEdge.r{right:10px}
+.gEdge i{position:absolute;left:0;right:0;bottom:0;border-radius:3px;transition:height .4s}
+.gEdge.l i{background:linear-gradient(0deg,#3fe0d0,#4aa8ff);box-shadow:0 0 8px #3fe0d0}
+.gEdge.r i{background:linear-gradient(0deg,#ff9a3c,#ffe27a);box-shadow:0 0 8px #ffc64d}
+.gEdge{position:absolute;top:14px;bottom:14px;width:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.gEdge.l{left:10px}.gEdge.r{right:10px}
+.gEdge i{position:absolute;left:0;right:0;bottom:0;border-radius:3px;transition:height .4s}
+.gEdge.l i{background:linear-gradient(0deg,#3fe0d0,#4aa8ff);box-shadow:0 0 8px #3fe0d0}
+.gEdge.r i{background:linear-gradient(0deg,#ff9a3c,#ffe27a);box-shadow:0 0 8px #ffc64d}
