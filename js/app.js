@@ -2,7 +2,7 @@ var PREV='tips',TIPS=[],TOPEN=true,COPEN=false,KOPEN=false,VIEW='tips';
 try{var _vw=localStorage.getItem('gta6c_view');if(_vw==='cmds'||_vw==='tips'||_vw==='fav')VIEW=_vw;}catch(e){}
 try{var _co=localStorage.getItem('gta6c_copen');if(_co!==null)COPEN=_co==='1';}catch(e){}
 try{var _to=localStorage.getItem('gta6c_topen');if(_to!==null)TOPEN=_to==='1';}catch(e){}
-var DATA=[],S={cat:'Tutte',tcat:'Tutti',ch:'Tutti',fav:false,ver:false,q:''},EDIT=null,OPEN=null,DET={};
+var DATA=[],S={cat:'Tutte',tcat:'Tutti',ch:'Tutti',fav:false,ver:false,tver:false,q:''},EDIT=null,OPEN=null,DET={};
 var CATS=['Tutte','Guida','Veicoli','Aerei','Barche','A piedi','Combattimento','Altro'];
 var CHARS=['Tutti','Jason','Lucia'];
 var TCATS=['Tutti','Soldi','Guida','Veicoli','Aerei','Barche','A piedi','Combattimento','Altro'];
@@ -126,8 +126,7 @@ function renderFilters(){
    var n=c==='Tutti'?act.length:act.filter(function(t){return t.categoria===c;}).length;
    return tb('tcat',c,lab(c)+(n?' <span class="n">'+n+'</span>':''),S.tcat===c,'y');}).join('')+'</div>';
  }else if(VIEW==='cmds'){
-  h='<div class="bar">'+tb('ch','Jason','Jason',S.ch==='Jason','')+tb('ch','Lucia','Lucia',S.ch==='Lucia','')+tb('ver','1','⚠ Da verificare <span class="n">'+nv+'</span>',S.ver,'gap w')+'</div>'+
-   '<div class="bar">'+CATS.map(function(c){var n=count(c);return tb('cat',c,lab(c)+' <span class="n">'+n+'</span>',S.cat===c,'t');}).join('')+'</div>';
+  h='<div class="bar">'+CATS.map(function(c){var n=count(c);return tb('cat',c,lab(c)+' <span class="n">'+n+'</span>',S.cat===c,'t');}).join('')+'</div>';
  }
  var sb=$('subbars'),keep=VIEW+'|'+Array.prototype.map.call(sb.querySelectorAll('.bar'),function(b){return b.scrollLeft;}).join(',');
  sb.innerHTML=h;
@@ -159,8 +158,14 @@ function cmdList(mode){
 function render(){
  renderFilters();
  var h;
- if(VIEW==='tips'){h=tipsHtml(tipsList('tips'));}
- else if(VIEW==='cmds'){var r=cmdList('cmds');h='<button class="addRow" data-add="1">+ Aggiungi comando</button>'+(r.length?r.map(cardHtml).join(''):'<div class="empty">Nessun comando trovato.</div>');}
+ function pill(k,v,l,on,w){return '<button class="gPill'+(on?' on':'')+(w?' w':'')+'" data-k="'+k+'" data-v="'+esc(v)+'">'+l+'</button>';}
+ if(VIEW==='tips'){
+  var nvt=TIPS.filter(function(t){return !t.conosciuto&&t.affidabilita==='Da verificare'&&(S.tcat==='Tutti'||t.categoria===S.tcat);}).length;
+  h='<div class="gPills lista">'+pill('tver','1','⚠ Da verificare <span class="n">'+nvt+'</span>',S.tver,1)+'</div>'+tipsHtml(tipsList('tips'));}
+ else if(VIEW==='cmds'){var r=cmdList('cmds');
+  var nvc=DATA.filter(function(d){return d.affidabilita!=='Confermato'&&(S.cat==='Tutte'||d.categoria===S.cat);}).length;
+  h='<div class="gPills lista">'+pill('ch','Jason','Jason',S.ch==='Jason')+pill('ch','Lucia','Lucia',S.ch==='Lucia')+pill('ver','1','⚠ Da verificare <span class="n">'+nvc+'</span>',S.ver,1)+'</div>'+
+   '<button class="addRow" data-add="1">+ Aggiungi comando</button>'+(r.length?r.map(cardHtml).join(''):'<div class="empty">Nessun comando con questi filtri.</div>');}
  else{
   var tl=tipsList(VIEW),cl=cmdList(VIEW);
   if(VIEW==='srch'&&!S.q.trim())h='<div class="empty">Scrivi qui sopra cosa cerchi:<br>comandi e consigli insieme.</div>';
@@ -228,7 +233,7 @@ document.addEventListener('click',function(e){
  if(e.target.closest('[data-add]')){openModal(null);return;}
  if($('modal').classList.contains('open'))return;
  var c=e.target.closest('[data-k]');
- if(c){var k=c.getAttribute('data-k');var cv=c.getAttribute('data-v');if(k==='fav'||k==='ver')S[k]=!S[k];else if(k==='ch'&&S.ch===cv&&cv!=='Tutti')S.ch='Tutti';else S[k]=cv;OPEN=null;render();return;}
+ if(c){var k=c.getAttribute('data-k');var cv=c.getAttribute('data-v');if(k==='fav'||k==='ver'||k==='tver')S[k]=!S[k];else if(k==='ch'&&S.ch===cv&&cv!=='Tutti')S.ch='Tutti';else S[k]=cv;OPEN=null;render();return;}
  var f=e.target.closest('[data-fav]');
  if(f){var d=find(f.getAttribute('data-fav'));if(!d)return;d.preferito=!d.preferito;render();
   google.script.run.withFailureHandler(function(){d.preferito=!d.preferito;render();toast('Preferito non salvato');}).setFavorite(d.id,d.preferito);return;}
@@ -352,6 +357,7 @@ function tipsList(mode){
  var q=S.q.toLowerCase().trim();
  return TIPS.filter(function(t){
   if(mode==='tips'&&S.tcat!=='Tutti'&&t.categoria!==S.tcat)return false;
+  if(mode==='tips'&&S.tver&&t.affidabilita!=='Da verificare')return false;
   if(mode==='fav'&&!t.preferito)return false;
   if(mode==='srch'&&(!q||(t.testo+' '+t.tasti+' '+t.categoria).toLowerCase().indexOf(q)<0))return false;
   return true;

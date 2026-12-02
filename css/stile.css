@@ -610,3 +610,74 @@ body.inGioco .modal{z-index:19}
 .gIn{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));align-items:start;gap:12px;padding-bottom:12px}
 .gIn .empty{grid-column:1/-1}
 .gIn.meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* 1.5.0: GIOCA piatto, lineetta sotto, pillole per menu, modalità gioco più grande, tastoni a pagine, timer ad anello */
+.giocaBtn{background:linear-gradient(90deg,#ffd36e,#ff9a3c);box-shadow:0 6px 20px rgba(255,154,60,.35);border:1px solid rgba(255,255,255,.35)}
+.giocaBtn:active{transform:scale(.96);box-shadow:0 3px 10px rgba(255,154,60,.3)}
+.tab.on::before{top:auto;bottom:3px}
+/* pillole Jason / Lucia / Da verificare dentro ogni menu */
+.gPills{display:flex;flex-wrap:wrap;gap:8px}
+.gPills.lista{grid-column:1/-1}
+.gPill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line2);background:rgba(20,8,36,.55);color:var(--text);font:800 17px/1 'Barlow Condensed',sans-serif;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.gPill .n{font:700 13px/1 Inter,sans-serif;opacity:.75}
+.gPill.on{border-color:transparent;color:#160a26;background:linear-gradient(90deg,#3fe0d0,#4aa8ff);box-shadow:0 0 14px rgba(63,224,208,.4)}
+.gPill.w{color:var(--warn);border-color:rgba(255,198,77,.5)}
+.gPill.w.on{color:#1a0b14;background:var(--warn);box-shadow:0 0 14px rgba(255,198,77,.4)}
+/* modalità gioco: intestazione con le schede a destra */
+.gSu{gap:12px}
+.gTesta{display:flex;align-items:center;gap:12px;min-height:56px}
+.gTesta .gTit{flex:1 1 auto;font-size:36px}
+.gTesta .gTit .gTi{width:36px;height:36px}
+.gTesta .gSw{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:4px;margin:0 -4px 0 0}
+.gTesta .gSw .tb{font-size:21px;padding:9px 18px;text-align:right}
+/* modalità gioco: schede più grandi e leggibili */
+.gIn{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.gioco .card.c2{padding:16px 16px 14px;border-radius:18px;row-gap:12px}
+.gioco .card .title{font-size:27px;line-height:1.1}
+.gioco .card .seq{zoom:1.25}
+.gioco .card .ib{width:30px;height:30px}.gioco .card .ib svg{width:18px;height:18px}
+.gioco .meta2 .ab.star{width:40px;height:36px;font-size:26px}
+.gioco .tcard{padding:18px 16px 12px 24px;border-radius:18px}
+.gioco .tcard .tt{font-size:21px;line-height:1.45}
+.gioco .tcard .tk2{zoom:1.15}
+.gioco .tknow{font-size:15px;padding:10px 14px;border-radius:12px}
+.gioco .tstar{width:44px;height:44px;font-size:28px}
+.gioco .sec{font-size:19px}
+/* tastoni a pagine con scorrimento laterale */
+.gPagine{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 calc(-14px - env(safe-area-inset-right,0px)) 0 calc(-14px - env(safe-area-inset-left,0px))}
+.gPagine::-webkit-scrollbar{display:none}
+.gPagine .gGrid{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:2px calc(14px + env(safe-area-inset-right,0px)) 6px calc(14px + env(safe-area-inset-left,0px));grid-template-rows:repeat(4,minmax(0,1fr));grid-auto-rows:auto}
+.gPunti{flex:none;position:relative;display:flex;justify-content:center;align-items:center;gap:8px;height:16px;margin-top:-4px}
+.gPunti span:not(.gScorri){width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:width .2s,background .2s}
+.gPunti span.on{width:24px;border-radius:4px;background:var(--warn);box-shadow:0 0 8px rgba(255,198,77,.6)}
+.gScorri{position:absolute;right:0;font:800 14px/1 'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--muted);transition:opacity .2s;animation:gNudge 1.8s ease-in-out 3}
+@keyframes gNudge{50%{transform:translateX(5px)}}
+/* timer ad anello: si riempie verso l'ora e cambia colore */
+.gGiu .gT{border:none;background:none;cursor:pointer;color:var(--tcol,#3fe0d0);gap:12px;font:800 32px/1 'Barlow Condensed',sans-serif;transition:color .6s}
+.gGiu .gT.fermo{color:var(--muted);font-size:26px;text-transform:uppercase;letter-spacing:1px}
+.gRingBox{width:38px;height:38px;flex:none;display:block}
+.gRing{width:100%;height:100%;transform:rotate(-90deg)}
+.gRing circle{fill:none;stroke-width:4.5}
+.gRb{stroke:rgba(255,255,255,.14)}
+.gRb.oltre{stroke:rgba(255,61,139,.35)}
+.gRf{stroke-linecap:round;transition:stroke-dasharray .8s,stroke .6s;filter:drop-shadow(0 0 4px currentColor)}
+@media (orientation:landscape) and (max-height:600px){
+ .gTesta{min-height:0}
+ .gTesta .gTit{font-size:28px}.gTesta .gTit .gTi{width:28px;height:28px}
+ .gTesta .gSw{flex-direction:row}
+ .gTesta .gSw .tb{font-size:18px;padding:8px 14px}
+ .gSu{flex-direction:row;align-items:center;flex-wrap:wrap}
+ .gPagine .gGrid{grid-template-rows:repeat(2,minmax(0,1fr))}
+ .gPill{min-height:36px;font-size:16px}
+ .gioco .card .title{font-size:23px}
+ .gioco .tcard .tt{font-size:19px}
+ .gGiu .gT{font-size:26px}.gRingBox{width:32px;height:32px}
+}
+@media (max-width:380px){
+ .gTesta .gTit{font-size:30px}
+ .gTesta .gSw .tb{font-size:19px;padding:8px 14px}
+ .gioco .card .title{font-size:24px}
+ .gioco .tcard .tt{font-size:19.5px}
+}
+.gioco .tc-bot{flex-wrap:wrap;row-gap:10px}
+.gioco .tc-bot .tk2{flex:1 1 calc(100% - 44px)}
+.gioco .tc-act{margin-left:auto}

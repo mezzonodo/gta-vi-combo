@@ -1,5 +1,8 @@
 # Novità
 
+## 1.5.0 — 2026-12-02
+Modalità gioco: Comandi e Consigli in alto a destra accanto al titolo, schede e testi più grandi. I tastoni scorrono di lato su più pagine (pallini in basso), con il nuovo tastone Altro; le categorie nuove nei dati compaiono da sole. Timer con un anello che si riempie verso l'ora (o verso l'avviso di pausa) e cambia colore da turchese a rosa. Il timer è uno solo: la casetta torna all'app senza fermarlo; per fermarlo tocca il timer. Pillole Jason, Lucia e Da verificare dentro ogni menu (nei consigli solo Da verificare). Pulsante GIOCA piatto e lineetta della sezione attiva sotto le icone.
+
 ## 1.4.2 — 2026-12-01
 Modalità gioco con le stesse schede e lo stesso stile dell'app. In ogni situazione Comandi e Consigli sono due schede separate (niente più scorrere fino in fondo); i tastoni mostrano quanti comandi e consigli contengono. Timer con i secondi, centrato in basso insieme alla ✕.
 
