@@ -1,5 +1,8 @@
 # Novità
 
+## 1.7.0 — 2026-12-02
+Nuova Home: una ricerca grande in alto, la scheda La mia storia e le Situazioni (Seminare la polizia, Fare soldi, Più resistenza e altre). La mia storia elenca le missioni principali di ogni capitolo da spuntare una per una, in qualsiasi ordine, con quelle solo di Jason o solo di Lucia segnate; i capitoli dopo restano nascosti finché non ci arrivi. Elenco non ufficiale, confrontato tra due fonti. Ogni situazione apre i suoi consigli e comandi su un tramonto del suo colore (per la polizia con le luci delle sirene) e si apre anche in modalità gioco. Nella barra in basso c'è la nuova casetta Home. Tutto resta salvato solo sul telefono.
+
 ## 1.6.0 — 2026-12-02
 43 consigli nuovi in quattro categorie: Polizia (come evitare e seminare gli agenti), Salute (allenamento, cibo, sonno), Telefono (le app utili) e Personaggi (chi è chi, senza spoiler sulla trama). Ogni consiglio nuovo ha il link alla fonte; quelli con fonti in disaccordo sono segnati Da verificare. Le nuove categorie compaiono anche come tastoni nella modalità gioco.
 

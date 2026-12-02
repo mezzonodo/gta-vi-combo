@@ -1,5 +1,4 @@
-var PREV='tips',TIPS=[],TOPEN=true,COPEN=false,KOPEN=false,VIEW='tips';
-try{var _vw=localStorage.getItem('gta6c_view');if(_vw==='cmds'||_vw==='tips'||_vw==='fav')VIEW=_vw;}catch(e){}
+var PREV='home',TIPS=[],TOPEN=true,COPEN=false,KOPEN=false,VIEW='home';
 try{var _co=localStorage.getItem('gta6c_copen');if(_co!==null)COPEN=_co==='1';}catch(e){}
 try{var _to=localStorage.getItem('gta6c_topen');if(_to!==null)TOPEN=_to==='1';}catch(e){}
 var DATA=[],S={cat:'Tutte',tcat:'Tutti',ch:'Tutti',fav:false,ver:false,tver:false,q:''},EDIT=null,OPEN=null,DET={};
@@ -139,9 +138,9 @@ function renderFilters(){
  var hd0=document.querySelector('header');if(hd0)hd0.classList.toggle('srch',VIEW==='srch');
  document.querySelector('.sub').style.display=h?'':'none';
  var nf=DATA.filter(function(d){return d.preferito;}).length+TIPS.filter(function(t){return t.preferito;}).length;
- $('tabs').innerHTML=[['tips',IC2.bulb,'Consigli'],['cmds',IC2.pad,'Comandi'],['fav',IC2.star,'Preferiti'],['timer',CLK_IC,'Timer']].map(function(x){
+ $('tabs').innerHTML=[['home',IC2.home,'Home'],['tips',IC2.bulb,'Consigli'],['cmds',IC2.pad,'Comandi'],['fav',IC2.star,'Preferiti'],['timer',CLK_IC,'Timer']].map(function(x){
   if(x[0]==='timer')return '<button class="tab tabTimer'+(TM.start?' run':'')+'" id="tabTimer" data-view="timer" aria-label="Timer di gioco" title="Timer di gioco">'+x[1]+'<span class="tt">'+(TM.start?fmt(elapsed()):'Timer')+'</span></button>';
-  return '<button class="tab'+(VIEW===x[0]?' on':'')+'" data-view="'+x[0]+'" aria-label="'+x[2]+'" title="'+x[2]+'">'+x[1]+'<span>'+x[2]+'</span>'+(x[0]==='fav'&&nf?'<span class="bd">'+nf+'</span>':'')+'</button>';}).join('');
+  return '<button class="tab'+(VIEW===x[0]||(x[0]==='home'&&window.HOME&&HOME.is(VIEW))?' on':'')+'" data-view="'+x[0]+'" aria-label="'+x[2]+'" title="'+x[2]+'">'+x[1]+'<span>'+x[2]+'</span>'+(x[0]==='fav'&&nf?'<span class="bd">'+nf+'</span>':'')+'</button>';}).join('');
 }
 function cmdList(mode){
  var q=S.q.toLowerCase().trim();
@@ -161,6 +160,7 @@ function cmdList(mode){
 function render(){
  renderFilters();
  var h;
+ if(window.HOME){if(HOME.is(VIEW)){$('list').innerHTML=HOME.html(VIEW);$('addBtn').style.display='none';$('dock').classList.remove('hide');dockH();return;}HOME.sfondo(VIEW);}
  if(VIEW==='tips'){h=tipsHtml(tipsList('tips'));}
  else if(VIEW==='cmds'){var r=cmdList('cmds');
   h='<button class="addRow" data-add="1">+ Aggiungi comando</button>'+(r.length?r.map(cardHtml).join(''):'<div class="empty">Nessun comando con questi filtri.</div>');}
@@ -354,6 +354,7 @@ $('save').addEventListener('click',function(){
 IC2.pad=svgI('<path d="M7.5 8h9a4.5 4.5 0 0 1 4.3 3.2l1 3.6a2.6 2.6 0 0 1-4.5 2.3L15.5 15h-7l-1.8 2.1a2.6 2.6 0 0 1-4.5-2.3l1-3.6A4.5 4.5 0 0 1 7.5 8z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11" r=".6"/><circle cx="17.3" cy="12.8" r=".6"/>');
 IC2.bulb=svgI('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>');
 IC2.star=svgI('<path d="M12 3.2l2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6-4.4-4.2 6-.9z"/>');
+IC2.home=svgI('<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/>');
 IC2.srch=svgI('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/>');
 function tipsList(mode){
  var q=S.q.toLowerCase().trim();

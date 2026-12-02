@@ -103,8 +103,9 @@ function disegna(tieni){
  if(np){np.scrollLeft=G.pag*np.clientWidth;np.addEventListener('scroll',function(){var k=Math.round(np.scrollLeft/Math.max(1,np.clientWidth));if(k!==G.pag){G.pag=k;Array.prototype.forEach.call(box.querySelectorAll('.gPunti span:not(.gScorri)'),function(d,i){d.classList.toggle('on',i===k);});var sc=box.querySelector('.gScorri');if(sc)sc.style.opacity=k?0:'';}},{passive:true});}
 }
 function aperto(){return box.classList.contains('open');}
-function apri(){
+function apri(cat){
  G.vista='tasti';G.pag=0;
+ if(typeof cat==='string'&&cat){G.vista='cat';G.cat=cat;G.tab='tip';G.ch='Tutti';G.ver=false;}
  box.classList.add('open');document.body.classList.add('inGioco');
  try{localStorage.setItem(KON,'1');}catch(e){}
 
