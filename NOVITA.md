@@ -1,5 +1,8 @@
 # Novità
 
+## 1.9.1 — 2026-12-02
+Corretto: sui telefoni stretti (360 px e meno) la pagina non sborda più di lato; il pallino della campanella sta dentro il pulsante.
+
 ## 1.9.0 — 2026-12-02
 In alto, al posto della lentina (la ricerca grande è in Home), c'è la campanella degli Aggiornamenti Rockstar: ogni aggiornamento di GTA VI riassunto in pochi punti, con il pallino rosso quando ne esce uno nuovo. Il pulsante Segnala col triangolo è più largo. Nelle situazioni la guida in pochi passi è compatta e si apre con un tocco; le stelle della polizia sono disegnate come nel gioco, vuote o piene. I diavoletti del profilo criminale sono ridisegnati con proporzioni giuste.
 

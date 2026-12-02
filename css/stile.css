@@ -900,7 +900,7 @@ body.sitPol .shade::after{right:-20%;background:#2a6aff;animation-delay:.8s}
 /* 1.9: barra in alto con Aggiornamenti e Segnala, guide compatte, stelle come nel gioco */
 header #cercaBtn{display:none}
 header .aggBtn{position:relative;color:#ff8ec0;border-color:rgba(255,106,168,.6);background:rgba(60,18,48,.96)}
-.aggBtn .pt{display:none;position:absolute;top:-4px;right:-4px;width:13px;height:13px;border-radius:50%;background:#ff3d5a;border:2px solid #14082e;box-shadow:0 0 8px rgba(255,61,90,.8)}
+.aggBtn .pt{display:none;position:absolute;top:3px;right:3px;width:13px;height:13px;border-radius:50%;background:#ff3d5a;border:2px solid #14082e;box-shadow:0 0 8px rgba(255,61,90,.8)}
 .aggBtn.nuovo .pt{display:block}
 header .aiutoBtn{width:66px;gap:7px}
 header .aiutoBtn .segL{display:none;font:800 16px/1 'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase}
@@ -921,3 +921,4 @@ header .aiutoBtn .segL{display:none;font:800 16px/1 'Barlow Condensed',sans-seri
 .hAgg ul{margin:4px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:5px;font-size:15px;line-height:1.45;font-weight:350}
 .hAgg .hOra{margin-top:0}
 .hLv .hDv{width:34px;height:34px}
+@media (max-width:359px){header .hver{display:none}header .aiutoBtn{width:48px}header .iconbtn{width:40px}header h1{font-size:20px}}
