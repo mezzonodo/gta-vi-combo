@@ -1,5 +1,5 @@
 {
- "versione": "0.2",
+ "versione": "0.3",
  "comandi": [
   {
    "id": 1.0,
@@ -495,21 +495,21 @@
   {
    "id": 4.0,
    "categoria": "Guida",
-   "testo": "Con le muscle car a trazione posteriore dosa il gas da fermo, altrimenti il retro scappa.",
+   "testo": "Muscle car: con le muscle car a trazione posteriore dosa il gas da fermo, altrimenti il retro scappa.",
    "tasti": "R2",
    "affidabilita": ""
   },
   {
    "id": 5.0,
    "categoria": "Guida",
-   "testo": "Su PS5 il limitatore di velocità adattivo tiene una velocità costante se tieni R2 al punto di resistenza del grilletto.",
+   "testo": "Velocità costante: su PS5 il limitatore di velocità adattivo tiene una velocità costante se tieni R2 al punto di resistenza del grilletto.",
    "tasti": "R2",
    "affidabilita": ""
   },
   {
    "id": 6.0,
    "categoria": "Guida",
-   "testo": "Abbassati alla guida per passare vicino alla polizia senza farti riconoscere.",
+   "testo": "Passare inosservato: abbassati alla guida per passare vicino alla polizia senza farti riconoscere.",
    "tasti": "Tieni Cerchio",
    "affidabilita": ""
   },
@@ -523,35 +523,35 @@
   {
    "id": 8.0,
    "categoria": "Guida",
-   "testo": "Dopo una fuga ridipingi l’auto al Pay ’n’ Spray per far calare l’attenzione della polizia.",
+   "testo": "Dopo una fuga: dopo una fuga ridipingi l’auto al Pay ’n’ Spray per far calare l’attenzione della polizia.",
    "tasti": "",
    "affidabilita": ""
   },
   {
    "id": 9.0,
    "categoria": "Guida",
-   "testo": "Per seminare la polizia usa una moto sportiva nel traffico; con gli elicotteri (4 stelle o più) segui i binari fuori città.",
+   "testo": "Fuga in moto: per seminare la polizia usa una moto sportiva nel traffico; con gli elicotteri (4 stelle o più) segui i binari fuori città.",
    "tasti": "",
    "affidabilita": ""
   },
   {
    "id": 10.0,
    "categoria": "Veicoli",
-   "testo": "Tutti i veicoli consumano carburante, anche aerei ed elicotteri: tieni d’occhio il serbatoio.",
+   "testo": "Carburante: tutti i veicoli consumano carburante, anche aerei ed elicotteri: tieni d’occhio il serbatoio.",
    "tasti": "croce giu",
    "affidabilita": ""
   },
   {
    "id": 11.0,
    "categoria": "Veicoli",
-   "testo": "Dal Capitolo 2 puoi registrare un’auto rubata come veicolo personale e richiamarla con l’app Scooter Bros.",
+   "testo": "Auto rubata tua: dal Capitolo 2 puoi registrare un’auto rubata come veicolo personale e richiamarla con l’app Scooter Bros.",
    "tasti": "",
    "affidabilita": ""
   },
   {
    "id": 12.0,
    "categoria": "Veicoli",
-   "testo": "Ogni Mod Shop è specializzato in un tipo di veicolo: scegli quello giusto per le modifiche.",
+   "testo": "Mod Shop giusto: ogni Mod Shop è specializzato in un tipo di veicolo: scegli quello giusto per le modifiche.",
    "tasti": "",
    "affidabilita": ""
   },
@@ -572,14 +572,14 @@
   {
    "id": 15.0,
    "categoria": "Aerei",
-   "testo": "Per scoprire tutta la mappa in fretta vola in aereo: servono circa 2-3 ore.",
+   "testo": "Scoprire la mappa: per scoprire tutta la mappa in fretta vola in aereo: servono circa 2-3 ore.",
    "tasti": "",
    "affidabilita": ""
   },
   {
    "id": 16.0,
    "categoria": "Aerei",
-   "testo": "Se finisci il carburante in volo ruba un altro aereo: ricompaiono sempre negli stessi punti.",
+   "testo": "Senza carburante in volo: se finisci il carburante in volo ruba un altro aereo: ricompaiono sempre negli stessi punti.",
    "tasti": "",
    "affidabilita": ""
   },
@@ -593,7 +593,7 @@
   {
    "id": 18.0,
    "categoria": "Aerei",
-   "testo": "Comandi che sembrano invertiti? Impostazioni > Controller > Comandi invertiti > Movimento aereo.",
+   "testo": "Comandi invertiti: comandi che sembrano invertiti? Impostazioni > Controller > Comandi invertiti > Movimento aereo.",
    "tasti": "",
    "affidabilita": ""
   },
@@ -607,7 +607,7 @@
   {
    "id": 20.0,
    "categoria": "Barche",
-   "testo": "La guida automatica funziona anche in barca, se il punto sulla mappa è in acqua.",
+   "testo": "Guida automatica in barca: la guida automatica funziona anche in barca, se il punto sulla mappa è in acqua.",
    "tasti": "",
    "affidabilita": ""
   },
@@ -621,35 +621,35 @@
   {
    "id": 22.0,
    "categoria": "Barche",
-   "testo": "Non sono state trovate pompe di benzina per barche: non attraversare il mare aperto con poco carburante.",
+   "testo": "Niente benzina in mare: non sono state trovate pompe di benzina per barche: non attraversare il mare aperto con poco carburante.",
    "tasti": "croce giu",
    "affidabilita": ""
   },
   {
    "id": 23.0,
    "categoria": "Barche",
-   "testo": "Vicino al bordo della mappa il motore può spegnersi e la barca ribaltarsi.",
+   "testo": "Bordo della mappa: vicino al bordo della mappa il motore può spegnersi e la barca ribaltarsi.",
    "tasti": "",
    "affidabilita": ""
   },
   {
    "id": 24.0,
    "categoria": "A piedi",
-   "testo": "Allenati ogni giorno con gli attrezzi e prendi proteine dopo: salgono salute e resistenza.",
+   "testo": "Allenamento: allenati ogni giorno con gli attrezzi e prendi proteine dopo: salgono salute e resistenza.",
    "tasti": "",
    "affidabilita": ""
   },
   {
    "id": 25.0,
    "categoria": "A piedi",
-   "testo": "Mangia e bevi a inizio giornata per un bonus alle statistiche.",
+   "testo": "Colazione: mangia e bevi a inizio giornata per un bonus alle statistiche.",
    "tasti": "",
    "affidabilita": ""
   },
   {
    "id": 26.0,
    "categoria": "A piedi",
-   "testo": "Non dormire più volte di fila senza mangiare o allenarti: le statistiche calano in fretta.",
+   "testo": "Non solo dormire: non dormire più volte di fila senza mangiare o allenarti: le statistiche calano in fretta.",
    "tasti": "",
    "affidabilita": ""
   },
@@ -670,7 +670,7 @@
   {
    "id": 29.0,
    "categoria": "Combattimento",
-   "testo": "Ricarica il giubbotto antiproiettile da Ammu-Nation: aumenta molto la sopravvivenza.",
+   "testo": "Giubbotto: ricarica il giubbotto antiproiettile da Ammu-Nation: aumenta molto la sopravvivenza.",
    "tasti": "",
    "affidabilita": ""
   },
@@ -684,28 +684,28 @@
   {
    "id": 31.0,
    "categoria": "Combattimento",
-   "testo": "Potenzia il Focus al poligono (Market Range a Rodgers Ranch): si ripete all’infinito.",
+   "testo": "Focus al poligono: potenzia il Focus al poligono (Market Range a Rodgers Ranch): si ripete all’infinito.",
    "tasti": "",
    "affidabilita": ""
   },
   {
    "id": 32.0,
    "categoria": "Combattimento",
-   "testo": "Bandana, occhiali e cappello dalla ruota oggetti rendono più difficile farti riconoscere.",
+   "testo": "Farsi riconoscere meno: Bandana, occhiali e cappello dalla ruota oggetti rendono più difficile farti riconoscere.",
    "tasti": "",
    "affidabilita": ""
   },
   {
    "id": 33.0,
    "categoria": "Soldi",
-   "testo": "Con BuckMe paghi dal conto anche con 0 $ in tasca; sopra i 1000 $ si paga solo dall’app.",
+   "testo": "Pagare con BuckMe: con BuckMe paghi dal conto anche con 0 $ in tasca; sopra i 1000 $ si paga solo dall’app.",
    "tasti": "",
    "affidabilita": ""
   },
   {
    "id": 34.0,
    "categoria": "Soldi",
-   "testo": "I soldi messi nei risparmi di famiglia sono persi per sempre: servono solo ad alzare il limite del conto.",
+   "testo": "Risparmi di famiglia: I soldi messi nei risparmi di famiglia sono persi per sempre: servono solo ad alzare il limite del conto.",
    "tasti": "",
    "affidabilita": ""
   },
@@ -726,7 +726,7 @@
   {
    "id": 37.0,
    "categoria": "Soldi",
-   "testo": "Il conto BuckMe ha un tetto che sale con la storia: 15.000 $ (Cap. 1), 100.000 $ (Cap. 2), 500.000 $ (Cap. 3), 2 milioni (Cap. 4). Oltre il tetto i pagamenti restano in sospeso.",
+   "testo": "Tetto del conto: il conto BuckMe ha un tetto che sale con la storia: 15.000 $ (Cap. 1), 100.000 $ (Cap. 2), 500.000 $ (Cap. 3), 2 milioni (Cap. 4). Oltre il tetto i pagamenti restano in sospeso.",
    "tasti": "",
    "affidabilita": ""
   },
@@ -740,14 +740,14 @@
   {
    "id": 39.0,
    "categoria": "Soldi",
-   "testo": "Rapina i criminali durante i loro colpi (portavalori, gioiellerie, auto in fuga): 1.000–15.000 $. Nei Capitoli 2 e 3 rende più dei negozi.",
+   "testo": "Rapinare i rapinatori: rapina i criminali durante i loro colpi (portavalori, gioiellerie, auto in fuga): 1.000–15.000 $. Nei Capitoli 2 e 3 rende più dei negozi.",
    "tasti": "",
    "affidabilita": ""
   },
   {
    "id": 40.0,
    "categoria": "Soldi",
-   "testo": "Dal Capitolo 2 vendi le auto rubate a Moses (circa 1.000–5.000 $). Dopo una vendita, dormire nel rifugio fa ripartire la sua attesa.",
+   "testo": "Auto a Moses: dal Capitolo 2 vendi le auto rubate a Moses (circa 1.000–5.000 $). Dopo una vendita, dormire nel rifugio fa ripartire la sua attesa.",
    "tasti": "",
    "affidabilita": "Da verificare"
   },
@@ -768,49 +768,49 @@
   {
    "id": 43.0,
    "categoria": "Soldi",
-   "testo": "Dal Capitolo 3, nei negozi entra dal retro e distruggi i filmati delle telecamere: la polizia arriva più tardi.",
+   "testo": "Negozi dal retro: dal Capitolo 3, nei negozi entra dal retro e distruggi i filmati delle telecamere: la polizia arriva più tardi.",
    "tasti": "",
    "affidabilita": ""
   },
   {
    "id": 44.0,
    "categoria": "Veicoli",
-   "testo": "Evita le auto con l’icona rossa del localizzatore vicino al carburante: se resti fermo qualche secondo arriva la polizia.",
+   "testo": "Auto con localizzatore: evita le auto con l’icona rossa del localizzatore vicino al carburante: se resti fermo qualche secondo arriva la polizia.",
    "tasti": "",
    "affidabilita": ""
   },
   {
    "id": 45.0,
    "categoria": "Veicoli",
-   "testo": "Ripara auto e moto alle pompe di benzina pagando poco.",
+   "testo": "Riparazioni economiche: ripara auto e moto alle pompe di benzina pagando poco.",
    "tasti": "",
    "affidabilita": ""
   },
   {
    "id": 46.0,
    "categoria": "Veicoli",
-   "testo": "Nel bagagliaio dell’auto personale puoi tenere vestiti e armi di ricambio.",
+   "testo": "Bagagliaio utile: nel bagagliaio dell’auto personale puoi tenere vestiti e armi di ricambio.",
    "tasti": "",
    "affidabilita": ""
   },
   {
    "id": 47.0,
    "categoria": "Veicoli",
-   "testo": "Funzioni dell’auto (bagagliaio, fari, finestrini): tieni la croce a sinistra.",
+   "testo": "Funzioni dell’auto: funzioni dell’auto (bagagliaio, fari, finestrini): tieni la croce a sinistra.",
    "tasti": "Tieni croce sinistra",
    "affidabilita": ""
   },
   {
    "id": 48.0,
    "categoria": "A piedi",
-   "testo": "Puoi mangiare e bere mentre guidi o spari, senza fermarti.",
+   "testo": "Mangiare in corsa: puoi mangiare e bere mentre guidi o spari, senza fermarti.",
    "tasti": "",
    "affidabilita": ""
   },
   {
    "id": 49.0,
    "categoria": "A piedi",
-   "testo": "Accarezzare cani e gatti ricarica un po’ di Focus.",
+   "testo": "Animali e Focus: accarezzare cani e gatti ricarica un po’ di Focus.",
    "tasti": "",
    "affidabilita": ""
   },
@@ -831,7 +831,7 @@
   {
    "id": 52.0,
    "categoria": "Altro",
-   "testo": "Se il controller vibra forte mentre cammini, fermati e scansiona la zona con l’app Waink.",
+   "testo": "Vibrazione del controller: se il controller vibra forte mentre cammini, fermati e scansiona la zona con l’app Waink.",
    "tasti": "",
    "affidabilita": ""
   },

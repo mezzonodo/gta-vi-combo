@@ -820,3 +820,51 @@ body.sitPol .shade::after{right:-20%;background:#2a6aff;animation-delay:.8s}
 /* consigli in modalità gioco: titolo su una riga a parte, testo più leggero */
 .gioco .tcard .tt{font-weight:350;color:rgba(251,244,255,.92)}
 .gioco .tcard .tt b.kw{display:block;font-weight:800;font-size:23px;line-height:1.25;color:#fff;margin-bottom:6px}
+/* 1.8: profilo, guide a passi, storia più ricca */
+.hChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.hChips span{font:600 12.5px/1 Inter,sans-serif;padding:6px 9px;border-radius:999px;border:1px solid rgba(255,198,77,.45);background:rgba(255,198,77,.1);color:#ffe2a0}
+.hChips.p span{border-color:rgba(227,155,255,.45);background:rgba(227,155,255,.1);color:#f0d2ff}
+.hChips.sm{margin-top:6px}
+.hEt.r{color:#ff8a8a}
+.hProf{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;padding:14px 18px;border-radius:20px;border:1.5px solid rgba(255,120,120,.45);background:linear-gradient(135deg,rgba(255,90,90,.14),rgba(20,8,40,.66) 55%);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 20px rgba(255,90,90,.14)}
+.hProf .hEt{flex-basis:100%}
+.hPf{display:flex;align-items:center;gap:10px}
+.hPf span{display:flex;flex-direction:column;gap:2px}
+.hPf small{font-size:12px;color:rgba(251,244,255,.7)}
+.hPf b{font-size:16px;font-weight:800}
+.hDv{width:34px;height:34px;flex:none;filter:drop-shadow(0 0 6px rgba(255,120,120,.35))}
+.hDv.big{width:46px;height:46px}
+.hGuide{display:flex;flex-direction:column;gap:8px}
+.hGuida{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--sc) 60%,transparent);background:rgba(20,8,40,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 0 14px color-mix(in srgb,var(--sc) 20%,transparent);color:var(--text);cursor:pointer;text-align:left}
+.hGuida>svg{width:24px;height:24px;color:var(--sc);flex:none}
+.hGuida span{display:flex;flex-direction:column;gap:2px}
+.hGuida b{font-size:16px;font-weight:800}
+.hGuida small{font-size:12.5px;color:rgba(251,244,255,.7)}
+.hGuida .hFr{margin-left:auto;color:var(--sc)}
+.hBox2{grid-column:1/-1;padding:16px;border-radius:20px;border:1.5px solid color-mix(in srgb,var(--sc,#ffc64d) 55%,transparent);background:rgba(20,8,40,.66);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;gap:12px}
+.hInSit{max-width:760px}
+.hPassi{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.hPassi li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(18,10,46,.55);font-size:16px;line-height:1.45}
+.hPassi b{font-weight:800}
+.hPassi span{font-weight:350;color:rgba(251,244,255,.9)}
+.hN{flex:none;width:28px;height:28px;border-radius:50%;background:var(--sc,#4aa8ff);color:#08142a!important;font:800 15px/28px Inter,sans-serif!important;text-align:center}
+.hSeq{display:inline-flex;vertical-align:middle;margin-left:4px}
+.hCmdV{display:flex;flex-direction:column;gap:8px}
+.hCmdV div{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(18,10,46,.55)}
+.hCmdV b{flex:1;font-size:15.5px}
+.hPRiga{display:flex;align-items:baseline;gap:10px}
+.hPRiga b{font:800 22px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px}
+.hPRiga span{font-size:15px;color:var(--warn);font-weight:700}
+.hLiv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.hLv{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px 8px;border-radius:14px;border:1.5px solid rgba(255,255,255,.14);background:rgba(18,10,46,.5);color:var(--text);cursor:pointer;opacity:.62}
+.hLv.on{opacity:1;border-color:var(--lc);box-shadow:0 0 14px color-mix(in srgb,var(--lc) 40%,transparent)}
+.hLv small{font:600 10.5px/1.15 Inter,sans-serif;text-align:center;overflow-wrap:anywhere}
+.hPx{margin:0;font-size:14.5px;line-height:1.5;font-weight:350}
+.hGr{font:800 14px/1 'Barlow Condensed',sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#e39bff;padding:14px 10px 6px}
+.hMn{display:flex;flex-direction:column;gap:2px}
+.hMn b{font-weight:700}
+.hMn small{font-weight:400;font-size:12.5px;color:rgba(251,244,255,.62);line-height:1.35}
+.hM.on .hMn{text-decoration:none}
+.hM.on .hMn b{text-decoration:line-through;text-decoration-color:rgba(255,198,77,.6);color:rgba(251,244,255,.6)}
+.hCapC.chiuso{display:block;padding:0}
+.hCapC.chiuso .hCapT{cursor:default}

@@ -1,14 +1,7 @@
-/* Home 1.7: ricerca grande, La mia storia (spuntata a mano), situazioni con sfondo proprio */
+/* Home 1.8: ricerca, La mia storia (principali e secondarie), profilo criminale, guide a passi, situazioni con sfondo proprio */
 (function(){
-/* Missioni principali. Elenco NON ufficiale (technerdiness.com, confrontato con redbull.com): nomi e ordine possono cambiare.
-   J = solo Jason, L = solo Lucia. */
-var STORIA=[
- {n:'Prologo e Capitolo I',t:'Just Like Paradise',m:['Prologue','Gone Fishing','Gear Up','Lab Fees','Just a Scratch','Unwanted Attention','Pipework','Hey Arnold!','Island Dreams','Feng Shui','Coming Home','Clean Up After Donnie','Buck Me','Down to Earth','Day Release','Clear Skies','Swamped','Don Gone','Recalibration','Tourist Trap','Home Sweet Home','Discharge Time']},
- {n:'Capitolo II',t:'Paradise Lost',m:["What's in the Bag?",'Just Moved In',"Girls' Trip",'Moses','Ambulance Chaser','Slam Dunk','Daily Driver','Breakfast Run','Coffee Break','Afternoon Delight','Checking Out']},
- {n:'Capitolo III',t:'Tits Ass Drug Money',m:['Welcome to Vice City',"Dealer's Choice|J",'Dubious Provenance','Mami Knows Best|L','Here, Kitty Kitty|J','Encrypted Hard Drive','Boobie Time|J','Meet the Heders',"Yasmani's Jewelry Jobs",'Car Service|L','Top Billing','First Impressions','Crosstown Traffic|L','Meet Karim|J','Credit Check',"Clonin' Keys, Makin' Gs",'Ride or Die|J','Sinfrontera National Bank','Security Expert','Caught Slipping','Company Property','Safe Word','The Missing Link|L','Cooties','Hidden Charges','Bricked Up','South Leonida Real Estate|L','The Cartel Heist']},
- {n:'Capitolo IV',t:'Vice City, Baby',m:['Ocean Beach','Another Life','Pool Day','Company Cars','Lawyer Up',"It's a Date!",'Party Hard','Photo/Shoot','Making Gainz|L','Blood Sweat and Gear|L','Too Much Baggage|J','Watch It|J','Amateur Hour|L','Cash Injections|L','Dirty Work','Adventures in Babysitting|J','Fresh Evidence|J',"Child's Play",'Power Play|L','Close Surveillance|J','Delivery Method|J','Team Building|L','Fully Catered','Headliners','VCIA Takedown','Tie Up Loose Ends','Sunset','Starting From Zero']},
- {n:'Capitolo V',t:'Top of the World, Ma',m:['Bird in the Hand','Taking Liberties','Doggie Bag','VC Baby','Operation Savage Glory','Honest Abe','Unfinished Business','Protective Custody','The End of the Road']}
-];
+var D=window.GVC_STORIA||{capitoli:[],secondarie:[],profilo:[],guide:[]};
+var STORIA=D.capitoli,GUIDE=D.guide,PROF=D.profilo;
 /* Situazioni: le ricerche più comuni. hue = come cambia il tramonto dietro */
 var SIT=[
  {id:'polizia',nome:'Seminare la polizia',cats:['Polizia'],gc:'Polizia',col:'#4aa8ff',hue:-45},
@@ -20,12 +13,15 @@ var SIT=[
  {id:'personaggi',nome:'Jason e Lucia',cats:['Personaggi'],gc:'Personaggi',col:'#e39bff',hue:-35},
  {id:'piedi',nome:'Muoversi a piedi',cats:['A piedi'],gc:'A piedi',col:'#ff9a3c',hue:8}
 ];
-var KS='gvc_storia',ST={cap:0,ok:{},aperti:{}},SITCUR=null,TAB='tip';
-try{var s0=JSON.parse(localStorage.getItem(KS)||'null');if(s0&&typeof s0==='object'){ST.cap=Math.max(0,Math.min(STORIA.length-1,+s0.cap||0));ST.ok=s0.ok||{};}}catch(e){}
-function salva(){try{localStorage.setItem(KS,JSON.stringify({cap:ST.cap,ok:ST.ok}));}catch(e){}}
+
+var KS='gvc_storia',KP='gvc_profilo',ST={cap:0,ok:{},aperti:{}},PR={J:0,L:0},SITCUR=null,GCUR=null,TAB='tip',STAB='main';
+try{var s0=JSON.parse(localStorage.getItem(KS)||'null');if(s0&&typeof s0==='object'){ST.cap=Math.max(0,Math.min(STORIA.length-1,+s0.cap||0));ST.ok=(s0.v===2&&s0.ok)||{};}}catch(e){}
+try{var p0=JSON.parse(localStorage.getItem(KP)||'null');if(p0){PR.J=+p0.J||0;PR.L=+p0.L||0;}}catch(e){}
+function salva(){try{localStorage.setItem(KS,JSON.stringify({v:2,cap:ST.cap,ok:ST.ok}));}catch(e){}}
+function salvaP(){try{localStorage.setItem(KP,JSON.stringify(PR));}catch(e){}}
 function e_(s){return esc(s);}
-function mis(x){var p=String(x).split('|');return {nome:p[0],chi:p[1]||''};}
-function fatte(i){var n=0;STORIA[i].m.forEach(function(x,j){if(ST.ok[i+'-'+j])n++;});return n;}
+function km(x){return 'm:'+x[0];}
+function fatte(i){var n=0;STORIA[i].m.forEach(function(x){if(ST.ok[km(x)])n++;});return n;}
 function sv(p){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';}
 var I={
  back:sv('<path d="M15 5l-7 7 7 7"/>'),
@@ -34,8 +30,12 @@ var I={
  lock:sv('<rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>'),
  star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>',
  pad:sv('<path d="M6 8h12a4 4 0 0 1 3.9 4.9l-.9 4a2.5 2.5 0 0 1-4.3 1.1L14.5 16h-5l-2.2 2a2.5 2.5 0 0 1-4.3-1.1l-.9-4A4 4 0 0 1 6 8z"/><path d="M8 11v3M6.5 12.5h3"/>'),
- chev:sv('<path d="M6 9l6 6 6-6"/>')
+ chev:sv('<path d="M6 9l6 6 6-6"/>'),
+ passi:sv('<path d="M4 6h3M4 12h3M4 18h3M10 6h10M10 12h10M10 18h10"/>')
 };
+/* faccina col diavoletto, come l'icona del profilo nel gioco: colore per livello, crepa sull'ultimo */
+function diavolo(i,big){var c=(PROF[i]||{}).col||'#ccc';
+ return '<svg class="hDv'+(big?' big':'')+'" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 2.8 6.9 8a7.7 7.7 0 0 1 10.2 0l2.7-5.2.8 7.4A8 8 0 1 1 3.4 10.2z" fill="'+c+'"/><path d="M8.2 11.6l2.2 1.1M15.8 11.6l-2.2 1.1" stroke="#1a0b14" stroke-width="1.8" stroke-linecap="round"/><path d="M8.3 15.6c1.1 1.4 2.3 2 3.7 2s2.6-.6 3.7-2" fill="none" stroke="#1a0b14" stroke-width="1.8" stroke-linecap="round"/>'+(i===4?'<path d="M13 3.5l-1.6 4 2 2-2.2 3.6" fill="none" stroke="#1a0b14" stroke-width="1.3"/>':'')+'</svg>';}
 function sitDati(s){
  return {tp:TIPS.filter(function(t){return s.cats.indexOf(t.categoria)>=0&&!t.conosciuto;}).sort(function(a,b){return (b.preferito?1:0)-(a.preferito?1:0);}),
   cm:DATA.filter(function(d){return s.cats.indexOf(d.categoria)>=0;}).sort(function(a,b){return (b.preferito?1:0)-(a.preferito?1:0);})};
@@ -45,72 +45,117 @@ function barra(){
   var f=i<ST.cap?100:(i===ST.cap?Math.round(fatte(i)/c.m.length*100):0);
   return '<i style="--f:'+f+'%"></i>';}).join('')+'</div>';
 }
+function chips(l,cl){return l&&l.length?'<span class="hChips'+(cl?' '+cl:'')+'">'+l.map(function(x){return '<span>'+e_(x)+'</span>';}).join('')+'</span>':'';}
+function guidaBtn(g){return '<button class="hGuida" style="--sc:'+g.col+'" data-h="guida" data-g="'+g.id+'">'+I.passi+'<span><b>'+e_(g.t)+'</b><small>'+g.passi.length+' passi</small></span><span class="hFr">›</span></button>';}
 function homeHtml(){
- var c=STORIA[ST.cap],nf=fatte(ST.cap);
+ var c=STORIA[ST.cap],nf=fatte(ST.cap),peggio=Math.max(PR.J,PR.L);
  var prova=TIPS.filter(function(t){return t.preferito&&!t.conosciuto;}).length+DATA.filter(function(d){return d.preferito;}).length;
- var h='<div class="home">'+
+ var gp=GUIDE.filter(function(g){return g.id==='professionale';})[0];
+ return '<div class="home">'+
   '<button class="hCerca" data-h="cerca">'+I.srch+'<span>Cosa ti serve? es. seminare la polizia</span></button>'+
   '<button class="hStoria" data-h="storia"><span class="hRiga"><span class="hEt">La mia storia</span><span class="hAgg">tocca per aggiornare ›</span></span>'+
    '<span class="hCap"><b>'+e_(c.n)+'</b> · '+e_(c.t)+'</span>'+barra()+
-   '<span class="hSub">'+nf+' di '+c.m.length+' missioni fatte in questo capitolo</span></button>'+
+   '<span class="hSub">'+nf+' di '+c.m.length+' missioni principali fatte</span>'+chips(c.sblocca)+'</button>'+
+  '<button class="hProf" data-h="profilo"><span class="hEt r">Il tuo stile</span><span class="hPf">'+diavolo(PR.J)+'<span><small>Jason</small><b>'+e_(PROF[PR.J].n)+'</b></span></span><span class="hPf">'+diavolo(PR.L)+'<span><small>Lucia</small><b>'+e_(PROF[PR.L].n)+'</b></span></span><span class="hFr">›</span></button>'+
+  (peggio>=2&&gp?guidaBtn(gp):'')+
+  '<div class="hEt t">Guide in pochi passi</div><div class="hGuide">'+GUIDE.filter(function(g){return !(peggio>=2&&g.id==='professionale');}).map(guidaBtn).join('')+'</div>'+
   '<div class="hEt t">Situazioni</div><div class="hPills">'+SIT.map(function(s){var d=sitDati(s);if(!d.tp.length&&!d.cm.length)return '';
    return '<button class="hPill" style="--sc:'+s.col+'" data-h="sit" data-s="'+s.id+'"><span class="hPi">'+catIcon(s.cats[0])+'</span>'+e_(s.nome)+'</button>';}).join('')+'</div>'+
   (prova?'<button class="hProva" data-view="fav">'+I.star+'<span><b>'+prova+(prova===1?' cosa':' cose')+'</b> da provare nella prossima partita</span><span class="hFr">›</span></button>':'')+
   '<div class="hTutti"><button data-view="tips">Tutti i consigli</button><button data-view="cmds">Tutti i comandi</button></div></div>';
- return h;
+}
+function passiHtml(g,corto){
+ return '<ol class="hPassi">'+g.passi.map(function(p,i){return '<li><span class="hN">'+(i+1)+'</span><div><b>'+e_(p[0])+'</b>'+(corto?'':' <span>'+e_(p[1])+'</span>')+(p[2]?' <span class="seq hSeq">'+renderSeq(p[2])+'</span>':'')+'</div></li>';}).join('')+'</ol>'+
+  (g.cmd&&g.cmd.length?'<div class="hEt t">Comandi veloci</div><div class="hCmdV">'+g.cmd.map(function(c){return '<div><b>'+e_(c[0])+'</b><span class="seq">'+renderSeq(c[1])+'</span></div>';}).join('')+'</div>':'');
+}
+function testa(col,tit,ic){return '<div class="hTesta" style="--sc:'+col+'"><button class="hInd" data-h="indietro" aria-label="Indietro">'+I.back+'</button>'+(ic?'<span class="hTi">'+ic+'</span>':'')+'<h2>'+e_(tit)+'</h2></div>';}
+function guidaHtml(){
+ var g=GUIDE.filter(function(x){return x.id===GCUR;})[0];if(!g)return homeHtml();
+ var s=SIT.filter(function(x){return x.id===g.sit;})[0];
+ return '<div class="home" style="--sc:'+g.col+'">'+testa(g.col,g.t,I.passi)+'<div class="hBox2">'+passiHtml(g)+'</div>'+
+  (g.id==='professionale'?'<button class="hGuida" style="--sc:#ffe27a" data-h="profilo">'+diavolo(0)+'<span><b>Segna il tuo stile attuale</b><small>Jason e Lucia</small></span><span class="hFr">›</span></button>':'')+
+  (s?'<button class="hGuida" style="--sc:'+s.col+'" data-h="sit" data-s="'+s.id+'"><span class="hPi">'+catIcon(s.cats[0])+'</span><span><b>Tutti i consigli: '+e_(s.nome)+'</b></span><span class="hFr">›</span></button>':'')+'</div>';
 }
 function sitHtml(){
  var s=SIT.filter(function(x){return x.id===SITCUR;})[0];if(!s)return homeHtml();
  var d=sitDati(s);if(!d.tp.length)TAB='cmd';else if(!d.cm.length)TAB='tip';
+ var g=GUIDE.filter(function(x){return x.sit===s.id;})[0];
  var sk=function(t,l,n){return '<button class="hSk '+(t==='cmd'?'t':'y')+(TAB===t?' on':'')+'" data-h="tab" data-t="'+t+'"'+(n?'':' disabled')+'>'+l+' <span class="n">'+n+'</span></button>';};
  var lista=TAB==='tip'?(d.tp.map(tipCard).join('')||'<div class="empty">Li conosci già tutti 👍</div>'):(d.cm.map(cardHtml).join('')||'<div class="empty">Nessun comando qui.</div>');
- return '<div class="hTesta" style="--sc:'+s.col+'"><button class="hInd" data-h="home" aria-label="Torna alla Home">'+I.back+'</button><span class="hTi">'+catIcon(s.cats[0])+'</span><h2>'+e_(s.nome)+'</h2></div>'+
+ return testa(s.col,s.nome,catIcon(s.cats[0]))+
+  (g?'<div class="hBox2 hInSit" style="--sc:'+g.col+'"><div class="hEt" style="color:var(--sc)">In '+g.passi.length+' mosse</div>'+passiHtml(g)+'</div>':'')+
   '<div class="hSchede">'+sk('tip','Consigli',d.tp.length)+sk('cmd','Comandi',d.cm.length)+'</div>'+lista+
   '<button class="hGioca" style="--sc:'+s.col+'" data-h="gioca" data-gc="'+e_(s.gc)+'">'+I.pad+'<span>Apri in modalità gioco</span></button>';
 }
+function profiloHtml(){
+ var riga=function(k,nome){return '<div class="hBox2"><div class="hPRiga"><b>'+nome+'</b><span>'+e_(PROF[PR[k]].n)+'</span></div><div class="hLiv">'+PROF.map(function(p,i){return '<button class="hLv'+(PR[k]===i?' on':'')+'" style="--lc:'+p.col+'" data-h="liv" data-k="'+k+'" data-i="'+i+'" aria-pressed="'+(PR[k]===i)+'" aria-label="'+e_(p.n)+'">'+diavolo(i)+'<small>'+e_(p.n)+'</small></button>';}).join('')+'</div><p class="hPx">'+e_(PROF[PR[k]].x)+'</p></div>';};
+ var gp=GUIDE.filter(function(g){return g.id==='professionale';})[0];
+ return '<div class="home">'+testa('#ffe27a','Il tuo stile')+
+  '<p class="hIntro">Nel gioco Jason e Lucia hanno un <b>profilo criminale</b> a testa: misura quanto sono puliti i tuoi crimini. Lo vedi nel menu (Touchpad). Segnalo qui e ti mostro i consigli giusti.</p>'+
+  riga('J','Jason')+riga('L','Lucia')+(gp?guidaBtn(gp):'')+
+  '<p class="hNota">Livelli da gtabase.com e beebom.com. Uccidere poliziotti, passanti o animali fa salire il livello; minacce e autodifesa no.</p></div>';
+}
+function missione(x,k,ap){var on=!!ST.ok[k];
+ return '<button class="hM'+(on?' on':'')+'" data-h="m" data-mk="'+e_(k)+'" aria-pressed="'+on+'"><span class="hBox">'+(on?I.ok:'')+'</span><span class="hMn"><b>'+e_(x[1])+'</b>'+(x[2]?'<small>'+e_(x[2])+(x[0]!==x[1]?' · '+e_(x[0]):'')+'</small>':'')+'</span>'+(x[3]?'<span class="hChi '+x[3]+'" title="Solo '+(x[3]==='J'?'Jason':'Lucia')+'">'+(x[3]==='J'?'Jason':'Lucia')+'</span>':'')+'</button>';}
 function storiaHtml(){
- var h='<div class="home"><div class="hTesta" style="--sc:#ffc64d"><button class="hInd" data-h="home" aria-label="Torna alla Home">'+I.back+'</button><h2>La mia storia</h2></div>'+
-  '<p class="hIntro">Spunta le missioni che hai fatto, <b>in qualsiasi ordine</b>. I capitoli dopo restano nascosti, così niente spoiler.</p>';
+ var h='<div class="home">'+testa('#ffc64d','La mia storia')+
+  '<div class="hSchede"><button class="hSk y'+(STAB==='main'?' on':'')+'" data-h="stab" data-t="main">Principale</button><button class="hSk y'+(STAB==='sec'?' on':'')+'" data-h="stab" data-t="sec">Secondarie</button></div>';
+ if(STAB==='sec'){
+  h+='<p class="hIntro">Le storie dei personaggi arrivano con una <b>chiamata o un messaggio</b>, spesso qualche giorno dopo una missione. Vedi solo quelle dei capitoli che hai raggiunto.</p>';
+  STORIA.forEach(function(c,i){if(i>ST.cap)return;var gr=D.secondarie.filter(function(x){return x[0]===i;});if(!gr.length)return;
+   var tot=0,ok=0;gr.forEach(function(x){x[2].forEach(function(m){tot++;if(ST.ok['s:'+m[0]])ok++;});});
+   var ap=ST.aperti['s'+i]!=null?ST.aperti['s'+i]:i===ST.cap;
+   h+='<div class="hCapC'+(i===ST.cap?' ora':'')+'"><button class="hCapT" data-h="apri" data-i="s'+i+'"><span class="hCk">'+(ok===tot?I.ok:'<i style="--f:'+Math.round(ok/tot*100)+'%"></i>')+'</span><span class="hCt"><b>'+e_(c.n)+'</b><span>'+ok+' di '+tot+' secondarie</span></span><span class="hCv'+(ap?' su':'')+'">'+I.chev+'</span></button>';
+   if(ap)h+='<div class="hMis">'+gr.map(function(x){return '<div class="hGr">'+e_(x[1])+'</div>'+x[2].map(function(m){return missione([m[0],m[0],'',m[1]],'s:'+m[0]);}).join('');}).join('')+'</div>';
+   h+='</div>';});
+  return h+'<p class="hNota">Elenco non ufficiale e incompleto (gtabase.com e metaforge.app): alcune possono mancare o avere nomi diversi.</p></div>';
+ }
+ h+='<p class="hIntro">Spunta le missioni che hai fatto, <b>in qualsiasi ordine</b>. Dei capitoli dopo vedi solo cosa si sblocca, senza nomi né trama.</p>';
  STORIA.forEach(function(c,i){
   var nf=fatte(i),tot=c.m.length;
-  if(i>ST.cap){h+='<div class="hCapC chiuso"><span class="hCk">'+I.lock+'</span><span class="hCt"><b>'+e_(c.n)+'</b><span>'+tot+' missioni · nome nascosto</span></span></div>';return;}
+  if(i>ST.cap){h+='<div class="hCapC chiuso"><div class="hCapT"><span class="hCk">'+I.lock+'</span><span class="hCt"><b>'+e_(c.n)+'</b><span>'+tot+' missioni · nome nascosto</span>'+chips(c.sblocca,'sm')+'</span></div></div>';return;}
   var ora=i===ST.cap,ap=ST.aperti[i]!=null?ST.aperti[i]:ora;
   h+='<div class="hCapC'+(ora?' ora':'')+(nf===tot?' fatto':'')+'"><button class="hCapT" data-h="apri" data-i="'+i+'"><span class="hCk">'+(nf===tot?I.ok:'<i style="--f:'+Math.round(nf/tot*100)+'%"></i>')+'</span>'+
-   '<span class="hCt"><b>'+e_(c.n)+(ora?' <em>ci sei ora</em>':'')+'</b><span>'+e_(c.t)+' · '+nf+' di '+tot+'</span></span><span class="hCv'+(ap?' su':'')+'">'+I.chev+'</span></button>';
+   '<span class="hCt"><b>'+e_(c.n)+(ora?' <em>ci sei ora</em>':'')+'</b><span>'+e_(c.t)+' · '+nf+' di '+tot+'</span>'+chips(c.sblocca,'sm')+chips(c.chi,'sm p')+'</span><span class="hCv'+(ap?' su':'')+'">'+I.chev+'</span></button>';
   if(ap){
-   h+='<div class="hMis">'+c.m.map(function(x,j){var m=mis(x),k=i+'-'+j,on=!!ST.ok[k];
-    return '<button class="hM'+(on?' on':'')+'" data-h="m" data-mk="'+k+'" aria-pressed="'+on+'"><span class="hBox">'+(on?I.ok:'')+'</span><span class="hMn">'+e_(m.nome)+'</span>'+(m.chi?'<span class="hChi '+m.chi+'" title="Solo '+(m.chi==='J'?'Jason':'Lucia')+'">'+(m.chi==='J'?'Jason':'Lucia')+'</span>':'')+'</button>';}).join('')+'</div>';
+   h+='<div class="hMis">'+c.m.map(function(x){return missione(x,km(x));}).join('')+'</div>';
    if(ora&&i<STORIA.length-1)h+='<button class="hAvanti" data-h="avanti">Sono arrivato al '+e_(STORIA[i+1].n)+' ›</button>';
   }
   h+='</div>';
  });
  if(ST.cap>0)h+='<button class="hDietro" data-h="dietro">Ho sbagliato: torna al '+e_(STORIA[ST.cap-1].n)+'</button>';
- h+='<p class="hNota">La storia non va sempre in fila: alcune missioni sono solo di <b>Jason</b> o solo di <b>Lucia</b> e l’ordine può cambiare da partita a partita. Elenco non ufficiale (technerdiness.com, confrontato con redbull.com): qualche nome può essere diverso. Le missioni secondarie arriveranno in un prossimo aggiornamento.</p></div>';
- return h;
+ return h+'<p class="hNota">La storia non va sempre in fila: alcune missioni sono solo di <b>Jason</b> o solo di <b>Lucia</b> e l’ordine può cambiare. Elenco non ufficiale: nomi italiani da gtabase.com (nel gioco possono essere un po’ diversi), confrontati con technerdiness.com e redbull.com.</p></div>';
 }
 /* sfondo: lo stesso tramonto, ma con il colore della situazione */
 function sfondo(v){
  var b=document.body,s=v==='sit'?SIT.filter(function(x){return x.id===SITCUR;})[0]:null;
+ if(v==='guida'){var g=GUIDE.filter(function(x){return x.id===GCUR;})[0];if(g&&g.sit)s=SIT.filter(function(x){return x.id===g.sit;})[0];}
  b.classList.toggle('sitBg',!!s);b.classList.toggle('sitPol',!!s&&s.id==='polizia');
  if(s){b.style.setProperty('--hue',s.hue+'deg');b.style.setProperty('--sc',s.col);}else{b.style.removeProperty('--hue');}
 }
+var VISTE={home:homeHtml,storia:storiaHtml,sit:sitHtml,guida:guidaHtml,profilo:profiloHtml},STORICO=[];
 window.HOME={
- is:function(v){return v==='home'||v==='storia'||v==='sit';},
- html:function(v){sfondo(v);return v==='storia'?storiaHtml():(v==='sit'?sitHtml():homeHtml());},
+ is:function(v){return !!VISTE[v];},
+ html:function(v){sfondo(v);return VISTE[v]();},
  sfondo:sfondo
 };
-function vai(v){VIEW=v;window.scrollTo(0,0);render();}
+function vai(v){if(VIEW!==v)STORICO.push(VIEW);VIEW=v;window.scrollTo(0,0);render();}
 document.addEventListener('click',function(ev){
  var b=ev.target.closest('[data-h]');if(!b)return;
  var a=b.getAttribute('data-h');ev.stopImmediatePropagation();
  if(a==='cerca'){var cb=$('cercaBtn');if(cb)cb.click();return;}
- if(a==='home'){vai('home');return;}
+ if(a==='home'){STORICO=[];vai('home');return;}
+ if(a==='indietro'){var p=STORICO.pop();VIEW=(p&&VISTE[p])?p:'home';window.scrollTo(0,0);render();return;}
  if(a==='storia'){vai('storia');return;}
+ if(a==='profilo'){vai('profilo');return;}
+ if(a==='guida'){GCUR=b.getAttribute('data-g');vai('guida');return;}
  if(a==='sit'){SITCUR=b.getAttribute('data-s');TAB='tip';vai('sit');return;}
  if(a==='tab'){TAB=b.getAttribute('data-t');render();return;}
+ if(a==='stab'){STAB=b.getAttribute('data-t');render();return;}
+ if(a==='liv'){PR[b.getAttribute('data-k')]=+b.getAttribute('data-i');salvaP();render();return;}
  if(a==='gioca'){var gc=b.getAttribute('data-gc');if(window.apriGioco)window.apriGioco(gc);return;}
  if(a==='m'){var k=b.getAttribute('data-mk');if(ST.ok[k])delete ST.ok[k];else ST.ok[k]=1;salva();render();if(navigator.vibrate)navigator.vibrate(8);return;}
- if(a==='apri'){var i=+b.getAttribute('data-i'),ora=i===ST.cap,cur=ST.aperti[i]!=null?ST.aperti[i]:ora;ST.aperti[i]=!cur;render();return;}
+ if(a==='apri'){var i=b.getAttribute('data-i'),ora=String(i)===String(ST.cap)||i==='s'+ST.cap,cur=ST.aperti[i]!=null?ST.aperti[i]:ora;ST.aperti[i]=!cur;render();return;}
  if(a==='avanti'){ST.aperti={};ST.cap=Math.min(STORIA.length-1,ST.cap+1);salva();window.scrollTo(0,0);render();toast('Benvenuto nel '+STORIA[ST.cap].n);return;}
  if(a==='dietro'){ST.aperti={};ST.cap=Math.max(0,ST.cap-1);salva();window.scrollTo(0,0);render();return;}
 });

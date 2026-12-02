@@ -1,5 +1,8 @@
 # Novità
 
+## 1.8.0 — 2026-12-02
+La mia storia: missioni con il nome italiano, una breve descrizione e il nome inglese; nuova scheda Secondarie con le storie dei personaggi divise per capitolo; ogni capitolo mostra cosa si sblocca (anche quelli ancora nascosti, senza trama) e i personaggi che incontri. Nuova pagina Il tuo stile: segni il profilo criminale di Jason e Lucia, da Professionale a Irrecuperabile, e se serve compare la guida per tornare Professionale. Nuove guide in pochi passi: Seminare la polizia, Rapina perfetta al negozio, Tornare Professionale, Soldi a inizio partita, con i comandi veloci sotto; compaiono anche in cima alla situazione. 33 consigli hanno ora un titolo breve. Elenchi non ufficiali, con le fonti indicate. Le spunte della storia ripartono da zero una volta, perché l'elenco è cambiato.
+
 ## 1.7.1 — 2026-12-02
 Nuova barra in basso: Home, il grande GIOCA al centro e Preferiti. Consigli e comandi completi si aprono dai due pulsanti in fondo alla Home e dentro la modalità gioco. Entrando in modalità gioco il timer non parte più da solo: lo avvii tu toccandolo. Nella modalità gioco i consigli hanno il titolo su una riga a parte e il testo più leggero. I capitoli della storia usano i numeri romani.
 
