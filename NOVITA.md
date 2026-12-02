@@ -1,5 +1,8 @@
 # Novità
 
+## 1.9.2 — 2026-12-02
+I diavoletti del profilo criminale sono ridisegnati prendendo come riferimento le icone del gioco: Professionista giallo chiaro e calmo, Indurito arancio e accigliato, Violento viola a denti stretti, Psicopatico lilla con gli occhi rossi, Irrecuperabile grigio-blu con gli occhi vuoti. Nella pagina Il tuo stile c'è l'avviso dell'icona Psicopatico che si crepa. Nomi dei livelli presi dalla tabella della guida italiana di gtabase: Professionista, Indurito, Violento, Psicopatico, Irrecuperabile.
+
 ## 1.9.1 — 2026-12-02
 Corretto: sui telefoni stretti (360 px e meno) la pagina non sborda più di lato; il pallino della campanella sta dentro il pulsante.
 

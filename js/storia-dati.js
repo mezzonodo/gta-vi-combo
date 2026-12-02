@@ -59,11 +59,11 @@ secondarie:[
 ],
 /* Profilo criminale: ognuno dei due ha il suo. Misura quanto "pulito" commetti i crimini, non il bene e il male. */
 profilo:[
- {n:'Professionale',col:'#ffe27a',x:'Crimini puliti, nessun morto in più del necessario. Il Focus si ricarica con azioni furtive e colpi non letali.'},
- {n:'Temprato',col:'#ffa84d',x:'Usi la forza quando serve, senza cercare il caos.'},
- {n:'Violento',col:'#ff5a5a',x:'Spari spesso per uccidere, anche su poliziotti e passanti. Il Focus arriva dai colpi alla testa.'},
- {n:'Psico',col:'#ff3d8b',x:'Violenza estrema e inutile. Non puoi più arrenderti alla polizia.'},
- {n:'Irrecuperabile',col:'#8a8494',x:'Definitivo: non si torna indietro e il Focus non dà più bonus. Prima di arrivarci l’icona si crepa: è l’ultimo avviso.'}
+ {n:'Professionista',col:'#ffe3a0',x:'Crimini puliti, nessun morto in più del necessario. Il Focus si ricarica con azioni furtive e colpi non letali.'},
+ {n:'Indurito',col:'#ffc58e',x:'Usi la forza quando serve, senza cercare il caos.'},
+ {n:'Violento',col:'#d084f6',x:'Spari spesso per uccidere, anche su poliziotti e passanti. Il Focus arriva dai colpi alla testa.'},
+ {n:'Psicopatico',col:'#bdbcef',x:'Violenza estrema e inutile. Non puoi più arrenderti alla polizia.'},
+ {n:'Irrecuperabile',col:'#8399b2',x:'Definitivo: non si torna indietro e il Focus non dà più bonus. Prima di arrivarci l’icona si crepa: è l’ultimo avviso.'}
 ],
 /* Guide a passi: si aprono dalla Home e in cima alla situazione collegata */
 guide:[
@@ -80,12 +80,12 @@ guide:[
   ['Minaccia, non sparare','Le minacce non peggiorano il profilo criminale: ferire i passanti sì.'],
   ['Esci e cambia','Togli la maschera quando nessuno vede, poi cambia vestito o auto.']],
   cmd:[['Metti via l’arma','L1'],['Nasconditi in un’auto ferma','Tieni Cerchio']]},
- {id:'professionale',sit:'',t:'Tornare Professionale',col:'#ffe27a',passi:[
+ {id:'professionale',sit:'',t:'Tornare Professionista',col:'#ffe3a0',passi:[
   ['Controlla il profilo','Nel menu (Touchpad) vedi Jason e Lucia: ognuno ha il suo.','Touchpad'],
   ['Niente morti inutili','Non uccidere passanti, poliziotti e animali domestici: è quello che pesa di più.'],
   ['Colpi non letali','Spara per fermare, non per uccidere, e usa le minacce per chiudere gli scontri.'],
   ['Lavori puliti','Resta non visto, fai solo quello che serve e vattene appena finito.'],
-  ['Un gradino alla volta','Da Violento torni a Temprato, poi a Professionale. Se l’icona si crepa fermati subito.']]},
+  ['Un gradino alla volta','Da Violento torni a Indurito, poi a Professionista. Se l’icona Psicopatico si crepa fermati subito.']]},
  {id:'soldi',sit:'soldi',t:'Soldi a inizio partita',col:'#ffc64d',passi:[
   ['Rapina i rapinatori','Colpi dei criminali in giro (portavalori, gioiellerie): 1.000–15.000 $.'],
   ['Auto a Moses','Dal Capitolo II vendi le auto rubate (1.000–5.000 $).'],

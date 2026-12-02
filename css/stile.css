@@ -922,3 +922,8 @@ header .aiutoBtn .segL{display:none;font:800 16px/1 'Barlow Condensed',sans-seri
 .hAgg .hOra{margin-top:0}
 .hLv .hDv{width:34px;height:34px}
 @media (max-width:359px){header .hver{display:none}header .aiutoBtn{width:48px}header .iconbtn{width:40px}header h1{font-size:20px}}
+
+/* 1.9.2: diavoletti come le icone del gioco */
+.hDv{filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))}
+.hAvv{display:flex;gap:10px;align-items:center;margin:0;padding:10px 12px;border-radius:14px;border:1.5px solid rgba(189,188,239,.35);background:rgba(18,10,46,.5);font-size:13px;line-height:1.4;color:rgba(251,244,255,.85)}
+.hAvv b{color:#fff}

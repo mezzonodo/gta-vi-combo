@@ -33,14 +33,21 @@ var I={
  chev:sv('<path d="M6 9l6 6 6-6"/>'),
  passi:sv('<path d="M4 6h3M4 12h3M4 18h3M10 6h10M10 12h10M10 18h10"/>')
 };
-/* faccina col diavoletto, come l'icona del profilo nel gioco: colore per livello, crepa sull'ultimo */
-function diavolo(i,big){var c=(PROF[i]||{}).col||'#ccc',k='#1a0b14';
- return '<svg class="hDv'+(big?' big':'')+'" viewBox="0 0 24 24" aria-hidden="true">'+
-  '<path d="M4.6 2.6 9.3 7.4 5.9 9.6z" fill="'+c+'"/><path d="M19.4 2.6 14.7 7.4l3.4 2.2z" fill="'+c+'"/>'+
-  '<circle cx="12" cy="14" r="7.6" fill="'+c+'"/>'+
-  '<path d="M8.3 12.3l2.3 1.1M15.7 12.3l-2.3 1.1" stroke="'+k+'" stroke-width="1.7" stroke-linecap="round"/>'+
-  '<path d="M8.8 16.4c.9 1.2 1.9 1.7 3.2 1.7s2.3-.5 3.2-1.7" fill="none" stroke="'+k+'" stroke-width="1.7" stroke-linecap="round"/>'+
-  (i===4?'<path d="M12.6 6.6l-1.5 3.2 1.8 1.6-1.6 2.7" fill="none" stroke="'+k+'" stroke-width="1.2" stroke-linejoin="round"/>':'')+'</svg>';}
+/* diavoletto del profilo criminale: disegno nostro ispirato alle icone del gioco (colore, corna, espressione per livello; crepa = ultimo avviso) */
+var PROFC=[['#ffe3a0','#ffb27a'],['#ffc58e','#ff9a50'],['#d084f6','#8c3fbf'],['#bdbcef','#a9a8e2'],['#8399b2','#6c819b']];
+function diavolo(i,big,crepa){var p=PROFC[i]||PROFC[0],c=p[0],h=p[1],k='#3a2c48',o='#3a2c48',
+ corna='M5.9 9.2Q4.1 7.2 4.9 4Q6.2 6.4 9.6 6.7zM18.1 9.2Q19.9 7.2 19.1 4Q17.8 6.4 14.4 6.7z',
+ testa='<ellipse cx="12" cy="13.6" rx="8.1" ry="7.7"',
+ s='<svg class="hDv'+(big?' big':'')+'" viewBox="0 0 24 24" aria-hidden="true">'+
+ '<path d="'+corna+'" fill="'+o+'" stroke="'+o+'" stroke-width="2.4" stroke-linejoin="round"/>'+testa+' fill="'+o+'" stroke="'+o+'" stroke-width="2.4"/>'+
+ '<path d="'+corna+'" fill="'+h+'"/>'+testa+' fill="'+c+'"/>',f='';
+ if(i===0)f='<ellipse cx="8.7" cy="12.4" rx="1.9" ry=".85" fill="'+k+'"/><ellipse cx="15.3" cy="12.4" rx="1.9" ry=".85" fill="'+k+'"/><ellipse cx="12" cy="16.6" rx="1.7" ry=".75" fill="'+k+'"/>';
+ else if(i===1)f='<path d="M6.8 11.6l4 1.1-.5 1.3H7.6z" fill="'+k+'" stroke="'+k+'" stroke-width=".7" stroke-linejoin="round"/><path d="M17.2 11.6l-4 1.1.5 1.3h2.7z" fill="'+k+'" stroke="'+k+'" stroke-width=".7" stroke-linejoin="round"/><path d="M9.2 17.4q.6-1.4 2.8-1.4t2.8 1.4" fill="none" stroke="'+k+'" stroke-width="1.5" stroke-linecap="round"/>';
+ else if(i===2)f='<path d="M6.6 11l4.3 1.8-.6 1.4H7.5z" fill="'+k+'" stroke="'+k+'" stroke-width=".7" stroke-linejoin="round"/><path d="M17.4 11l-4.3 1.8.6 1.4h2.8z" fill="'+k+'" stroke="'+k+'" stroke-width=".7" stroke-linejoin="round"/><rect x="8.3" y="15.5" width="7.4" height="2.6" rx="1.3" fill="#fff" stroke="'+k+'" stroke-width="1.1"/>';
+ else {var e=i===4?'#0d0a12':k;f='<path d="M6.9 11.6l4 1.5-.6 1.3q-2.2.2-3.4-2.8z" fill="'+e+'" stroke="'+e+'" stroke-width=".6" stroke-linejoin="round"/><path d="M17.1 11.6l-4 1.5.6 1.3q2.2.2 3.4-2.8z" fill="'+e+'" stroke="'+e+'" stroke-width=".6" stroke-linejoin="round"/>'+
+  (i===3?'<circle cx="9.3" cy="13" r=".75" fill="#ff6a5a"/><circle cx="14.7" cy="13" r=".75" fill="#ff6a5a"/>':'<path d="M7.4 9.6q1.6-2 4-1.4M16.6 9.6q-1.6-2-4-1.4M6.2 15.6q.3 1.6 1.6 2.6M17.8 15.6q-.3 1.6-1.6 2.6" fill="none" stroke="#a9bacd" stroke-width="1.1" stroke-linecap="round" opacity=".85"/>');}
+ if(crepa)f+='<path d="M10.2 6.4l1.6 2.6-2.2 1.6 1.7 2.1M13.6 6.3l-.9 2.4 2.4 1.4-1.3 1.6" fill="none" stroke="'+k+'" stroke-width=".9" stroke-linejoin="round" stroke-linecap="round"/>';
+ return s+f+'</svg>';}
 /* stelle della polizia come nel gioco: vuote (sospetto) o piene (ricercato) */
 function stelle(t){var pieno=t==='piene',s='';for(var i=0;i<5;i++){var on=pieno&&i<3;s+='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="'+(on?'#fff':'none')+'" stroke="'+(on?'#fff':'rgba(255,255,255,.75)')+'" stroke-width="1.6" stroke-linejoin="round"/></svg>';}
  return '<span class="hStelle" title="'+(pieno?'Stelle piene: ti cercano':'Stelle vuote: sospetto sconosciuto')+'">'+s+'</span>';}
@@ -81,7 +88,7 @@ function guidaHtml(){
  var g=GUIDE.filter(function(x){return x.id===GCUR;})[0];if(!g)return homeHtml();
  var s=SIT.filter(function(x){return x.id===g.sit;})[0];
  return '<div class="home" style="--sc:'+g.col+'">'+testa(g.col,g.t,I.passi)+'<div class="hBox2">'+passiHtml(g)+'</div>'+
-  (g.id==='professionale'?'<button class="hGuida" style="--sc:#ffe27a" data-h="profilo">'+diavolo(0)+'<span><b>Segna il tuo stile attuale</b><small>Jason e Lucia</small></span><span class="hFr">›</span></button>':'')+
+  (g.id==='professionale'?'<button class="hGuida" style="--sc:#ffe3a0" data-h="profilo">'+diavolo(0)+'<span><b>Segna il tuo stile attuale</b><small>Jason e Lucia</small></span><span class="hFr">›</span></button>':'')+
   (s?'<button class="hGuida" style="--sc:'+s.col+'" data-h="sit" data-s="'+s.id+'"><span class="hPi">'+catIcon(s.cats[0])+'</span><span><b>Tutti i consigli: '+e_(s.nome)+'</b></span><span class="hFr">›</span></button>':'')+'</div>';
 }
 function sitHtml(){
@@ -98,10 +105,11 @@ function sitHtml(){
 function profiloHtml(){
  var riga=function(k,nome){return '<div class="hBox2"><div class="hPRiga"><b>'+nome+'</b><span>'+e_(PROF[PR[k]].n)+'</span></div><div class="hLiv">'+PROF.map(function(p,i){return '<button class="hLv'+(PR[k]===i?' on':'')+'" style="--lc:'+p.col+'" data-h="liv" data-k="'+k+'" data-i="'+i+'" aria-pressed="'+(PR[k]===i)+'" aria-label="'+e_(p.n)+'">'+diavolo(i)+'</button>';}).join('')+'</div><p class="hPx">'+e_(PROF[PR[k]].x)+'</p></div>';};
  var gp=GUIDE.filter(function(g){return g.id==='professionale';})[0];
- return '<div class="home">'+testa('#ffe27a','Il tuo stile')+
+ return '<div class="home">'+testa('#ffe3a0','Il tuo stile')+
   '<p class="hIntro">Nel gioco Jason e Lucia hanno un <b>profilo criminale</b> a testa: misura quanto sono puliti i tuoi crimini. Lo vedi nel menu (Touchpad). Segnalo qui e ti mostro i consigli giusti.</p>'+
   riga('J','Jason')+riga('L','Lucia')+(gp?guidaBtn(gp):'')+
-  '<p class="hNota">Livelli da gtabase.com e beebom.com. Uccidere poliziotti, passanti o animali fa salire il livello; minacce e autodifesa no.</p></div>';
+  '<p class="hAvv">'+diavolo(3,0,1)+'<span><b>Se l’icona Psicopatico si crepa</b> sei all’ultimo avviso: ancora un eccesso e diventi Irrecuperabile per sempre.</span></p>'+
+  '<p class="hNota">Livelli e icone da gtabase.com e beebom.com. Uccidere poliziotti, passanti o animali fa salire il livello; minacce e autodifesa no.</p></div>';
 }
 function missione(x,k,ap){var on=!!ST.ok[k];
  return '<button class="hM'+(on?' on':'')+'" data-h="m" data-mk="'+e_(k)+'" aria-pressed="'+on+'"><span class="hBox">'+(on?I.ok:'')+'</span><span class="hMn"><b>'+e_(x[1])+'</b>'+(x[2]?'<small>'+e_(x[2])+(x[0]!==x[1]?' · '+e_(x[0]):'')+'</small>':'')+'</span>'+(x[3]?'<span class="hChi '+x[3]+'" title="Solo '+(x[3]==='J'?'Jason':'Lucia')+'">'+(x[3]==='J'?'Jason':'Lucia')+'</span>':'')+'</button>';}
