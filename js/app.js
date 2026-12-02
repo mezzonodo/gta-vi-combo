@@ -5,7 +5,7 @@ try{var _to=localStorage.getItem('gta6c_topen');if(_to!==null)TOPEN=_to==='1';}c
 var DATA=[],S={cat:'Tutte',tcat:'Tutti',ch:'Tutti',fav:false,ver:false,tver:false,q:''},EDIT=null,OPEN=null,DET={};
 var CATS=['Tutte','Guida','Veicoli','Aerei','Barche','A piedi','Combattimento','Altro'];
 var CHARS=['Tutti','Jason','Lucia'];
-var TCATS=['Tutti','Soldi','Guida','Veicoli','Aerei','Barche','A piedi','Combattimento','Altro'];
+var TCATS=['Tutti','Soldi','Guida','Veicoli','Aerei','Barche','A piedi','Combattimento','Polizia','Salute','Telefono','Personaggi','Altro'];
 var ANG={'su':0,'destra':90,'giu':180,'sinistra':270,'su-destra':45,'giu-destra':135,'giu-sinistra':225,'su-sinistra':315};
 function $(id){return document.getElementById(id);}
 function tipTxt(x){var s=String(x==null?'':x),i=s.indexOf(':');if(i>1&&i<46)return '<b class="kw">'+esc(s.slice(0,i+1))+'</b>'+esc(s.slice(i+1));return esc(s);}
@@ -211,6 +211,10 @@ var IC2={
 };
 function catIcon(c){
  var P={
+  'Polizia':'<path d="M12 2.8 19 5.5v5.7c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V5.5z"/><path d="m12 8.2 1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/>',
+  'Salute':'<path d="M12 20s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.5 2.7C19.5 15.6 12 20 12 20z"/><path d="M6.5 12.5h3l1.2-2.2 1.8 4 1.2-1.8h3.8"/>',
+  'Telefono':'<rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><path d="M10.5 5h3M11 18.5h2"/>',
+  'Personaggi':'<circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.5-3.4 3-5.4 6-5.4s5.5 2 6 5.4"/><circle cx="16.8" cy="9" r="2.6"/><path d="M15.6 14.3c2.7-.2 4.8 1.6 5.4 4.6"/>',
   'Guida':'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M3.8 10.5h6.3M13.9 10.5h6.3M12 14v6.4"/>',
   'Veicoli':'<path d="M5 15.5v-3.5l2-5h10l2 5v3.5"/><path d="M3.5 15.5h17M5 12h14"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/>',
   'A piedi':'<circle cx="13.5" cy="4.5" r="1.8"/><path d="M10 21l2.5-6.5-2-3 1.2-4 3 3.2 3 1M8.5 12l2.2-4.3M13.5 15l3 6"/>',
@@ -364,7 +368,7 @@ function tipsList(mode){
 function tipCard(t){
  var id=esc(t.id);
  return '<div class="tcard'+(t.preferito?' fav':'')+'">'+
-  '<div class="tt">'+tipTxt(t.testo)+(t.affidabilita==='Da verificare'?' <span class="tq">da verificare</span>':'')+'</div>'+
+  '<div class="tt">'+tipTxt(t.testo)+(t.affidabilita==='Da verificare'?' <span class="tq">da verificare</span>':'')+(t.fonte&&/^https:\/\//.test(t.fonte)?' <a class="fonte" href="'+esc(t.fonte)+'" target="_blank" rel="noopener noreferrer">fonte</a>':'')+'</div>'+
   '<div class="tc-bot"><span class="ib sm" title="'+esc(t.categoria)+'">'+catIcon(t.categoria)+'</span><div class="seq tk2">'+(t.tasti?renderSeq(t.tasti):'')+'</div><div class="tc-act">'+
   '<button class="tknow" data-tknow="'+id+'">'+(t.conosciuto?'↺ Riporta':'✓ Lo so')+'</button>'+
   '<button class="tstar'+(t.preferito?' on':'')+'" data-tfav="'+id+'" aria-label="Consiglio preferito">'+(t.preferito?'★':'☆')+'</button></div></div></div>';

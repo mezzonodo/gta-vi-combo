@@ -1,5 +1,5 @@
 {
- "versione": "0.1",
+ "versione": "0.2",
  "comandi": [
   {
    "id": 1.0,
@@ -841,6 +841,350 @@
    "testo": "Impostazioni > Gameplay: Accessible Combat (subisci meno danni) e Reduced Vehicle Damage (meno danni all’auto).",
    "tasti": "",
    "affidabilita": ""
+  },
+  {
+   "id": 54.0,
+   "categoria": "Polizia",
+   "testo": "Polizia solo se ti vedono: gli agenti arrivano quando un testimone o un allarme segnala il crimine.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide"
+  },
+  {
+   "id": 55.0,
+   "categoria": "Polizia",
+   "testo": "Stelle vuote (sospetto sconosciuto): allontanati con calma, spesso eviti del tutto l’inseguimento.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide"
+  },
+  {
+   "id": 56.0,
+   "categoria": "Polizia",
+   "testo": "Maschera prima del colpo: mettila prima e toglila quando nessuno ti vede, così non riconoscono la faccia.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide"
+  },
+  {
+   "id": 57.0,
+   "categoria": "Polizia",
+   "testo": "Icona del vestito: cambiati. Tieni un cambio nel bagagliaio della tua auto personale.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide"
+  },
+  {
+   "id": 58.0,
+   "categoria": "Polizia",
+   "testo": "Icona dell’auto: cambia veicolo; secondo alcune guide basta anche riverniciarla.",
+   "tasti": "",
+   "affidabilita": "Da verificare",
+   "fonte": "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide"
+  },
+  {
+   "id": 59.0,
+   "categoria": "Polizia",
+   "testo": "Riconosciuti in due: se l’icona mostra Jason e Lucia insieme, separatevi per dividere la polizia.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide"
+  },
+  {
+   "id": 60.0,
+   "categoria": "Polizia",
+   "testo": "Arma in vista: mettila via, attira gli agenti. I fucili non si nascondono: lasciali nel bagagliaio.",
+   "tasti": "L1",
+   "affidabilita": "",
+   "fonte": "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide"
+  },
+  {
+   "id": 61.0,
+   "categoria": "Polizia",
+   "testo": "Nasconditi in un’auto ferma: sali e tieni premuto per abbassarti.",
+   "tasti": "Tieni Cerchio",
+   "affidabilita": "",
+   "fonte": "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide"
+  },
+  {
+   "id": 62.0,
+   "categoria": "Polizia",
+   "testo": "Scivola sul cofano: in fuga a piedi premi al momento giusto vicino a un’auto per non perdere velocità.",
+   "tasti": "Croce",
+   "affidabilita": "",
+   "fonte": "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide"
+  },
+  {
+   "id": 63.0,
+   "categoria": "Polizia",
+   "testo": "Zona calda: dopo la fuga stai lontano dall’ultimo punto in cui ti hanno visto, o le stelle tornano.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide"
+  },
+  {
+   "id": 64.0,
+   "categoria": "Polizia",
+   "testo": "Gomme e non agenti: spara alle gomme delle volanti per rallentarle; uccidere agenti rende la polizia più aggressiva.",
+   "tasti": "R1",
+   "affidabilita": "",
+   "fonte": "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide"
+  },
+  {
+   "id": 65.0,
+   "categoria": "Polizia",
+   "testo": "Oltre le 3 stelle: lascia l’auto e scappa a piedi tra vicoli e recinzioni per far perdere le tue tracce.",
+   "tasti": "",
+   "affidabilita": "Da verificare",
+   "fonte": "https://allthings.how/gta-6-how-to-ditch-the-police-before-a-chase-begins/"
+  },
+  {
+   "id": 66.0,
+   "categoria": "Polizia",
+   "testo": "Soldi in banca prima di un colpo: se muori o ti arrestano perdi i contanti che hai in tasca.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide"
+  },
+  {
+   "id": 67.0,
+   "categoria": "Salute",
+   "testo": "Palestra di casa: sul retro della casa di Jason a Key Lento ci sono pesi, panca e sbarra per le trazioni.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://www.shacknews.com/article/151398/working-out-gta6"
+  },
+  {
+   "id": 68.0,
+   "categoria": "Salute",
+   "testo": "Cardio all’inizio: nel capanno sotto casa di Jason c’è un sacco da boxe, montalo sotto la casa.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://www.shacknews.com/article/151398/working-out-gta6"
+  },
+  {
+   "id": 69.0,
+   "categoria": "Salute",
+   "testo": "Abbonamento in palestra: vale per Jason e Lucia insieme, si fa una volta sola al bancone.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://www.shacknews.com/article/151398/working-out-gta6"
+  },
+  {
+   "id": 70.0,
+   "categoria": "Salute",
+   "testo": "Allenamento minimo: tre attrezzi di forza e uno o due di cardio.",
+   "tasti": "",
+   "affidabilita": "Da verificare",
+   "fonte": "https://www.shacknews.com/article/151398/working-out-gta6"
+  },
+  {
+   "id": 71.0,
+   "categoria": "Salute",
+   "testo": "Pesi: si sollevano dosando i grilletti.",
+   "tasti": "L2 + R2",
+   "affidabilita": "Da verificare",
+   "fonte": "https://www.gfinityesports.com/article/gta-6-character-lifestyle-guide-food-health-and-exercise-system-explained"
+  },
+  {
+   "id": 72.0,
+   "categoria": "Salute",
+   "testo": "Finisci l’allenamento: se lo lasci a metà o scade il tempo perdi i progressi.",
+   "tasti": "",
+   "affidabilita": "Da verificare",
+   "fonte": "https://insider-gaming.com/how-fitness-works-gta-6-strength-cardio-focus/"
+  },
+  {
+   "id": 73.0,
+   "categoria": "Salute",
+   "testo": "Mangia e riposa: proteine dopo uno sforzo; riposato ti alleni meglio.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://insider-gaming.com/how-fitness-works-gta-6-strength-cardio-focus/"
+  },
+  {
+   "id": 74.0,
+   "categoria": "Salute",
+   "testo": "Concentrazione: sale con basket, pesca, golf, biliardo e meditazione; caffè e tè la ricaricano prima.",
+   "tasti": "",
+   "affidabilita": "Da verificare",
+   "fonte": "https://insider-gaming.com/how-fitness-works-gta-6-strength-cardio-focus/"
+  },
+  {
+   "id": 75.0,
+   "categoria": "Salute",
+   "testo": "Dormi nel rifugio: recuperi energia e salute.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://insider-gaming.com/how-fitness-works-gta-6-strength-cardio-focus/"
+  },
+  {
+   "id": 76.0,
+   "categoria": "Salute",
+   "testo": "Peso: pasti equilibrati a orari regolari lo tengono stabile, il cibo spazzatura fa ingrassare.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://insider-gaming.com/how-fitness-works-gta-6-strength-cardio-focus/"
+  },
+  {
+   "id": 77.0,
+   "categoria": "Salute",
+   "testo": "Allenatevi in coppia: per Jason e Lucia conta anche come appuntamento.",
+   "tasti": "",
+   "affidabilita": "Da verificare",
+   "fonte": "https://www.gfinityesports.com/article/gta-6-character-lifestyle-guide-food-health-and-exercise-system-explained"
+  },
+  {
+   "id": 78.0,
+   "categoria": "Telefono",
+   "testo": "WAiNK: inquadra un’auto parcheggiata e vedi serratura, allarme, localizzatore e valore.",
+   "tasti": "Tieni croce su",
+   "affidabilita": "Da verificare",
+   "fonte": "https://beebom.com/all-gta-6-phone-apps/"
+  },
+  {
+   "id": 79.0,
+   "categoria": "Telefono",
+   "testo": "Localizzatore prima di tutto: nella scheda WAiNK controlla subito se l’auto ha il tracker.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://www.ofzenandcomputing.com/all-apps-on-gta-6-phone-and-their-uses/"
+  },
+  {
+   "id": 80.0,
+   "categoria": "Telefono",
+   "testo": "BuckMe: versa i soldi in banca, i contanti in tasca si possono perdere.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://beebom.com/all-gta-6-phone-apps/"
+  },
+  {
+   "id": 81.0,
+   "categoria": "Telefono",
+   "testo": "Scooter Bros: ti portano la tua auto per poco, con le armi nel bagagliaio.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://beebom.com/all-gta-6-phone-apps/"
+  },
+  {
+   "id": 82.0,
+   "categoria": "Telefono",
+   "testo": "RydeMe: chiami un passaggio; secondo alcune guide serve anche per spostarti veloce.",
+   "tasti": "",
+   "affidabilita": "Da verificare",
+   "fonte": "https://beebom.com/all-gta-6-phone-apps/"
+  },
+  {
+   "id": 83.0,
+   "categoria": "Telefono",
+   "testo": "WhatUp: leggi spesso i messaggi, portano a missioni e attività.",
+   "tasti": "",
+   "affidabilita": "Da verificare",
+   "fonte": "https://beebom.com/all-gta-6-phone-apps/"
+  },
+  {
+   "id": 84.0,
+   "categoria": "Telefono",
+   "testo": "Contatti: chiama i personaggi che hai conosciuto; a volte rispondono, a volte trovi la segreteria.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://beebom.com/all-gta-6-phone-apps/"
+  },
+  {
+   "id": 85.0,
+   "categoria": "Telefono",
+   "testo": "Meteo: controllalo prima di missioni all’aperto o in volo.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://beebom.com/all-gta-6-phone-apps/"
+  },
+  {
+   "id": 86.0,
+   "categoria": "Telefono",
+   "testo": "Impostazioni del telefono: qui si aggiungono i plugin, come lo scanner della polizia.",
+   "tasti": "",
+   "affidabilita": "Da verificare",
+   "fonte": "https://beebom.com/all-gta-6-phone-apps/"
+  },
+  {
+   "id": 87.0,
+   "categoria": "Telefono",
+   "testo": "Fotocamera: selfie, pose e filtri; le foto vanno in Galleria, non sui social del gioco.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://beebom.com/all-gta-6-phone-apps/"
+  },
+  {
+   "id": 88.0,
+   "categoria": "Personaggi",
+   "testo": "Cambio personaggio: si sblocca nel capitolo 2; alcune missioni si giocano solo con uno dei due.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://gtabase.com/gta-6/characters"
+  },
+  {
+   "id": 89.0,
+   "categoria": "Personaggi",
+   "testo": "Jason Duval: ex soldato, cresciuto tra truffatori, lavora per i trafficanti delle Keys e vorrebbe una vita tranquilla.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://www.redbull.com/gb-en/gta-6-characters-cast"
+  },
+  {
+   "id": 90.0,
+   "categoria": "Personaggi",
+   "testo": "Lucia Caminos: allenata a combattere dal padre, è appena uscita dal carcere di Leonida.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://www.redbull.com/gb-en/gta-6-characters-cast"
+  },
+  {
+   "id": 91.0,
+   "categoria": "Personaggi",
+   "testo": "Brian Heder: ha un cantiere di barche nelle Keys; Jason vive gratis in una sua casa in cambio di favori.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://gtabase.com/gta-6/characters"
+  },
+  {
+   "id": 92.0,
+   "categoria": "Personaggi",
+   "testo": "Cal Hampton: il migliore amico di Jason, fissato con la tecnologia; ti propone attività come la pesca.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://gtabase.com/gta-6/characters"
+  },
+  {
+   "id": 93.0,
+   "categoria": "Personaggi",
+   "testo": "Boobie Ike e Dre’Quan: guidano l’etichetta Only Raw Records a Vice City e danno molte missioni.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://gtabase.com/gta-6/characters"
+  },
+  {
+   "id": 94.0,
+   "categoria": "Personaggi",
+   "testo": "Strangers & Freaks: missioni secondarie facoltative; servono per il 100%, non per vedere il finale.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://gtabase.com/gta-6/characters"
+  },
+  {
+   "id": 95.0,
+   "categoria": "Personaggi",
+   "testo": "Capelli: a casa puoi accorciare o radere, per un taglio nuovo serve il barbiere.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://gtabase.com/gta-6/characters"
+  },
+  {
+   "id": 96.0,
+   "categoria": "Personaggi",
+   "testo": "Auto personale: Jason e Lucia ne hanno una ciascuno.",
+   "tasti": "",
+   "affidabilita": "",
+   "fonte": "https://gtabase.com/gta-6/characters"
   }
  ]
 }

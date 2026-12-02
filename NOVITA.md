@@ -1,5 +1,8 @@
 # Novità
 
+## 1.6.0 — 2026-12-02
+43 consigli nuovi in quattro categorie: Polizia (come evitare e seminare gli agenti), Salute (allenamento, cibo, sonno), Telefono (le app utili) e Personaggi (chi è chi, senza spoiler sulla trama). Ogni consiglio nuovo ha il link alla fonte; quelli con fonti in disaccordo sono segnati Da verificare. Le nuove categorie compaiono anche come tastoni nella modalità gioco.
+
 ## 1.5.1 — 2026-12-02
 Modalità gioco: il timer passa in alto (nei tastoni al centro, nelle categorie accanto al titolo); in basso, dentro una categoria, ci sono indietro, i tastoni COMANDI e CONSIGLI e la casetta. Da provare è più bassa. Sui tastoni due colonnine ai bordi che salgono fino a tutta altezza: a sinistra azzurra per i comandi, a destra gialla per i consigli. I pallini delle pagine sono nella barra in basso. Nell'app le pillole Jason, Lucia e Da verificare tornano sopra le categorie.
 

@@ -725,3 +725,5 @@ body.inGioco .modal{z-index:19}
 .gEdge i{position:absolute;left:0;right:0;bottom:0;border-radius:3px;transition:height .4s}
 .gEdge.l i{background:linear-gradient(0deg,#3fe0d0,#4aa8ff);box-shadow:0 0 8px #3fe0d0}
 .gEdge.r i{background:linear-gradient(0deg,#ff9a3c,#ffe27a);box-shadow:0 0 8px #ffc64d}
+/* 1.6: link alla fonte nei consigli */
+a.fonte{font:600 12px Inter,sans-serif;color:var(--muted);text-decoration:underline;text-underline-offset:2px;opacity:.8;margin-left:4px}
